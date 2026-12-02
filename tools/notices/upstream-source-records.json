@@ -1,0 +1,46 @@
+{
+  "skyline-0.6.0": {
+    "repository": "https://github.com/ultimate-research/skyline-rs",
+    "revision": "6b52d321275639f26c2371d8142550ba0013a5e4",
+    "license_and_author_files_in_pinned_tree": [],
+    "verified": "2026-11-13"
+  },
+  "skyline_macro-0.2.1": {
+    "repository": "https://github.com/ultimate-research/skyline-rs",
+    "revision": "7bd379b25c926cb65a492412805258e49ce9136e",
+    "license_and_author_files_in_pinned_tree": [],
+    "verified": "2026-11-13"
+  },
+  "nnsdk-0.6.2": {
+    "repository": "https://github.com/ultimate-research/nnsdk-rs",
+    "revision": "d23f131663ec72a87c84914e6e738999f3ab403d",
+    "license_and_author_files_in_pinned_tree": [],
+    "verified": "2026-11-13"
+  },
+  "libc-nnsdk-0.5.0": {
+    "repository": "https://github.com/ultimate-research/libc-nnsdk",
+    "revision": "b4f5f8b04a437525e80992e65fb0ede50de5b194",
+    "license_and_author_files_in_pinned_tree": [],
+    "verified": "2026-11-13"
+  },
+  "cobapi-0.1.3": {
+    "repository": "https://github.com/DivineDragonFanClub/cobapi",
+    "revision": "d9971edf5f7526c97dada402a2d37831d91c8d53",
+    "license_and_author_files_in_pinned_tree": [],
+    "verified": "2026-11-13"
+  },
+  "r-efi-6.0.0": {
+    "repository": "https://github.com/r-efi/r-efi",
+    "revision": "7e1b0322d31d625f81a5656096330934f9cd835d",
+    "license_and_author_files_in_pinned_tree": [
+      "AUTHORS"
+    ],
+    "verified": "2026-11-13"
+  },
+  "cobapi-macros-0.1.0": {
+    "repository": "https://github.com/DivineDragonFanClub/cobapi",
+    "revision": "d9971edf5f7526c97dada402a2d37831d91c8d53",
+    "license_and_author_files_in_pinned_tree": [],
+    "verified": "2026-11-13"
+  }
+}

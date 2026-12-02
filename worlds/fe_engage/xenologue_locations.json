@@ -1,0 +1,38 @@
+[
+  {
+    "code": 6310339,
+    "key": "xenologue.fx3.clear",
+    "mission": 124,
+    "name": "Fell Xenologue 3 - Clear"
+  },
+  {
+    "code": 6310340,
+    "key": "xenologue.fx1.clear",
+    "mission": 122,
+    "name": "Fell Xenologue 1 - Clear"
+  },
+  {
+    "code": 6310341,
+    "key": "xenologue.fx2.clear",
+    "mission": 123,
+    "name": "Fell Xenologue 2 - Clear"
+  },
+  {
+    "code": 6310342,
+    "key": "xenologue.fx4.clear",
+    "mission": 125,
+    "name": "Fell Xenologue 4 - Clear"
+  },
+  {
+    "code": 6310343,
+    "key": "xenologue.fx5.clear",
+    "mission": 126,
+    "name": "Fell Xenologue 5 - Clear"
+  },
+  {
+    "code": 6310344,
+    "key": "xenologue.fx6.clear",
+    "mission": 127,
+    "name": "Fell Xenologue 6 - Clear"
+  }
+]

@@ -1,0 +1,236 @@
+{
+  "locations": [
+    {
+      "mission": 7,
+      "key": "opening.chapter7.recruit.alcryst",
+      "name": "Chapter 7 - Alcryst Recruitment",
+      "code": 6310016,
+      "authored_order": 0
+    },
+    {
+      "mission": 7,
+      "key": "opening.chapter7.recruit.citrinne",
+      "name": "Chapter 7 - Citrinne Recruitment",
+      "code": 6310017,
+      "authored_order": 1
+    },
+    {
+      "mission": 7,
+      "key": "opening.chapter7.recruit.lapis",
+      "name": "Chapter 7 - Lapis Recruitment",
+      "code": 6310018,
+      "authored_order": 2
+    },
+    {
+      "mission": 7,
+      "key": "opening.chapter7.clear",
+      "name": "Chapter 7 - Clear",
+      "code": 6310107,
+      "authored_order": 7
+    },
+    {
+      "mission": 8,
+      "key": "opening.chapter8.recruit.diamant",
+      "name": "Chapter 8 - Diamant Recruitment",
+      "code": 6310019,
+      "authored_order": 3
+    },
+    {
+      "mission": 8,
+      "key": "opening.chapter8.recruit.amber",
+      "name": "Chapter 8 - Amber Recruitment",
+      "code": 6310020,
+      "authored_order": 4
+    },
+    {
+      "mission": 8,
+      "key": "opening.chapter8.emblem.roy",
+      "name": "Chapter 8 - Roy Acquisition",
+      "code": 6310021,
+      "authored_order": 5
+    },
+    {
+      "mission": 8,
+      "key": "opening.chapter8.emblem.leif",
+      "name": "Chapter 8 - Leif Acquisition",
+      "code": 6310022,
+      "authored_order": 6
+    },
+    {
+      "mission": 8,
+      "key": "opening.chapter8.clear",
+      "name": "Chapter 8 - Clear",
+      "code": 6310108,
+      "authored_order": 8
+    },
+    {
+      "mission": 9,
+      "key": "opening.chapter9.recruit.jade",
+      "name": "Chapter 9 - Jade Recruitment",
+      "code": 6310023,
+      "authored_order": 9
+    },
+    {
+      "mission": 9,
+      "key": "opening.chapter9.clear",
+      "name": "Chapter 9 - Clear",
+      "code": 6310109,
+      "authored_order": 10
+    }
+  ],
+  "loot": [
+    {
+      "mission": 7,
+      "key": "loot.chapter7.drop.hortensia",
+      "name": "Chapter 7 - Hortensia Fixed Drop",
+      "code": 6310213,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M007_オルテンシア",
+        "iid": "IID_マスタープルフ",
+        "slot": 1,
+        "x": 22,
+        "z": 9
+      }
+    },
+    {
+      "mission": 7,
+      "key": "loot.chapter7.drop.rosado",
+      "name": "Chapter 7 - Rosado Fixed Drop",
+      "code": 6310214,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M007_ロサード",
+        "iid": "IID_鋼の斧",
+        "slot": 0,
+        "x": 23,
+        "z": 11
+      }
+    },
+    {
+      "mission": 7,
+      "key": "loot.chapter7.drop.greataxe",
+      "name": "Chapter 7 - Iron Greataxe Fixed Drop",
+      "code": 6310215,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M007_イルシオン兵_アクスナイト",
+        "iid": "IID_鉄の大斧",
+        "slot": 0,
+        "x": 15,
+        "z": 8
+      }
+    },
+    {
+      "mission": 8,
+      "key": "loot.chapter8.drop.secret_book_axefighter",
+      "name": "Chapter 8 - Axefighter Secret Book Fixed Drop",
+      "code": 6310216,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M008_異形兵_アクスファイター",
+        "iid": "IID_秘伝の書",
+        "slot": 1,
+        "x": 14,
+        "z": 7
+      }
+    },
+    {
+      "mission": 8,
+      "key": "loot.chapter8.drop.wind",
+      "name": "Chapter 8 - Wind Fixed Drop",
+      "code": 6310217,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M008_イルシオン兵_マージ",
+        "iid": "IID_ウィンド",
+        "slot": 0,
+        "x": 14,
+        "z": 4
+      }
+    },
+    {
+      "mission": 8,
+      "key": "loot.chapter8.drop.secret_book_mage",
+      "name": "Chapter 8 - Mage Secret Book Fixed Drop",
+      "code": 6310218,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M008_イルシオン兵_マージ",
+        "iid": "IID_秘伝の書",
+        "slot": 1,
+        "x": 5,
+        "z": 2
+      }
+    },
+    {
+      "mission": 9,
+      "key": "loot.chapter9.drop.elsurge",
+      "name": "Chapter 9 - Elsurge Fixed Drop",
+      "code": 6310219,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M009_イルシオン兵_マージ",
+        "iid": "IID_エルサージ",
+        "slot": 0,
+        "x": 10,
+        "z": 16
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_M009_イルシオン兵_マージ",
+          "iid": "IID_エルサージ",
+          "slot": 0,
+          "x": 21,
+          "z": 2
+        }
+      ]
+    },
+    {
+      "mission": 9,
+      "key": "loot.chapter9.drop.spirit-dust",
+      "name": "Chapter 9 - Spirit Dust Fixed Drop",
+      "code": 6310220,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M009_イルシオン兵_ランスアーマー隊",
+        "iid": "IID_精霊の粉",
+        "slot": 1,
+        "x": 20,
+        "z": 16
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_M009_イルシオン兵_マージ",
+          "iid": "IID_精霊の粉",
+          "slot": 1,
+          "x": 21,
+          "z": 16
+        }
+      ]
+    },
+    {
+      "mission": 9,
+      "key": "loot.chapter9.drop.steel-hand-art",
+      "name": "Chapter 9 - Steel-Hand Art Fixed Drop",
+      "code": 6310221,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M009_イルシオン兵_モンク",
+        "iid": "IID_鋼身の法",
+        "slot": 1,
+        "x": 20,
+        "z": 7
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_M009_イルシオン兵_モンク",
+          "iid": "IID_鋼身の法",
+          "slot": 1,
+          "x": 20,
+          "z": 9
+        }
+      ]
+    }
+  ]
+}

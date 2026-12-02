@@ -1,0 +1,252 @@
+{
+  "locations": [
+    {
+      "code": 6310009,
+      "mission": 3,
+      "key": "opening.chapter3.emblem.sigurd",
+      "name": "Chapter 3 - Sigurd Acquisition",
+      "authored_order": 0
+    },
+    {
+      "code": 6310010,
+      "mission": 4,
+      "key": "opening.chapter4.recruit.celine",
+      "name": "Chapter 4 - Celine Recruitment",
+      "authored_order": 1
+    },
+    {
+      "code": 6310011,
+      "mission": 4,
+      "key": "opening.chapter4.recruit.louis",
+      "name": "Chapter 4 - Louis Recruitment",
+      "authored_order": 2
+    },
+    {
+      "code": 6310012,
+      "mission": 4,
+      "key": "opening.chapter4.recruit.chloe",
+      "name": "Chapter 4 - Chloe Recruitment",
+      "authored_order": 3
+    },
+    {
+      "code": 6310013,
+      "mission": 4,
+      "key": "opening.chapter4.emblem.celica",
+      "name": "Chapter 4 - Celica Acquisition",
+      "authored_order": 4
+    },
+    {
+      "code": 6310104,
+      "mission": 4,
+      "key": "opening.chapter4.clear",
+      "name": "Chapter 4 - Clear",
+      "authored_order": 7
+    },
+    {
+      "code": 6310105,
+      "mission": 5,
+      "key": "opening.chapter5.clear",
+      "name": "Chapter 5 - Clear",
+      "authored_order": 8
+    },
+    {
+      "code": 6310014,
+      "mission": 6,
+      "key": "opening.chapter6.recruit.yunaka",
+      "name": "Chapter 6 - Yunaka Recruitment",
+      "authored_order": 5
+    },
+    {
+      "code": 6310015,
+      "mission": 6,
+      "key": "opening.chapter6.emblem.micaiah",
+      "name": "Chapter 6 - Micaiah Acquisition",
+      "authored_order": 6
+    },
+    {
+      "code": 6310106,
+      "mission": 6,
+      "key": "opening.chapter6.clear",
+      "name": "Chapter 6 - Clear",
+      "authored_order": 9
+    }
+  ],
+  "loot": [
+    {
+      "code": 6310200,
+      "mission": 3,
+      "key": "loot.chapter3.drop.abyme",
+      "name": "Chapter 3 - Abyme Fixed Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M003_イルシオン兵_ボス",
+        "iid": "IID_傷薬",
+        "slot": 1,
+        "x": 9,
+        "z": 16
+      }
+    },
+    {
+      "code": 6310201,
+      "mission": 4,
+      "key": "loot.chapter4.village.javelin",
+      "name": "Chapter 4 - Village (7, 4)",
+      "kind": "village",
+      "source": {
+        "iid": "IID_手槍",
+        "x": 7,
+        "z": 4
+      }
+    },
+    {
+      "code": 6310202,
+      "mission": 4,
+      "key": "loot.chapter4.village.gold",
+      "name": "Chapter 4 - Village (14, 10)",
+      "kind": "village",
+      "source": {
+        "iid": "IID_2000G",
+        "x": 14,
+        "z": 10
+      }
+    },
+    {
+      "code": 6310203,
+      "mission": 4,
+      "key": "loot.chapter4.drop.hand_axe",
+      "name": "Chapter 4 - Axeknight Fixed Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M004_異形兵_アクスナイト",
+        "iid": "IID_手斧",
+        "slot": 0,
+        "x": 4,
+        "z": 15
+      }
+    },
+    {
+      "code": 6310204,
+      "mission": 5,
+      "key": "loot.chapter5.chest.armorslayer",
+      "name": "Chapter 5 - Chest (2, 23)",
+      "kind": "chest",
+      "source": {
+        "recovery_pid": "PID_M005_シーフ",
+        "iid": "IID_アーマーキラー",
+        "x": 2,
+        "z": 23
+      }
+    },
+    {
+      "code": 6310205,
+      "mission": 5,
+      "key": "loot.chapter5.chest.obstruct",
+      "name": "Chapter 5 - Chest (4, 24)",
+      "kind": "chest",
+      "source": {
+        "recovery_pid": "PID_M005_シーフ",
+        "iid": "IID_アイスロック",
+        "x": 4,
+        "z": 24
+      }
+    },
+    {
+      "code": 6310206,
+      "mission": 5,
+      "key": "loot.chapter5.drop.knight_killer",
+      "name": "Chapter 5 - Knight Killer Fixed Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M005_Irc_pltn4_ランスアーマー",
+        "iid": "IID_ナイトキラー",
+        "slot": 0,
+        "x": 13,
+        "z": 15
+      }
+    },
+    {
+      "code": 6310207,
+      "mission": 5,
+      "key": "loot.chapter5.drop.vulnerary",
+      "name": "Chapter 5 - Vulnerary Fixed Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M005_Irc_trsr_ランスアーマー",
+        "iid": "IID_傷薬",
+        "slot": 1,
+        "x": 3,
+        "z": 12
+      }
+    },
+    {
+      "code": 6310208,
+      "mission": 5,
+      "key": "loot.chapter5.drop.nelucce",
+      "name": "Chapter 5 - Nelucce Fixed Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M005_Irc_ボス",
+        "iid": "IID_天使の衣",
+        "slot": 1,
+        "x": 12,
+        "z": 24
+      }
+    },
+    {
+      "code": 6310209,
+      "mission": 6,
+      "key": "loot.chapter6.drop.longbow",
+      "name": "Chapter 6 - Longbow Fixed Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M006_アーチャー",
+        "iid": "IID_長弓",
+        "slot": 0,
+        "x": 10,
+        "z": 1
+      }
+    },
+    {
+      "code": 6310210,
+      "mission": 6,
+      "key": "loot.chapter6.drop.torch",
+      "name": "Chapter 6 - Torch Fixed Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M006_ソードファイター",
+        "iid": "IID_たいまつ",
+        "slot": 1,
+        "x": 12,
+        "z": 5
+      }
+    },
+    {
+      "code": 6310211,
+      "mission": 6,
+      "key": "loot.chapter6.drop.teronda",
+      "name": "Chapter 6 - Teronda Fixed Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M006_ボス",
+        "iid": "IID_魔よけ",
+        "slot": 1,
+        "x": 3,
+        "z": 14
+      }
+    },
+    {
+      "code": 6310212,
+      "mission": 6,
+      "key": "loot.chapter6.drop.hammer",
+      "name": "Chapter 6 - Hammer Fixed Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M006_蛮族M",
+        "iid": "IID_ハンマー",
+        "slot": 0,
+        "x": 18,
+        "z": 9
+      }
+    }
+  ]
+}

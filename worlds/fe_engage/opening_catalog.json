@@ -1,0 +1,144 @@
+{
+  "game": "Fire Emblem Engage",
+  "items": [
+    {
+      "code": 6300001,
+      "name": "Vander",
+      "kind": "character",
+      "native": "PID_ヴァンドレ"
+    },
+    {
+      "code": 6300002,
+      "name": "Clanne",
+      "kind": "character",
+      "native": "PID_クラン"
+    },
+    {
+      "code": 6300003,
+      "name": "Framme",
+      "kind": "character",
+      "native": "PID_フラン"
+    },
+    {
+      "code": 6300004,
+      "name": "Alfred",
+      "kind": "character",
+      "native": "PID_アルフレッド"
+    },
+    {
+      "code": 6300005,
+      "name": "Etie",
+      "kind": "character",
+      "native": "PID_エーティエ"
+    },
+    {
+      "code": 6300006,
+      "name": "Boucheron",
+      "kind": "character",
+      "native": "PID_ブシュロン"
+    },
+    {
+      "code": 6300101,
+      "name": "Marth",
+      "kind": "emblem",
+      "native": "GID_マルス"
+    },
+    {
+      "code": 6300201,
+      "name": "Iron Sword",
+      "kind": "item",
+      "native": "IID_鉄の剣"
+    },
+    {
+      "code": 6300202,
+      "name": "Vulnerary",
+      "kind": "item",
+      "native": "IID_傷薬"
+    },
+    {
+      "code": 6300203,
+      "name": "Liberation",
+      "kind": "item",
+      "native": "IID_リベラシオン"
+    }
+  ],
+  "locations": [
+    {
+      "code": 6310001,
+      "name": "Chapter 1 - Vander Recruitment",
+      "key": "opening.chapter1.recruit.vander",
+      "mission": 1,
+      "authored_order": 0
+    },
+    {
+      "code": 6310002,
+      "name": "Chapter 1 - Marth Acquisition",
+      "key": "opening.chapter1.emblem.marth",
+      "mission": 1,
+      "authored_order": 1
+    },
+    {
+      "code": 6310101,
+      "name": "Chapter 1 - Clear",
+      "key": "opening.chapter1.clear",
+      "mission": 1,
+      "authored_order": 8
+    },
+    {
+      "code": 6310003,
+      "name": "Chapter 2 - Clanne Recruitment",
+      "key": "opening.chapter2.recruit.clanne",
+      "mission": 2,
+      "authored_order": 2
+    },
+    {
+      "code": 6310004,
+      "name": "Chapter 2 - Framme Recruitment",
+      "key": "opening.chapter2.recruit.framme",
+      "mission": 2,
+      "authored_order": 3
+    },
+    {
+      "code": 6310005,
+      "name": "Chapter 2 - Liberation Acquisition",
+      "key": "opening.chapter2.item.liberation",
+      "mission": 2,
+      "authored_order": 4
+    },
+    {
+      "code": 6310102,
+      "name": "Chapter 2 - Clear",
+      "key": "opening.chapter2.clear",
+      "mission": 2,
+      "authored_order": 9
+    },
+    {
+      "code": 6310006,
+      "name": "Chapter 3 - Alfred Recruitment",
+      "key": "opening.chapter3.recruit.alfred",
+      "mission": 3,
+      "authored_order": 5
+    },
+    {
+      "code": 6310007,
+      "name": "Chapter 3 - Etie Recruitment",
+      "key": "opening.chapter3.recruit.etie",
+      "mission": 3,
+      "authored_order": 6
+    },
+    {
+      "code": 6310008,
+      "name": "Chapter 3 - Boucheron Recruitment",
+      "key": "opening.chapter3.recruit.boucheron",
+      "mission": 3,
+      "authored_order": 7
+    },
+    {
+      "code": 6310103,
+      "name": "Chapter 3 - Clear",
+      "key": "opening.chapter3.clear",
+      "mission": 3,
+      "authored_order": 10
+    }
+  ]
+}

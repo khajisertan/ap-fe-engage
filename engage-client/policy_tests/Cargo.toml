@@ -1,0 +1,13 @@
+[package]
+name = "engage-client-policy-tests"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[features]
+campaign = ["dep:engage-ap-campaign-core"]
+mission-runtime = ["campaign"]
+
+[dependencies]
+serde_json = "1.0"
+engage-ap-campaign-core = { path = "../../campaign-core", optional = true }

@@ -1,0 +1,14 @@
+{
+  "engagelink_ring": {
+    "code": 6305002,
+    "name": "EngageLink Ring",
+    "classification": "useful",
+    "family": "capability"
+  },
+  "time_crystal": {
+    "code": 6305001,
+    "name": "Draconic Time Crystal",
+    "classification": "useful",
+    "family": "capability"
+  }
+}

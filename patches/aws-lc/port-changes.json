@@ -1,0 +1,158 @@
+{
+  "aws_lc_sys": "0.47.0",
+  "files": [
+    {
+      "path": "builder/cc_builder.rs",
+      "source_sha256": "aaec5a8afa702e2866e0f43ed8902343eae6b78669ea5fd07e876e21280c2b36",
+      "patched_sha256": "8ad490ce03027add33b43c209053641a37a81d2a05dd6e060c5e95d12e556385",
+      "edits": [
+        {
+          "start": 12107,
+          "end": 12152,
+          "text": "            if target_os() != \"emscripten\" && target_os() != \"switch\" {\n"
+        },
+        {
+          "start": 12921,
+          "end": 12921,
+          "text": "        if target_os() == \"switch\" {\n            build_options.push(BuildOption::define(\"OPENSSL_SWITCH\", \"1\"));\n            build_options.push(BuildOption::flag(\"-mno-outline-atomics\"));\n            build_options.push(BuildOption::include(self.manifest_dir.join(\"switch-include\")));\n            build_options.push(BuildOption::flag(\"-include\"));\n            build_options.push(BuildOption::flag(\"engage_switch_runtime.h\"));\n        }\n"
+        }
+      ],
+      "newline": "crlf"
+    },
+    {
+      "path": "builder/main.rs",
+      "source_sha256": "c6d21709e49e952cd068b1ec2b99aa27552192f579db3137da6ce1f12280c88a",
+      "patched_sha256": "ebf83a1a531e1f733698ebb660440067ce88f54449b82776aa63714a5f02a2ae",
+      "edits": [
+        {
+          "start": 34933,
+          "end": 34933,
+          "text": "    // The Switch port uses the SDK CSRNG service. Guest timing jitter is not\n    // a qualified entropy source and must not select direct counter reads.\n    if target_os() == \"switch\" {\n        return false;\n    }\n"
+        },
+        {
+          "start": 49272,
+          "end": 49272,
+          "text": "    println!(\"cargo:rerun-if-changed=switch-include/\");\n"
+        }
+      ],
+      "newline": "crlf"
+    },
+    {
+      "path": "aws-lc/crypto/internal.h",
+      "source_sha256": "429c8b477db2d321d13f73b1d1dab475a309b79de115fa5cde2683c54548e338",
+      "patched_sha256": "c46356cd93a85c87d013692d35640d20ea6c7121f8436ab9acf232d896ac4d0a",
+      "edits": [
+        {
+          "start": 46948,
+          "end": 46990,
+          "text": "// Engage port does not expose process-global allocator override hooks.\n// Use the existing null-hook fallback without unresolved weak imports.\n#if defined(__ELF__) && defined(__GNUC__) && !defined(OPENSSL_SWITCH)\n"
+        }
+      ],
+      "newline": "crlf"
+    },
+    {
+      "path": "aws-lc/crypto/rand_extra/internal.h",
+      "source_sha256": "9c2ef3cbd77492cb4d8ccacf3cbce613f4ba3c4be7a728e9ebcdd7c94b0673ff",
+      "patched_sha256": "eee282e515955c22555947ff2e83f2de7b002c1e6670a42ef59b0ffbf53fe264",
+      "edits": [
+        {
+          "start": 341,
+          "end": 341,
+          "text": "#elif defined(OPENSSL_SWITCH)\n#define OPENSSL_RAND_SWITCH\n"
+        }
+      ],
+      "newline": "crlf"
+    },
+    {
+      "path": "aws-lc/crypto/rand_extra/urandom.c",
+      "source_sha256": "c40a3af3a14208f7ad6b18f4542ae8fc506f11952e8b9969141f06d5a9d21313",
+      "patched_sha256": "f7f91bcea429317e3a3c5946cd5910f5941d67a14f27e80caa2ae660e9b43da1",
+      "edits": [
+        {
+          "start": 13905,
+          "end": 13905,
+          "text": "\n#if defined(OPENSSL_RAND_SWITCH)\n// Engage SDK CSRNG service. No device-file or deterministic fallback.\nextern void engage_sdk_crypto_random(void *, size_t)\n    __asm__(\"_ZN2nn6crypto36GenerateCryptographicallyRandomBytesEPvm\");\nvoid CRYPTO_sysrand(uint8_t *out, size_t len) {\n  if (len != 0) {\n    engage_sdk_crypto_random(out, len);\n  }\n}\n#endif\n"
+        }
+      ],
+      "newline": "crlf"
+    },
+    {
+      "path": "switch-include/assert.h",
+      "source_sha256": null,
+      "patched_sha256": "87458fb484565fc83dc1b4f9ad10b3aaf43490c185f528f34abaa19fead62d5f",
+      "edits": [
+        {
+          "start": 0,
+          "end": 0,
+          "text": "// Preserve assertions using the audited SDK signature and argument order.\n#undef assert\n#ifdef NDEBUG\n#define assert(expr) ((void)0)\n#else\n#ifndef ENGAGE_AWS_ASSERT_DECL\n#define ENGAGE_AWS_ASSERT_DECL\n#ifdef __cplusplus\nextern \"C\" {\n#endif\nvoid __assert_fail(const char *, const char *, unsigned, const char *) __attribute__((noreturn));\n#ifdef __cplusplus\n}\n#endif\n#endif\n#define assert(expr) ((expr) ? (void)0 : __assert_fail(#expr, __FILE__, __LINE__, __func__))\n#endif\n"
+        }
+      ],
+      "newline": "crlf"
+    },
+    {
+      "path": "switch-include/engage_switch_runtime.h",
+      "source_sha256": null,
+      "patched_sha256": "85f1a193ff8a05fe33250f8657741dfd249bd0692d450cfe847dd034d457ec78",
+      "edits": [
+        {
+          "start": 0,
+          "end": 0,
+          "text": "// EXPERIMENTAL Engage 2.0.0 SDK ABI subset, NOT newlib pthread layouts.\n// Static constructor/call audit only. Live contention, TLS teardown and\n// static-initializer qualification remain mandatory before use in game.\n#ifndef ENGAGE_SWITCH_RUNTIME_H\n#define ENGAGE_SWITCH_RUNTIME_H\n#ifndef OPENSSL_SWITCH\n#error \"Engage SDK shim requires explicit Switch target\"\n#endif\n#define OPENSSL_NO_SOCK\n#define OPENSSL_NO_POSIX_IO\n#define OPENSSL_NO_FILESYSTEM\n#define OPENSSL_STATIC_ARMCAP\n#define OPENSSL_NO_TTY\n#ifndef __ASSEMBLER__\n#define _SYS__PTHREADTYPES_H_\n#include <stddef.h>\n#include <stdint.h>\ntypedef union { uint64_t words[4]; } pthread_mutex_t;\ntypedef union { uint64_t words[6]; } pthread_rwlock_t;\ntypedef int32_t pthread_once_t;\ntypedef uint32_t pthread_key_t;\ntypedef int32_t pthread_mutexattr_t;\ntypedef int32_t pthread_rwlockattr_t;\n// SDK InitializeMutex sets state byte 0; InitializeReaderWriterLock sets\n// state byte 0x10. Remaining active fields are initialized to zero.\n#define PTHREAD_MUTEX_INITIALIZER {{1, 0, 0, 0}}\n#define PTHREAD_RWLOCK_INITIALIZER {{0, 0, 1, 0, 0, 0}}\n#define PTHREAD_ONCE_INIT 0\n#ifdef __cplusplus\nextern \"C\" {\n#endif\nint pthread_mutex_init(pthread_mutex_t *, const pthread_mutexattr_t *);\nint pthread_mutex_lock(pthread_mutex_t *);\nint pthread_mutex_unlock(pthread_mutex_t *);\nint pthread_mutex_destroy(pthread_mutex_t *);\nint pthread_rwlock_init(pthread_rwlock_t *, const pthread_rwlockattr_t *);\nint pthread_rwlock_rdlock(pthread_rwlock_t *);\nint pthread_rwlock_wrlock(pthread_rwlock_t *);\nint pthread_rwlock_unlock(pthread_rwlock_t *);\nint pthread_rwlock_tryrdlock(pthread_rwlock_t *);\nint pthread_rwlock_destroy(pthread_rwlock_t *);\nint sched_yield(void);\nint pthread_once(pthread_once_t *, void (*)(void));\nint pthread_key_create(pthread_key_t *, void (*)(void *));\nint pthread_key_delete(pthread_key_t);\nvoid *pthread_getspecific(pthread_key_t);\nint pthread_setspecific(pthread_key_t, const void *);\n#ifdef __cplusplus\n}\n#endif\n#endif\n\n#endif // !__ASSEMBLER__\n"
+        }
+      ],
+      "newline": "crlf"
+    },
+    {
+      "path": "switch-include/errno.h",
+      "source_sha256": null,
+      "patched_sha256": "6f2b2e1181495ebabfb99b5fcd73241177d13ff42dc397bff8f4274251f0158a",
+      "edits": [
+        {
+          "start": 0,
+          "end": 0,
+          "text": "// SDK errno accessor; no newlib reentrancy object.\n#ifndef ENGAGE_AWS_ERRNO_H\n#define ENGAGE_AWS_ERRNO_H\n#include_next <errno.h>\n#ifdef __cplusplus\nextern \"C\" {\n#endif\nint *__errno_location(void);\n#ifdef __cplusplus\n}\n#endif\n#undef errno\n#define errno (*__errno_location())\n// SDK rwlock_rdlock returns 35 for recursive write->read deadlock.\n#undef EDEADLK\n#define EDEADLK 35\n#endif\n"
+        }
+      ],
+      "newline": "crlf"
+    },
+    {
+      "path": "switch-include/pthread.h",
+      "source_sha256": null,
+      "patched_sha256": "744707e75a96ad81b92390c3a0f1e0d66d41ca17163697d43b98b45831a6a2db",
+      "edits": [
+        {
+          "start": 0,
+          "end": 0,
+          "text": "#include \"engage_switch_runtime.h\"\n"
+        }
+      ],
+      "newline": "crlf"
+    },
+    {
+      "path": "switch-include/stdio.h",
+      "source_sha256": null,
+      "patched_sha256": "a0a0f0ce235ec342a2b80179c21c59ab2bacdb75d3cf805574445eff0cf1f0bd",
+      "edits": [
+        {
+          "start": 0,
+          "end": 0,
+          "text": "// Experimental SDK stdio declarations: FILE stays opaque, never newlib layout.\n#ifndef ENGAGE_AWS_STDIO_H\n#define ENGAGE_AWS_STDIO_H\n#include <stddef.h>\n#include <stdarg.h>\ntypedef struct EngageSdkFile FILE;\n#define EOF (-1)\n#define SEEK_SET 0\n#define SEEK_CUR 1\n#define SEEK_END 2\n#ifdef __cplusplus\nextern \"C\" {\n#endif\nextern FILE *stdin;\nextern FILE *stdout;\nextern FILE *stderr;\nint fprintf(FILE *, const char *, ...);\nint printf(const char *, ...);\nint sprintf(char *, const char *, ...);\nint snprintf(char *, size_t, const char *, ...);\nint vsnprintf(char *, size_t, const char *, va_list);\nint vfprintf(FILE *, const char *, va_list);\nint sscanf(const char *, const char *, ...);\nint fputs(const char *, FILE *);\nint puts(const char *);\nint fputc(int, FILE *);\nint fgetc(FILE *);\nint getc(FILE *);\nint putc(int, FILE *);\nint fflush(FILE *);\nint fclose(FILE *);\nFILE *fopen(const char *, const char *);\nchar *fgets(char *, int, FILE *);\nsize_t fread(void *, size_t, size_t, FILE *);\nsize_t fwrite(const void *, size_t, size_t, FILE *);\nint fseek(FILE *, long, int);\nlong ftell(FILE *);\nint ferror(FILE *);\nint feof(FILE *);\nvoid clearerr(FILE *);\nint fileno(FILE *);\nvoid perror(const char *);\n#ifdef __cplusplus\n}\n#endif\n#endif\n"
+        }
+      ],
+      "newline": "crlf"
+    },
+    {
+      "path": "aws-lc/crypto/fipsmodule/rand/entropy/internal.h",
+      "source_sha256": "5e09a7151ba63077fdfcecb9e90b30c4bdbd9eb268557eb75163ce69202a821e",
+      "patched_sha256": "9fc677096b9e60d7a02b3917cbb0d6fc1812ce500256daf28bfb68e08b3eecf4",
+      "edits": [
+        {
+          "start": 4828,
+          "end": 4885,
+          "text": "// Original Switch hardware has no Armv8.5 RNDR. Use the existing no-hardware\n// fallback for this platform; never emit a speculative hardware RNG path.\n#if defined(OPENSSL_AARCH64) && !defined(OPENSSL_NO_ASM) && !defined(OPENSSL_SWITCH)\n"
+        }
+      ],
+      "newline": "crlf"
+    }
+  ]
+}

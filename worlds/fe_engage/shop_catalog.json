@@ -1,0 +1,94 @@
+{
+  "locations": [
+    {
+      "mission": 0,
+      "key": "shop.weapon.1",
+      "name": "Weapon Shop - Archipelago Stock 1",
+      "code": 6310322,
+      "shop": "weapon",
+      "story_clears": 0,
+      "price": 500
+    },
+    {
+      "mission": 0,
+      "key": "shop.item.1",
+      "name": "Item Shop - Archipelago Stock 1",
+      "code": 6310323,
+      "shop": "item",
+      "story_clears": 0,
+      "price": 500
+    },
+    {
+      "mission": 0,
+      "key": "shop.weapon.2",
+      "name": "Weapon Shop - Archipelago Stock 2",
+      "code": 6310324,
+      "shop": "weapon",
+      "story_clears": 4,
+      "price": 1000
+    },
+    {
+      "mission": 0,
+      "key": "shop.item.2",
+      "name": "Item Shop - Archipelago Stock 2",
+      "code": 6310325,
+      "shop": "item",
+      "story_clears": 4,
+      "price": 1000
+    },
+    {
+      "mission": 0,
+      "key": "shop.weapon.3",
+      "name": "Weapon Shop - Archipelago Stock 3",
+      "code": 6310326,
+      "shop": "weapon",
+      "story_clears": 7,
+      "price": 1500
+    },
+    {
+      "mission": 0,
+      "key": "shop.item.3",
+      "name": "Item Shop - Archipelago Stock 3",
+      "code": 6310327,
+      "shop": "item",
+      "story_clears": 7,
+      "price": 1500
+    },
+    {
+      "mission": 0,
+      "key": "shop.weapon.4",
+      "name": "Weapon Shop - Archipelago Stock 4",
+      "code": 6310328,
+      "shop": "weapon",
+      "story_clears": 13,
+      "price": 2000
+    },
+    {
+      "mission": 0,
+      "key": "shop.item.4",
+      "name": "Item Shop - Archipelago Stock 4",
+      "code": 6310329,
+      "shop": "item",
+      "story_clears": 13,
+      "price": 2000
+    },
+    {
+      "mission": 0,
+      "key": "shop.weapon.5",
+      "name": "Weapon Shop - Archipelago Stock 5",
+      "code": 6310330,
+      "shop": "weapon",
+      "story_clears": 19,
+      "price": 2500
+    },
+    {
+      "mission": 0,
+      "key": "shop.item.5",
+      "name": "Item Shop - Archipelago Stock 5",
+      "code": 6310331,
+      "shop": "item",
+      "story_clears": 19,
+      "price": 2500
+    }
+  ]
+}

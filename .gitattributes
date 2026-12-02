@@ -1,0 +1,2 @@
+# Preserve the reviewed input bytes on all checkouts for release provenance.
+* -text

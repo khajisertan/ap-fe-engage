@@ -1,0 +1,111 @@
+[MIID_APLoan_Arbalest]
+Arbalest
+
+[MIID_H_APLoan_Arbalest]
+A heavy crossbow for distant
+targets.
+Cannot follow up.
+
+[MIID_APLoan_Fulgur]
+Fulgur
+
+[MIID_H_APLoan_Fulgur]
+Strikes a distant foe with
+lightning.
+Cannot follow up.
+
+[MIID_APLoan_Rime]
+Rime
+
+[MIID_H_APLoan_Rime]
+On hit, 50% chance to freeze for
+one turn.
+Cannot follow up.
+
+[MIID_APLoan_Spellbind]
+Spellbind
+
+[MIID_H_APLoan_Spellbind]
+On hit, 50% chance to silence
+for one turn.
+Cannot follow up.
+
+[MIID_APLoan_Falter]
+Falter
+
+[MIID_H_APLoan_Falter]
+On hit, 50% chance to break the
+foe.
+Cannot follow up.
+
+[MIID_APLoan_AddersFang]
+Adder's Fang
+
+[MIID_H_APLoan_AddersFang]
+Poisons the foe on hit.
+Cannot follow up.
+
+[MIID_APLoan_Crosswind]
+Crosswind
+
+[MIID_H_APLoan_Crosswind]
+A cutting gale. Effective
+against fliers.
+Cannot follow up.
+
+[MIID_APLoan_Rivetbreaker]
+Rivetbreaker
+
+[MIID_H_APLoan_Rivetbreaker]
+A heavy throwing axe. Effective
+against armor.
+Cannot follow up.
+
+[MIID_APLoan_Saddlethorn]
+Saddlethorn
+
+[MIID_H_APLoan_Saddlethorn]
+A barbed throwing spear.
+Effective against cavalry.
+Cannot follow up.
+
+[MIID_APLoan_Scalesplitter]
+Scalesplitter
+
+[MIID_H_APLoan_Scalesplitter]
+A throwing axe that cuts through
+dragon scales.
+Cannot follow up.
+
+[MIID_APLoan_Dawnstar]
+Dawnstar
+
+[MIID_H_APLoan_Dawnstar]
+Deals magic damage.
+Effective against Corrupted.
+Cannot follow up.
+
+[MIID_APLoan_Windlass]
+Windlass
+
+[MIID_H_APLoan_Windlass]
+A powerful, slow-winding
+crossbow.
+Cannot follow up.
+
+[MIID_APLoan_Fulminate]
+Fulminate
+
+[MIID_H_APLoan_Fulminate]
+Calls down a heavy bolt of
+lightning.
+Cannot follow up.
+
+[MIID_APLoan_Phasebolt]
+Phasebolt
+
+[MIID_H_APLoan_Phasebolt]
+Deals 12 fixed base damage.
+Cannot crit.
+Cannot follow up.
+

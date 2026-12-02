@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "profiles": {
+    "engagelink-preview-fixture": {
+      "features": ["release-profile", "engagelink-preview-fixture"],
+      "variant": "-engagelink-preview-fixture",
+      "switch": "EngageLinkPreviewFixture",
+      "purpose": "Read-only Alear EngageLink preview with a local mock partner"
+    },
+    "release-profile": {
+      "features": [
+        "release-profile"
+      ],
+      "variant": "-release-profile",
+      "switch": "ReleaseProfile",
+      "purpose": "Production release"
+    },
+    "shop-recovery-fixture": {
+      "features": [
+        "release-profile",
+        "shop-recovery-fixture"
+      ],
+      "variant": "-shop-recovery-fixture",
+      "switch": "ShopRecoveryFixture",
+      "purpose": "Controlled purchase interruptions and signed-balance inspection"
+    },
+    "battle-recovery-fixture": {
+      "features": [
+        "release-profile",
+        "battle-recovery-fixture"
+      ],
+      "variant": "-battle-recovery-fixture",
+      "switch": "BattleRecoveryFixture",
+      "purpose": "Guest arrival, save refusal and Retry capture faults"
+    },
+    "admission-fixture": {
+      "features": [
+        "release-profile",
+        "admission-fixture"
+      ],
+      "variant": "-admission-fixture",
+      "switch": "AdmissionFixture",
+      "purpose": "Read-only native state snapshots and save-admission probes"
+    },
+    "completion-loot-fixture": {
+      "features": [
+        "release-profile",
+        "completion-loot-fixture"
+      ],
+      "variant": "-completion-loot-fixture",
+      "switch": "CompletionLootFixture",
+      "purpose": "Chapter 4 completion, pending loot and uncertain delivery recovery with combat assist"
+    }
+  }
+}

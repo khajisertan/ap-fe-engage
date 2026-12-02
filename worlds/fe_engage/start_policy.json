@@ -1,0 +1,99 @@
+{
+  "version": 3,
+  "party_size": 4,
+  "starting_gold": 2000,
+  "random_retries": 128,
+  "physical_kinds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8
+  ],
+  "magical_kinds": [
+    6
+  ],
+  "melee_kinds": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8
+  ],
+  "staff_kind": 7,
+  "shop_thresholds": {
+    "M004": 0,
+    "M008": 4,
+    "M011": 7,
+    "M013": 9,
+    "M014": 10,
+    "M016": 12,
+    "M017": 13,
+    "M020": 16,
+    "M023": 19
+  },
+  "opening_formations": {
+    "1": [
+      [
+        6,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        1
+      ]
+    ],
+    "2": [
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "3": [
+      [
+        9,
+        4
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        8,
+        3
+      ]
+    ]
+  },
+  "martial_monk_class": "JID_モンク",
+  "max_martial_monks": 1,
+  "physical_excluded_classes": [
+    "JID_モンク",
+    "JID_ダンサー"
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "locations": [
+    {
+      "mission": 18,
+      "key": "opening.chapter18.recruit.lindon",
+      "name": "Chapter 18 - Lindon Recruitment",
+      "code": 6310047,
+      "authored_order": 3
+    },
+    {
+      "mission": 18,
+      "key": "opening.chapter18.clear",
+      "name": "Chapter 18 - Clear",
+      "code": 6310118,
+      "authored_order": 0
+    },
+    {
+      "mission": 19,
+      "key": "opening.chapter19.recruit.saphir",
+      "name": "Chapter 19 - Saphir Recruitment",
+      "code": 6310048,
+      "authored_order": 4
+    },
+    {
+      "mission": 19,
+      "key": "opening.chapter19.emblem.roy",
+      "name": "Chapter 19 - Roy Recovery",
+      "code": 6310049,
+      "authored_order": 5
+    },
+    {
+      "mission": 19,
+      "key": "opening.chapter19.emblem.micaiah",
+      "name": "Chapter 19 - Micaiah Recovery",
+      "code": 6310050,
+      "authored_order": 6
+    },
+    {
+      "mission": 19,
+      "key": "opening.chapter19.clear",
+      "name": "Chapter 19 - Clear",
+      "code": 6310119,
+      "authored_order": 1
+    },
+    {
+      "mission": 20,
+      "key": "opening.chapter20.emblem.celica",
+      "name": "Chapter 20 - Celica Recovery",
+      "code": 6310051,
+      "authored_order": 7
+    },
+    {
+      "mission": 20,
+      "key": "opening.chapter20.clear",
+      "name": "Chapter 20 - Clear",
+      "code": 6310120,
+      "authored_order": 2
+    }
+  ],
+  "loot": [
+    {
+      "mission": 18,
+      "key": "loot.chapter18.chest.speedwing",
+      "name": "Chapter 18 - Chest (Speedwing)",
+      "code": 6310256,
+      "kind": "chest",
+      "source": {
+        "iid": "IID_はやての羽",
+        "x": 6,
+        "z": 20,
+        "recovery_pid": "PID_M018_シーフ"
+      }
+    },
+    {
+      "mission": 18,
+      "key": "loot.chapter18.chest.second-seal",
+      "name": "Chapter 18 - Chest (Second Seal)",
+      "code": 6310257,
+      "kind": "chest",
+      "source": {
+        "iid": "IID_チェンジプルフ",
+        "x": 27,
+        "z": 11,
+        "recovery_pid": "PID_M018_シーフ"
+      }
+    },
+    {
+      "mission": 19,
+      "key": "loot.chapter19.drop.goddess-icon",
+      "name": "Chapter 19 - Marni Goddess Icon",
+      "code": 6310258,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_女神の像",
+        "x": 19,
+        "z": 11,
+        "pid": "PID_M019_マロン",
+        "slot": 1
+      }
+    },
+    {
+      "mission": 19,
+      "key": "loot.chapter19.drop.brave-lance",
+      "name": "Chapter 19 - Mauvier Brave Lance",
+      "code": 6310259,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_勇者の槍",
+        "x": 18,
+        "z": 11,
+        "pid": "PID_M019_モーヴ",
+        "slot": 0
+      }
+    },
+    {
+      "mission": 19,
+      "key": "loot.chapter19.drop.elixir",
+      "name": "Chapter 19 - Village Ambush Warrior Elixir",
+      "code": 6310260,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_特効薬",
+        "x": 11,
+        "z": 5,
+        "pid": "PID_M019_異形兵_ウォーリアー",
+        "slot": 1
+      }
+    },
+    {
+      "mission": 19,
+      "key": "loot.chapter19.drop.dracoshield",
+      "name": "Chapter 19 - Village Ambush Berserker Dracoshield",
+      "code": 6310261,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_竜の盾",
+        "x": 15,
+        "z": 19,
+        "pid": "PID_M019_異形兵_ベルセルク",
+        "slot": 1
+      }
+    },
+    {
+      "mission": 20,
+      "key": "loot.chapter20.chest.silver-blade",
+      "name": "Chapter 20 - Chest (Silver Blade)",
+      "code": 6310262,
+      "kind": "chest",
+      "source": {
+        "iid": "IID_銀の大剣",
+        "x": 1,
+        "z": 24,
+        "recovery_pid": "PID_M020_シーフ"
+      }
+    },
+    {
+      "mission": 20,
+      "key": "loot.chapter20.chest.rescue",
+      "name": "Chapter 20 - Chest (Rescue)",
+      "code": 6310263,
+      "kind": "chest",
+      "source": {
+        "iid": "IID_レスキュー",
+        "x": 3,
+        "z": 24,
+        "recovery_pid": "PID_M020_シーフ"
+      }
+    },
+    {
+      "mission": 20,
+      "key": "loot.chapter20.chest.brave-bow",
+      "name": "Chapter 20 - Chest (Brave Bow)",
+      "code": 6310264,
+      "kind": "chest",
+      "source": {
+        "iid": "IID_勇者の弓",
+        "x": 17,
+        "z": 24,
+        "recovery_pid": "PID_M020_シーフ"
+      }
+    },
+    {
+      "mission": 20,
+      "key": "loot.chapter20.chest.secret-book",
+      "name": "Chapter 20 - Chest (Secret Book)",
+      "code": 6310265,
+      "kind": "chest",
+      "source": {
+        "iid": "IID_秘伝の書",
+        "x": 19,
+        "z": 24,
+        "recovery_pid": "PID_M020_シーフ"
+      }
+    },
+    {
+      "mission": 20,
+      "key": "loot.chapter20.drop.excalibur",
+      "name": "Chapter 20 - Griss Excalibur",
+      "code": 6310266,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_エクスカリバー",
+        "x": 10,
+        "z": 25,
+        "pid": "PID_M020_グリ",
+        "slot": 0
+      }
+    },
+    {
+      "mission": 20,
+      "key": "loot.chapter20.drop.entrap",
+      "name": "Chapter 20 - High Priest Entrap",
+      "code": 6310267,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_ドロー",
+        "x": 10,
+        "z": 13,
+        "pid": "PID_M020_イルシオン兵_ハイプリースト",
+        "slot": 0
+      }
+    },
+    {
+      "mission": 20,
+      "key": "loot.chapter20.drop.peshkatz",
+      "name": "Chapter 20 - Wolf Knight Peshkatz",
+      "code": 6310268,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_ペシュカド",
+        "x": 10,
+        "z": 19,
+        "pid": "PID_M020_異形兵_ウルフナイト",
+        "slot": 0
+      }
+    }
+  ]
+}

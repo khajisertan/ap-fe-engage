@@ -1,0 +1,3444 @@
+{
+  "schema": 1,
+  "catalogue_version": 2,
+  "game_version": "2.0.0",
+  "status": "offline capability catalogue; native audit pending",
+  "characters": [
+    {
+      "id": "PID_リュール",
+      "name": "Alear",
+      "code": null,
+      "native_class": "JID_神竜ノ子",
+      "gender": 1,
+      "innate_aptitude": 2,
+      "native_level": 1,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_ヴァンドレ",
+      "name": "Vander",
+      "code": 6300001,
+      "native_class": "JID_パラディン",
+      "gender": 1,
+      "innate_aptitude": 8,
+      "native_level": 1,
+      "native_internal_level": 15
+    },
+    {
+      "id": "PID_クラン",
+      "name": "Clanne",
+      "code": 6300002,
+      "native_class": "JID_マージ",
+      "gender": 1,
+      "innate_aptitude": 64,
+      "native_level": 1,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_フラン",
+      "name": "Framme",
+      "code": 6300003,
+      "native_class": "JID_モンク",
+      "gender": 2,
+      "innate_aptitude": 256,
+      "native_level": 1,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_アルフレッド",
+      "name": "Alfred",
+      "code": 6300004,
+      "native_class": "JID_アヴニール下級",
+      "gender": 1,
+      "innate_aptitude": 4,
+      "native_level": 5,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_エーティエ",
+      "name": "Etie",
+      "code": 6300005,
+      "native_class": "JID_アーチャー",
+      "gender": 2,
+      "innate_aptitude": 16,
+      "native_level": 4,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_ブシュロン",
+      "name": "Boucheron",
+      "code": 6300006,
+      "native_class": "JID_アクスファイター",
+      "gender": 1,
+      "innate_aptitude": 8,
+      "native_level": 4,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_セリーヌ",
+      "name": "Celine",
+      "code": 6300007,
+      "native_class": "JID_フロラージュ下級",
+      "gender": 2,
+      "innate_aptitude": 64,
+      "native_level": 5,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_クロエ",
+      "name": "Chloe",
+      "code": 6300008,
+      "native_class": "JID_ランスペガサス",
+      "gender": 2,
+      "innate_aptitude": 4,
+      "native_level": 6,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_ルイ",
+      "name": "Louis",
+      "code": 6300009,
+      "native_class": "JID_ランスアーマー",
+      "gender": 1,
+      "innate_aptitude": 4,
+      "native_level": 6,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_ユナカ",
+      "name": "Yunaka",
+      "code": 6300010,
+      "native_class": "JID_シーフ",
+      "gender": 2,
+      "innate_aptitude": 32,
+      "native_level": 6,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_スタルーク",
+      "name": "Alcryst",
+      "code": 6300011,
+      "native_class": "JID_ティラユール下級",
+      "gender": 1,
+      "innate_aptitude": 16,
+      "native_level": 10,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_シトリニカ",
+      "name": "Citrinne",
+      "code": 6300012,
+      "native_class": "JID_マージ",
+      "gender": 2,
+      "innate_aptitude": 64,
+      "native_level": 10,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_ラピス",
+      "name": "Lapis",
+      "code": 6300013,
+      "native_class": "JID_ソードファイター",
+      "gender": 2,
+      "innate_aptitude": 2,
+      "native_level": 10,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_ディアマンド",
+      "name": "Diamant",
+      "code": 6300014,
+      "native_class": "JID_スュクセサール下級",
+      "gender": 1,
+      "innate_aptitude": 2,
+      "native_level": 11,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_アンバー",
+      "name": "Amber",
+      "code": 6300015,
+      "native_class": "JID_ランスナイト",
+      "gender": 1,
+      "innate_aptitude": 4,
+      "native_level": 11,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_ジェーデ",
+      "name": "Jade",
+      "code": 6300016,
+      "native_class": "JID_アクスアーマー",
+      "gender": 2,
+      "innate_aptitude": 8,
+      "native_level": 12,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_アイビー",
+      "name": "Ivy",
+      "code": 6300017,
+      "native_class": "JID_リンドブルム下級",
+      "gender": 2,
+      "innate_aptitude": 64,
+      "native_level": 17,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_カゲツ",
+      "name": "Kagetsu",
+      "code": 6300018,
+      "native_class": "JID_ソードマスター",
+      "gender": 1,
+      "innate_aptitude": 2,
+      "native_level": 1,
+      "native_internal_level": 15
+    },
+    {
+      "id": "PID_ゼルコバ",
+      "name": "Zelkov",
+      "code": 6300019,
+      "native_class": "JID_シーフ",
+      "gender": 1,
+      "innate_aptitude": 32,
+      "native_level": 17,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_フォガート",
+      "name": "Fogado",
+      "code": 6300020,
+      "native_class": "JID_クピードー下級",
+      "gender": 1,
+      "innate_aptitude": 16,
+      "native_level": 17,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_パンドロ",
+      "name": "Pandreo",
+      "code": 6300021,
+      "native_class": "JID_ハイプリースト",
+      "gender": 1,
+      "innate_aptitude": 128,
+      "native_level": 1,
+      "native_internal_level": 15
+    },
+    {
+      "id": "PID_ボネ",
+      "name": "Bunet",
+      "code": 6300022,
+      "native_class": "JID_グレートナイト",
+      "gender": 1,
+      "innate_aptitude": 2,
+      "native_level": 1,
+      "native_internal_level": 15
+    },
+    {
+      "id": "PID_ミスティラ",
+      "name": "Timerra",
+      "code": 6300023,
+      "native_class": "JID_ピッチフォーク下級",
+      "gender": 2,
+      "innate_aptitude": 4,
+      "native_level": 18,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_パネトネ",
+      "name": "Panette",
+      "code": 6300024,
+      "native_class": "JID_ベルセルク",
+      "gender": 2,
+      "innate_aptitude": 32,
+      "native_level": 1,
+      "native_internal_level": 15
+    },
+    {
+      "id": "PID_メリン",
+      "name": "Merrin",
+      "code": 6300025,
+      "native_class": "JID_ウルフナイト",
+      "gender": 2,
+      "innate_aptitude": 32,
+      "native_level": 1,
+      "native_internal_level": 15
+    },
+    {
+      "id": "PID_オルテンシア",
+      "name": "Hortensia",
+      "code": 6300026,
+      "native_class": "JID_スレイプニル下級",
+      "gender": 2,
+      "innate_aptitude": 128,
+      "native_level": 19,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_セアダス",
+      "name": "Seadall",
+      "code": 6300027,
+      "native_class": "JID_ダンサー",
+      "gender": 1,
+      "innate_aptitude": 256,
+      "native_level": 15,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_ロサード",
+      "name": "Rosado",
+      "code": 6300028,
+      "native_class": "JID_ドラゴンナイト",
+      "gender": 1,
+      "innate_aptitude": 8,
+      "native_level": 3,
+      "native_internal_level": 17
+    },
+    {
+      "id": "PID_ゴルドマリー",
+      "name": "Goldmary",
+      "code": 6300029,
+      "native_class": "JID_ブレイブヒーロー",
+      "gender": 2,
+      "innate_aptitude": 4,
+      "native_level": 3,
+      "native_internal_level": 17
+    },
+    {
+      "id": "PID_リンデン",
+      "name": "Lindon",
+      "code": 6300030,
+      "native_class": "JID_セイジ",
+      "gender": 1,
+      "innate_aptitude": 128,
+      "native_level": 5,
+      "native_internal_level": 18
+    },
+    {
+      "id": "PID_ザフィーア",
+      "name": "Saphir",
+      "code": 6300031,
+      "native_class": "JID_ウォーリアー",
+      "gender": 2,
+      "innate_aptitude": 8,
+      "native_level": 7,
+      "native_internal_level": 19
+    },
+    {
+      "id": "PID_ヴェイル",
+      "name": "Veyle",
+      "code": 6300032,
+      "native_class": "JID_邪竜ノ娘",
+      "gender": 2,
+      "innate_aptitude": 64,
+      "native_level": 35,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_モーヴ",
+      "name": "Mauvier",
+      "code": 6300033,
+      "native_class": "JID_ロイヤルナイト",
+      "gender": 1,
+      "innate_aptitude": 128,
+      "native_level": 12,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_アンナ",
+      "name": "Anna",
+      "code": 6300034,
+      "native_class": "JID_アクスファイター",
+      "gender": 2,
+      "innate_aptitude": 16,
+      "native_level": 5,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_ジャン",
+      "name": "Jean",
+      "code": 6300035,
+      "native_class": "JID_モンク",
+      "gender": 1,
+      "innate_aptitude": 256,
+      "native_level": 1,
+      "native_internal_level": 0
+    }
+  ],
+  "emblems": [
+    {
+      "id": "GID_マルス",
+      "name": "Marth",
+      "code": 6300101,
+      "forms": [
+        "GID_マルス"
+      ],
+      "linked_person": null,
+      "adapter": "god-pool"
+    },
+    {
+      "id": "GID_シグルド",
+      "name": "Sigurd",
+      "code": 6300102,
+      "forms": [
+        "GID_シグルド"
+      ],
+      "linked_person": null,
+      "adapter": "god-pool"
+    },
+    {
+      "id": "GID_セリカ",
+      "name": "Celica",
+      "code": 6300103,
+      "forms": [
+        "GID_セリカ"
+      ],
+      "linked_person": null,
+      "adapter": "god-pool"
+    },
+    {
+      "id": "GID_ミカヤ",
+      "name": "Micaiah",
+      "code": 6300104,
+      "forms": [
+        "GID_ミカヤ"
+      ],
+      "linked_person": null,
+      "adapter": "god-pool"
+    },
+    {
+      "id": "GID_ロイ",
+      "name": "Roy",
+      "code": 6300105,
+      "forms": [
+        "GID_ロイ"
+      ],
+      "linked_person": null,
+      "adapter": "god-pool"
+    },
+    {
+      "id": "GID_リーフ",
+      "name": "Leif",
+      "code": 6300106,
+      "forms": [
+        "GID_リーフ"
+      ],
+      "linked_person": null,
+      "adapter": "god-pool"
+    },
+    {
+      "id": "GID_ルキナ",
+      "name": "Lucina",
+      "code": 6300107,
+      "forms": [
+        "GID_ルキナ"
+      ],
+      "linked_person": null,
+      "adapter": "god-pool"
+    },
+    {
+      "id": "GID_リン",
+      "name": "Lyn",
+      "code": 6300108,
+      "forms": [
+        "GID_リン"
+      ],
+      "linked_person": null,
+      "adapter": "god-pool"
+    },
+    {
+      "id": "GID_アイク",
+      "name": "Ike",
+      "code": 6300109,
+      "forms": [
+        "GID_アイク"
+      ],
+      "linked_person": null,
+      "adapter": "god-pool"
+    },
+    {
+      "id": "GID_ベレト",
+      "name": "Byleth",
+      "code": 6300110,
+      "forms": [
+        "GID_ベレト"
+      ],
+      "linked_person": null,
+      "adapter": "god-pool"
+    },
+    {
+      "id": "GID_カムイ",
+      "name": "Corrin",
+      "code": 6300111,
+      "forms": [
+        "GID_カムイ"
+      ],
+      "linked_person": null,
+      "adapter": "god-pool"
+    },
+    {
+      "id": "GID_エイリーク",
+      "name": "Eirika",
+      "code": 6300112,
+      "forms": [
+        "GID_エイリーク",
+        "GID_エフラム"
+      ],
+      "linked_person": null,
+      "adapter": "god-pool"
+    },
+    {
+      "id": "GID_リュール",
+      "name": "Emblem Alear",
+      "code": 6300113,
+      "forms": [
+        "GID_リュール"
+      ],
+      "linked_person": "PID_リュール",
+      "adapter": "linked-pending"
+    }
+  ],
+  "classes": [
+    {
+      "id": "JID_アクスアーマー",
+      "name_key": "MJID_AxArmor",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [
+        "JID_ジェネラル",
+        "JID_グレートナイト"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "3": 1
+      },
+      "weapon_ranks": {
+        "3": "B"
+      }
+    },
+    {
+      "id": "JID_アクスナイト",
+      "name_key": "MJID_AxKnight",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [
+        "JID_パラディン",
+        "JID_ウルフナイト"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "3": 1
+      },
+      "weapon_ranks": {
+        "3": "B"
+      }
+    },
+    {
+      "id": "JID_アクスファイター",
+      "name_key": "MJID_AxFighter",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [
+        "JID_ベルセルク",
+        "JID_ウォーリアー"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "3": 1
+      },
+      "weapon_ranks": {
+        "3": "B"
+      }
+    },
+    {
+      "id": "JID_アクスペガサス",
+      "name_key": "MJID_AxPegasus",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 15,
+      "randomizable": true,
+      "promotions": [
+        "JID_グリフォンナイト",
+        "JID_ドラゴンナイト"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "3": 1
+      },
+      "weapon_ranks": {
+        "3": "B"
+      }
+    },
+    {
+      "id": "JID_アヴニール",
+      "name_key": "MJID_Avenir",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [],
+      "base_classes": [
+        "JID_アヴニール下級"
+      ],
+      "weapons": {
+        "1": 1,
+        "2": 1
+      },
+      "weapon_ranks": {
+        "1": "B",
+        "2": "A"
+      }
+    },
+    {
+      "id": "JID_アヴニール下級",
+      "name_key": "MJID_AvenirLC",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [
+        "JID_アヴニール"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "2": 1
+      },
+      "weapon_ranks": {
+        "2": "B"
+      }
+    },
+    {
+      "id": "JID_アーチャー",
+      "name_key": "MJID_Archer",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [
+        "JID_スナイパー",
+        "JID_ボウナイト"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "4": 1
+      },
+      "weapon_ranks": {
+        "4": "B"
+      }
+    },
+    {
+      "id": "JID_ウォーリアー",
+      "name_key": "MJID_Warrior",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_アクスファイター"
+      ],
+      "weapons": {
+        "3": 1,
+        "4": 1
+      },
+      "weapon_ranks": {
+        "3": "A",
+        "4": "C+"
+      }
+    },
+    {
+      "id": "JID_ウルフナイト",
+      "name_key": "MJID_WolfKnight",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_アクスナイト",
+        "JID_ソードナイト",
+        "JID_ランスナイト"
+      ],
+      "weapons": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "5": 1
+      },
+      "weapon_ranks": {
+        "1": "B+",
+        "2": "B+",
+        "3": "B+",
+        "5": "A+"
+      }
+    },
+    {
+      "id": "JID_クピードー",
+      "name_key": "MJID_Cupido",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [],
+      "base_classes": [
+        "JID_クピードー下級"
+      ],
+      "weapons": {
+        "1": 1,
+        "4": 1
+      },
+      "weapon_ranks": {
+        "1": "B",
+        "4": "A"
+      }
+    },
+    {
+      "id": "JID_クピードー下級",
+      "name_key": "MJID_CupidoLC",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [
+        "JID_クピードー"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "4": 1
+      },
+      "weapon_ranks": {
+        "4": "B"
+      }
+    },
+    {
+      "id": "JID_グリフォンナイト",
+      "name_key": "MJID_GriffonKnight",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_アクスペガサス",
+        "JID_ソードペガサス",
+        "JID_ランスペガサス"
+      ],
+      "weapons": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "7": 1
+      },
+      "weapon_ranks": {
+        "1": "A+",
+        "2": "A+",
+        "3": "A+",
+        "7": "C+"
+      }
+    },
+    {
+      "id": "JID_グレートナイト",
+      "name_key": "MJID_GreatKnight",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_アクスアーマー",
+        "JID_ソードアーマー",
+        "JID_ランスアーマー"
+      ],
+      "weapons": {
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "weapon_ranks": {
+        "1": "B+",
+        "2": "B+",
+        "3": "B+"
+      }
+    },
+    {
+      "id": "JID_シーフ",
+      "name_key": "MJID_Thief",
+      "tier": 0,
+      "max_level": 40,
+      "internal_offset": 0,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [],
+      "weapons": {
+        "5": 1
+      },
+      "weapon_ranks": {
+        "5": "S"
+      }
+    },
+    {
+      "id": "JID_ジェネラル",
+      "name_key": "MJID_General",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_アクスアーマー",
+        "JID_ソードアーマー",
+        "JID_ランスアーマー"
+      ],
+      "weapons": {
+        "1": 2,
+        "2": 2,
+        "3": 2
+      },
+      "weapon_ranks": {
+        "1": "A+",
+        "2": "A+",
+        "3": "A+"
+      }
+    },
+    {
+      "id": "JID_スナイパー",
+      "name_key": "MJID_Sniper",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_アーチャー"
+      ],
+      "weapons": {
+        "4": 1
+      },
+      "weapon_ranks": {
+        "4": "S"
+      }
+    },
+    {
+      "id": "JID_スュクセサール",
+      "name_key": "MJID_Successeur",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [],
+      "base_classes": [
+        "JID_スュクセサール下級"
+      ],
+      "weapons": {
+        "1": 1,
+        "3": 1
+      },
+      "weapon_ranks": {
+        "1": "S",
+        "3": "A"
+      }
+    },
+    {
+      "id": "JID_スュクセサール下級",
+      "name_key": "MJID_SuccesseurLC",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [
+        "JID_スュクセサール"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "1": 1
+      },
+      "weapon_ranks": {
+        "1": "B"
+      }
+    },
+    {
+      "id": "JID_スレイプニル",
+      "name_key": "MJID_Sleipnir",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [],
+      "base_classes": [
+        "JID_スレイプニル下級"
+      ],
+      "weapons": {
+        "6": 1,
+        "7": 1
+      },
+      "weapon_ranks": {
+        "6": "B",
+        "7": "S"
+      }
+    },
+    {
+      "id": "JID_スレイプニル下級",
+      "name_key": "MJID_SleipnirLC",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [
+        "JID_スレイプニル"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "6": 1,
+        "7": 1
+      },
+      "weapon_ranks": {
+        "6": "B",
+        "7": "B"
+      }
+    },
+    {
+      "id": "JID_セイジ",
+      "name_key": "MJID_Sage",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_マージ"
+      ],
+      "weapons": {
+        "6": 1,
+        "7": 1
+      },
+      "weapon_ranks": {
+        "6": "S",
+        "7": "B+"
+      }
+    },
+    {
+      "id": "JID_ソードアーマー",
+      "name_key": "MJID_SwordArmor",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [
+        "JID_ジェネラル",
+        "JID_グレートナイト"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "1": 1
+      },
+      "weapon_ranks": {
+        "1": "B"
+      }
+    },
+    {
+      "id": "JID_ソードナイト",
+      "name_key": "MJID_SwordKnight",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [
+        "JID_パラディン",
+        "JID_ウルフナイト"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "1": 1
+      },
+      "weapon_ranks": {
+        "1": "B"
+      }
+    },
+    {
+      "id": "JID_ソードファイター",
+      "name_key": "MJID_SwordFighter",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [
+        "JID_ソードマスター",
+        "JID_ブレイブヒーロー"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "1": 1
+      },
+      "weapon_ranks": {
+        "1": "B"
+      }
+    },
+    {
+      "id": "JID_ソードペガサス",
+      "name_key": "MJID_SwordPegasus",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 15,
+      "randomizable": true,
+      "promotions": [
+        "JID_グリフォンナイト",
+        "JID_ドラゴンナイト"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "1": 1
+      },
+      "weapon_ranks": {
+        "1": "B"
+      }
+    },
+    {
+      "id": "JID_ソードマスター",
+      "name_key": "MJID_SwordMaster",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_ソードファイター"
+      ],
+      "weapons": {
+        "1": 1
+      },
+      "weapon_ranks": {
+        "1": "S"
+      }
+    },
+    {
+      "id": "JID_ダンサー",
+      "name_key": "MJID_Dancer",
+      "tier": 0,
+      "max_level": 40,
+      "internal_offset": 0,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [],
+      "base_classes": [],
+      "weapons": {
+        "8": 1
+      },
+      "weapon_ranks": {
+        "8": "A"
+      }
+    },
+    {
+      "id": "JID_ティラユール",
+      "name_key": "MJID_Tirailleur",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [],
+      "base_classes": [
+        "JID_ティラユール下級"
+      ],
+      "weapons": {
+        "4": 1
+      },
+      "weapon_ranks": {
+        "4": "S"
+      }
+    },
+    {
+      "id": "JID_ティラユール下級",
+      "name_key": "MJID_TirailleurLC",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [
+        "JID_ティラユール"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "4": 1
+      },
+      "weapon_ranks": {
+        "4": "B"
+      }
+    },
+    {
+      "id": "JID_ドラゴンナイト",
+      "name_key": "MJID_DragonKnight",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_アクスペガサス",
+        "JID_ソードペガサス",
+        "JID_ランスペガサス"
+      ],
+      "weapons": {
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "weapon_ranks": {
+        "1": "B+",
+        "2": "B+",
+        "3": "B+"
+      }
+    },
+    {
+      "id": "JID_ハイプリースト",
+      "name_key": "MJID_HighPriest",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_モンク"
+      ],
+      "weapons": {
+        "6": 1,
+        "7": 1,
+        "8": 1
+      },
+      "weapon_ranks": {
+        "6": "B+",
+        "7": "S",
+        "8": "C+"
+      }
+    },
+    {
+      "id": "JID_ハルバーディア",
+      "name_key": "MJID_Halberdier",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_ランスファイター"
+      ],
+      "weapons": {
+        "2": 1
+      },
+      "weapon_ranks": {
+        "2": "S"
+      }
+    },
+    {
+      "id": "JID_パラディン",
+      "name_key": "MJID_Paladin",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_アクスナイト",
+        "JID_ソードナイト",
+        "JID_ランスナイト"
+      ],
+      "weapons": {
+        "1": 2,
+        "2": 2,
+        "3": 2
+      },
+      "weapon_ranks": {
+        "1": "A+",
+        "2": "A+",
+        "3": "A+"
+      }
+    },
+    {
+      "id": "JID_ピッチフォーク",
+      "name_key": "MJID_Pitchfork",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [],
+      "base_classes": [
+        "JID_ピッチフォーク下級"
+      ],
+      "weapons": {
+        "2": 1
+      },
+      "weapon_ranks": {
+        "2": "S"
+      }
+    },
+    {
+      "id": "JID_ピッチフォーク下級",
+      "name_key": "MJID_PitchforkLC",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [
+        "JID_ピッチフォーク"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "2": 1
+      },
+      "weapon_ranks": {
+        "2": "B"
+      }
+    },
+    {
+      "id": "JID_フロラージュ",
+      "name_key": "MJID_Fleurage",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [],
+      "base_classes": [
+        "JID_フロラージュ下級"
+      ],
+      "weapons": {
+        "1": 1,
+        "6": 1,
+        "7": 1
+      },
+      "weapon_ranks": {
+        "1": "B",
+        "6": "A",
+        "7": "B"
+      }
+    },
+    {
+      "id": "JID_フロラージュ下級",
+      "name_key": "MJID_FleurageLC",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [
+        "JID_フロラージュ"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "1": 1,
+        "6": 1
+      },
+      "weapon_ranks": {
+        "1": "B",
+        "6": "B"
+      }
+    },
+    {
+      "id": "JID_ブレイブヒーロー",
+      "name_key": "MJID_BraveHero",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_ソードファイター"
+      ],
+      "weapons": {
+        "1": 1,
+        "2": 2,
+        "3": 2
+      },
+      "weapon_ranks": {
+        "1": "A",
+        "2": "C+",
+        "3": "C+"
+      }
+    },
+    {
+      "id": "JID_ベルセルク",
+      "name_key": "MJID_Berserker",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_アクスファイター"
+      ],
+      "weapons": {
+        "3": 1
+      },
+      "weapon_ranks": {
+        "3": "S"
+      }
+    },
+    {
+      "id": "JID_ボウナイト",
+      "name_key": "MJID_BowKnight",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_アーチャー"
+      ],
+      "weapons": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 1
+      },
+      "weapon_ranks": {
+        "1": "C+",
+        "2": "C+",
+        "3": "C+",
+        "4": "A"
+      }
+    },
+    {
+      "id": "JID_マスターモンク",
+      "name_key": "MJID_MasterMonk",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_モンク"
+      ],
+      "weapons": {
+        "7": 1,
+        "8": 1
+      },
+      "weapon_ranks": {
+        "7": "A",
+        "8": "S"
+      }
+    },
+    {
+      "id": "JID_マージ",
+      "name_key": "MJID_Mage",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [
+        "JID_セイジ",
+        "JID_マージナイト"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "6": 1
+      },
+      "weapon_ranks": {
+        "6": "B"
+      }
+    },
+    {
+      "id": "JID_マージナイト",
+      "name_key": "MJID_MageKnight",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_マージ"
+      ],
+      "weapons": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "6": 1
+      },
+      "weapon_ranks": {
+        "1": "B+",
+        "2": "B+",
+        "3": "B+",
+        "6": "A"
+      }
+    },
+    {
+      "id": "JID_モンク",
+      "name_key": "MJID_Monk",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [
+        "JID_マスターモンク",
+        "JID_ハイプリースト"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "7": 1,
+        "8": 1
+      },
+      "weapon_ranks": {
+        "7": "B",
+        "8": "C"
+      }
+    },
+    {
+      "id": "JID_ランスアーマー",
+      "name_key": "MJID_LanceArmor",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [
+        "JID_ジェネラル",
+        "JID_グレートナイト"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "2": 1
+      },
+      "weapon_ranks": {
+        "2": "B"
+      }
+    },
+    {
+      "id": "JID_ランスナイト",
+      "name_key": "MJID_LanceKnight",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [
+        "JID_パラディン",
+        "JID_ウルフナイト"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "2": 1
+      },
+      "weapon_ranks": {
+        "2": "B"
+      }
+    },
+    {
+      "id": "JID_ランスファイター",
+      "name_key": "MJID_LanceFighter",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [
+        "JID_ハルバーディア",
+        "JID_ロイヤルナイト"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "2": 1
+      },
+      "weapon_ranks": {
+        "2": "B"
+      }
+    },
+    {
+      "id": "JID_ランスペガサス",
+      "name_key": "MJID_LancePegasus",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 15,
+      "randomizable": true,
+      "promotions": [
+        "JID_グリフォンナイト",
+        "JID_ドラゴンナイト"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "2": 1
+      },
+      "weapon_ranks": {
+        "2": "B"
+      }
+    },
+    {
+      "id": "JID_リンドブルム",
+      "name_key": "MJID_Lindwurm",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [],
+      "base_classes": [
+        "JID_リンドブルム下級"
+      ],
+      "weapons": {
+        "6": 1,
+        "7": 1
+      },
+      "weapon_ranks": {
+        "6": "S",
+        "7": "B"
+      }
+    },
+    {
+      "id": "JID_リンドブルム下級",
+      "name_key": "MJID_LindwurmLC",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [
+        "JID_リンドブルム"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "6": 1,
+        "7": 1
+      },
+      "weapon_ranks": {
+        "6": "B",
+        "7": "B"
+      }
+    },
+    {
+      "id": "JID_ロイヤルナイト",
+      "name_key": "MJID_RoyalKnight",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 11,
+      "randomizable": true,
+      "promotions": [],
+      "base_classes": [
+        "JID_ランスファイター"
+      ],
+      "weapons": {
+        "2": 1,
+        "7": 1
+      },
+      "weapon_ranks": {
+        "2": "A",
+        "7": "C+"
+      }
+    },
+    {
+      "id": "JID_神竜ノ子",
+      "name_key": "MJID_DragonLord",
+      "tier": 0,
+      "max_level": 20,
+      "internal_offset": 0,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [
+        "JID_神竜ノ王"
+      ],
+      "base_classes": [],
+      "weapons": {
+        "1": 1
+      },
+      "weapon_ranks": {
+        "1": "B"
+      }
+    },
+    {
+      "id": "JID_神竜ノ王",
+      "name_key": "MJID_DragonKing",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [],
+      "base_classes": [
+        "JID_神竜ノ子"
+      ],
+      "weapons": {
+        "1": 1,
+        "8": 1
+      },
+      "weapon_ranks": {
+        "1": "A",
+        "8": "B"
+      }
+    },
+    {
+      "id": "JID_邪竜ノ娘",
+      "name_key": "MJID_ShadowPrincess",
+      "tier": 0,
+      "max_level": 40,
+      "internal_offset": 0,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [],
+      "base_classes": [],
+      "weapons": {
+        "5": 1,
+        "6": 1
+      },
+      "weapon_ranks": {
+        "5": "B",
+        "6": "S"
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "IID_鉄の剣",
+      "code": 6300201,
+      "name": "Iron Sword",
+      "name_key": "MIID_IronSword",
+      "kind": 1,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_傷薬",
+      "code": 6300202,
+      "name": "Vulnerary",
+      "name_key": "MIID_Vulnerary",
+      "kind": 10,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 4
+    },
+    {
+      "id": "IID_リベラシオン",
+      "code": 6300203,
+      "name": "Liberation",
+      "name_key": "MIID_Liberation",
+      "kind": 1,
+      "rank": "D",
+      "equip_condition": "SID_リベラシオン装備可能",
+      "native_flag": 1
+    },
+    {
+      "id": "IID_ほそみの剣",
+      "code": 6301003,
+      "name": "Small Sword",
+      "name_key": "MIID_SmallSword",
+      "kind": 1,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_鋼の剣",
+      "code": 6301005,
+      "name": "Steel Sword",
+      "name_key": "MIID_SteelSword",
+      "kind": 1,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_銀の剣",
+      "code": 6301006,
+      "name": "Silver Sword",
+      "name_key": "MIID_SilverSword",
+      "kind": 1,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_アーマーキラー",
+      "code": 6301007,
+      "name": "Armorslayer",
+      "name_key": "MIID_Armorslayer",
+      "kind": 1,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_キルソード",
+      "code": 6301008,
+      "name": "Killing Edge",
+      "name_key": "MIID_KillingEdge",
+      "kind": 1,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_いかづちの剣",
+      "code": 6301009,
+      "name": "Thunder Sword",
+      "name_key": "MIID_ThunderSword",
+      "kind": 1,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 65536
+    },
+    {
+      "id": "IID_倭刀",
+      "code": 6301010,
+      "name": "Japanese Sword",
+      "name_key": "MIID_JapaneseSword",
+      "kind": 1,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ドラゴンキラー",
+      "code": 6301011,
+      "name": "Dragonslayer",
+      "name_key": "MIID_Dragonslayer",
+      "kind": 1,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_勇者の剣",
+      "code": 6301012,
+      "name": "Brave Sword",
+      "name_key": "MIID_BraveSword",
+      "kind": 1,
+      "rank": "A",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ヴィレグランツ",
+      "code": 6301015,
+      "name": "Wille Glanz",
+      "name_key": "MIID_WilleGlanz",
+      "kind": 1,
+      "rank": "D",
+      "equip_condition": "SID_ヴィレグランツ装備可能",
+      "native_flag": 1
+    },
+    {
+      "id": "IID_クラドホルグ",
+      "code": 6301016,
+      "name": "God Sword",
+      "name_key": "MIID_GodSword",
+      "kind": 1,
+      "rank": "S",
+      "equip_condition": null,
+      "native_flag": 1
+    },
+    {
+      "id": "IID_鉄の大剣",
+      "code": 6301017,
+      "name": "Iron Sword L",
+      "name_key": "MIID_IronSwordL",
+      "kind": 1,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_鋼の大剣",
+      "code": 6301018,
+      "name": "Steel Sword L",
+      "name_key": "MIID_SteelSwordL",
+      "kind": 1,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_銀の大剣",
+      "code": 6301019,
+      "name": "Silver Sword L",
+      "name_key": "MIID_SilverSwordL",
+      "kind": 1,
+      "rank": "A",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ゲオルギオス",
+      "code": 6301020,
+      "name": "God Sword L",
+      "name_key": "MIID_GodSwordL",
+      "kind": 1,
+      "rank": "S",
+      "equip_condition": null,
+      "native_flag": 1
+    },
+    {
+      "id": "IID_ほそみの槍",
+      "code": 6301025,
+      "name": "Small Lance",
+      "name_key": "MIID_SmallLance",
+      "kind": 2,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_鉄の槍",
+      "code": 6301026,
+      "name": "Iron Lance",
+      "name_key": "MIID_IronLance",
+      "kind": 2,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_鋼の槍",
+      "code": 6301027,
+      "name": "Steel Lance",
+      "name_key": "MIID_SteelLance",
+      "kind": 2,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_銀の槍",
+      "code": 6301028,
+      "name": "Silver Lance",
+      "name_key": "MIID_SilverLance",
+      "kind": 2,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_手槍",
+      "code": 6301029,
+      "name": "Hand Lance",
+      "name_key": "MIID_HandLance",
+      "kind": 2,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ナイトキラー",
+      "code": 6301030,
+      "name": "Rider Killer",
+      "name_key": "MIID_RiderKiller",
+      "kind": 2,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_キラーランス",
+      "code": 6301031,
+      "name": "Killer Lance",
+      "name_key": "MIID_KillerLance",
+      "kind": 2,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ほのおの槍",
+      "code": 6301032,
+      "name": "Flame Spear",
+      "name_key": "MIID_FlameSpear",
+      "kind": 2,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 65536
+    },
+    {
+      "id": "IID_スレンドスピア",
+      "code": 6301033,
+      "name": "Spear",
+      "name_key": "MIID_Spear",
+      "kind": 2,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_勇者の槍",
+      "code": 6301034,
+      "name": "Brave Lance",
+      "name_key": "MIID_BraveLance",
+      "kind": 2,
+      "rank": "A",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ブリューナク",
+      "code": 6301035,
+      "name": "God Lance",
+      "name_key": "MIID_GodLance",
+      "kind": 2,
+      "rank": "S",
+      "equip_condition": null,
+      "native_flag": 1
+    },
+    {
+      "id": "IID_鉄の大槍",
+      "code": 6301036,
+      "name": "Iron Lance L",
+      "name_key": "MIID_IronLanceL",
+      "kind": 2,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_鋼の大槍",
+      "code": 6301037,
+      "name": "Steel Lance L",
+      "name_key": "MIID_SteelLanceL",
+      "kind": 2,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_銀の大槍",
+      "code": 6301038,
+      "name": "Silver Lance L",
+      "name_key": "MIID_SilverLanceL",
+      "kind": 2,
+      "rank": "A",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ヴェノマス",
+      "code": 6301039,
+      "name": "God Lance L",
+      "name_key": "MIID_GodLanceL",
+      "kind": 2,
+      "rank": "S",
+      "equip_condition": null,
+      "native_flag": 1
+    },
+    {
+      "id": "IID_トライゾン",
+      "code": 6301040,
+      "name": "Trahison",
+      "name_key": "MIID_Trahison",
+      "kind": 2,
+      "rank": "A",
+      "equip_condition": null,
+      "native_flag": 1
+    },
+    {
+      "id": "IID_ショートアクス",
+      "code": 6301043,
+      "name": "Small Axe",
+      "name_key": "MIID_SmallAxe",
+      "kind": 3,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_鉄の斧",
+      "code": 6301044,
+      "name": "Iron Axe",
+      "name_key": "MIID_IronAxe",
+      "kind": 3,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_鋼の斧",
+      "code": 6301045,
+      "name": "Steel Axe",
+      "name_key": "MIID_SteelAxe",
+      "kind": 3,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_銀の斧",
+      "code": 6301046,
+      "name": "Silver Axe",
+      "name_key": "MIID_SilverAxe",
+      "kind": 3,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_手斧",
+      "code": 6301047,
+      "name": "Hand Axe",
+      "name_key": "MIID_HandAxe",
+      "kind": 3,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ハンマー",
+      "code": 6301048,
+      "name": "Hammer",
+      "name_key": "MIID_Hammer",
+      "kind": 3,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ポールアクス",
+      "code": 6301049,
+      "name": "Pole Axe",
+      "name_key": "MIID_PoleAxe",
+      "kind": 3,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_キラーアクス",
+      "code": 6301050,
+      "name": "Killer Axe",
+      "name_key": "MIID_KillerAxe",
+      "kind": 3,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_トマホーク",
+      "code": 6301051,
+      "name": "Tomahawk",
+      "name_key": "MIID_Tomahawk",
+      "kind": 3,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_勇者の斧",
+      "code": 6301052,
+      "name": "Brave Axe",
+      "name_key": "MIID_BraveAxe",
+      "kind": 3,
+      "rank": "A",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_フラガラッハ",
+      "code": 6301053,
+      "name": "God Axe",
+      "name_key": "MIID_GodAxe",
+      "kind": 3,
+      "rank": "S",
+      "equip_condition": null,
+      "native_flag": 1
+    },
+    {
+      "id": "IID_鉄の大斧",
+      "code": 6301054,
+      "name": "Iron Axe L",
+      "name_key": "MIID_IronAxeL",
+      "kind": 3,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_鋼の大斧",
+      "code": 6301055,
+      "name": "Steel Axe L",
+      "name_key": "MIID_SteelAxeL",
+      "kind": 3,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_銀の大斧",
+      "code": 6301056,
+      "name": "Silver Axe L",
+      "name_key": "MIID_SilverAxeL",
+      "kind": 3,
+      "rank": "A",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_かぜの大斧",
+      "code": 6301057,
+      "name": "Wind Axe L",
+      "name_key": "MIID_WindAxeL",
+      "kind": 3,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 65536
+    },
+    {
+      "id": "IID_ウコンバサラ",
+      "code": 6301058,
+      "name": "God Axe L",
+      "name_key": "MIID_GodAxeL",
+      "kind": 3,
+      "rank": "S",
+      "equip_condition": null,
+      "native_flag": 1
+    },
+    {
+      "id": "IID_ルヴァンシュ",
+      "code": 6301059,
+      "name": "Levanche",
+      "name_key": "MIID_Levanche",
+      "kind": 3,
+      "rank": "A",
+      "equip_condition": null,
+      "native_flag": 1
+    },
+    {
+      "id": "IID_ショートボウ",
+      "code": 6301063,
+      "name": "Short Bow",
+      "name_key": "MIID_ShortBow",
+      "kind": 4,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_鉄の弓",
+      "code": 6301064,
+      "name": "Iron Bow",
+      "name_key": "MIID_IronBow",
+      "kind": 4,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_鋼の弓",
+      "code": 6301065,
+      "name": "Steel Bow",
+      "name_key": "MIID_SteelBow",
+      "kind": 4,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_銀の弓",
+      "code": 6301066,
+      "name": "Silver Bow",
+      "name_key": "MIID_SilverBow",
+      "kind": 4,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_長弓",
+      "code": 6301067,
+      "name": "Long Bow",
+      "name_key": "MIID_LongBow",
+      "kind": 4,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_キラーボウ",
+      "code": 6301068,
+      "name": "Killer Bow",
+      "name_key": "MIID_KillerBow",
+      "kind": 4,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_光の弓",
+      "code": 6301069,
+      "name": "Light Bow",
+      "name_key": "MIID_LightBow",
+      "kind": 4,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 65536
+    },
+    {
+      "id": "IID_勇者の弓",
+      "code": 6301070,
+      "name": "Brave Bow",
+      "name_key": "MIID_BraveBow",
+      "kind": 4,
+      "rank": "A",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_レンダウィル",
+      "code": 6301071,
+      "name": "God Bow",
+      "name_key": "MIID_GodBow",
+      "kind": 4,
+      "rank": "S",
+      "equip_condition": null,
+      "native_flag": 1
+    },
+    {
+      "id": "IID_ショートナイフ",
+      "code": 6301073,
+      "name": "Small Knife",
+      "name_key": "MIID_SmallKnife",
+      "kind": 5,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_鉄のナイフ",
+      "code": 6301074,
+      "name": "Iron Knife",
+      "name_key": "MIID_IronKnife",
+      "kind": 5,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_鋼のナイフ",
+      "code": 6301075,
+      "name": "Steel Knife",
+      "name_key": "MIID_SteelKnife",
+      "kind": 5,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_銀のナイフ",
+      "code": 6301076,
+      "name": "Silver Knife",
+      "name_key": "MIID_SilverKnife",
+      "kind": 5,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_カルド",
+      "code": 6301077,
+      "name": "Kard",
+      "name_key": "MIID_Kard",
+      "kind": 5,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_スティレット",
+      "code": 6301078,
+      "name": "Stiletto",
+      "name_key": "MIID_Stiletto",
+      "kind": 5,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ペシュカド",
+      "code": 6301079,
+      "name": "Peshkad",
+      "name_key": "MIID_Peshkad",
+      "kind": 5,
+      "rank": "A",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ミセリコルデ",
+      "code": 6301080,
+      "name": "Misericorde",
+      "name_key": "MIID_Misericorde",
+      "kind": 5,
+      "rank": "D",
+      "equip_condition": "SID_ミセリコルデ装備可能",
+      "native_flag": 65537
+    },
+    {
+      "id": "IID_シンクエディア",
+      "code": 6301081,
+      "name": "Cinquedea",
+      "name_key": "MIID_Cinquedea",
+      "kind": 5,
+      "rank": "S",
+      "equip_condition": null,
+      "native_flag": 1
+    },
+    {
+      "id": "IID_カルンウェナン",
+      "code": 6301082,
+      "name": "Carnwenhan",
+      "name_key": "MIID_Carnwenhan",
+      "kind": 5,
+      "rank": "S",
+      "equip_condition": null,
+      "native_flag": 1
+    },
+    {
+      "id": "IID_サージ",
+      "code": 6301084,
+      "name": "Surge",
+      "name_key": "MIID_Surge",
+      "kind": 6,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ファイアー",
+      "code": 6301085,
+      "name": "Fire",
+      "name_key": "MIID_Fire",
+      "kind": 6,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_サンダー",
+      "code": 6301086,
+      "name": "Thunder",
+      "name_key": "MIID_Thunder",
+      "kind": 6,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ウィンド",
+      "code": 6301087,
+      "name": "Wind",
+      "name_key": "MIID_Wind",
+      "kind": 6,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_エルサージ",
+      "code": 6301088,
+      "name": "LSurge",
+      "name_key": "MIID_LSurge",
+      "kind": 6,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_エルファイアー",
+      "code": 6301089,
+      "name": "LFire",
+      "name_key": "MIID_LFire",
+      "kind": 6,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_エルサンダー",
+      "code": 6301090,
+      "name": "LThunder",
+      "name_key": "MIID_LThunder",
+      "kind": 6,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_エルウィンド",
+      "code": 6301091,
+      "name": "LWind",
+      "name_key": "MIID_LWind",
+      "kind": 6,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ボルガノン",
+      "code": 6301092,
+      "name": "Bolganone",
+      "name_key": "MIID_Bolganone",
+      "kind": 6,
+      "rank": "A",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_トロン",
+      "code": 6301093,
+      "name": "Thoron",
+      "name_key": "MIID_Thoron",
+      "kind": 6,
+      "rank": "A",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_エクスカリバー",
+      "code": 6301095,
+      "name": "Excalibur",
+      "name_key": "MIID_Excalibur",
+      "kind": 6,
+      "rank": "A",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ノヴァ",
+      "code": 6301097,
+      "name": "Nova",
+      "name_key": "MIID_Nova",
+      "kind": 6,
+      "rank": "S",
+      "equip_condition": null,
+      "native_flag": 1
+    },
+    {
+      "id": "IID_オヴスキュリテ",
+      "code": 6301100,
+      "name": "Obscurite",
+      "name_key": "MIID_Obscurite",
+      "kind": 6,
+      "rank": "D",
+      "equip_condition": "SID_オヴスキュリテ装備可能",
+      "native_flag": 1
+    },
+    {
+      "id": "IID_ライブ",
+      "code": 6301103,
+      "name": "Heal",
+      "name_key": "MIID_Heal",
+      "kind": 7,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_リライブ",
+      "code": 6301104,
+      "name": "Hi Heal",
+      "name_key": "MIID_HiHeal",
+      "kind": 7,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_リブロー",
+      "code": 6301105,
+      "name": "Far Heal",
+      "name_key": "MIID_FarHeal",
+      "kind": 7,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_リカバー",
+      "code": 6301107,
+      "name": "Recover",
+      "name_key": "MIID_Recover",
+      "kind": 7,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_レスト",
+      "code": 6301109,
+      "name": "Rest",
+      "name_key": "MIID_Rest",
+      "kind": 7,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ワープ",
+      "code": 6301110,
+      "name": "Warp",
+      "name_key": "MIID_Warp",
+      "kind": 7,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_リワープ",
+      "code": 6301111,
+      "name": "Re Warp",
+      "name_key": "MIID_ReWarp",
+      "kind": 7,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_レスキュー",
+      "code": 6301112,
+      "name": "Rescue",
+      "name_key": "MIID_Rescue",
+      "kind": 7,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ドロー",
+      "code": 6301114,
+      "name": "Draw",
+      "name_key": "MIID_Draw",
+      "kind": 7,
+      "rank": "A",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_トーチ",
+      "code": 6301115,
+      "name": "Torch Rod",
+      "name_key": "MIID_TorchRod",
+      "kind": 7,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_フリーズ",
+      "code": 6301116,
+      "name": "Freeze",
+      "name_key": "MIID_Freeze",
+      "kind": 7,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_サイレス",
+      "code": 6301118,
+      "name": "Silence",
+      "name_key": "MIID_Silence",
+      "kind": 7,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_アイスロック",
+      "code": 6301120,
+      "name": "Block",
+      "name_key": "MIID_Block",
+      "kind": 7,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_コラプス",
+      "code": 6301121,
+      "name": "Collapse",
+      "name_key": "MIID_Collapse",
+      "kind": 7,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_カップケーキ杖",
+      "code": 6301125,
+      "name": "Cupcake",
+      "name_key": "MIID_Cupcake",
+      "kind": 7,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_初心の法",
+      "code": 6301126,
+      "name": "Beginner Fist",
+      "name_key": "MIID_BeginnerFist",
+      "kind": 8,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_鉄身の法",
+      "code": 6301127,
+      "name": "Basic Fist",
+      "name_key": "MIID_BasicFist",
+      "kind": 8,
+      "rank": "D",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_鋼身の法",
+      "code": 6301128,
+      "name": "Middle Fist",
+      "name_key": "MIID_MiddleFist",
+      "kind": 8,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_銀身の法",
+      "code": 6301129,
+      "name": "High Fist",
+      "name_key": "MIID_HighFist",
+      "kind": 8,
+      "rank": "B",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_護身の法",
+      "code": 6301130,
+      "name": "Guard Fist",
+      "name_key": "MIID_GuardFist",
+      "kind": 8,
+      "rank": "C",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_閃進の法",
+      "code": 6301131,
+      "name": "Flash Fist",
+      "name_key": "MIID_FlashFist",
+      "kind": 8,
+      "rank": "A",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_覇神の法",
+      "code": 6301132,
+      "name": "God Fist",
+      "name_key": "MIID_GodFist",
+      "kind": 8,
+      "rank": "S",
+      "equip_condition": null,
+      "native_flag": 1
+    },
+    {
+      "id": "IID_毒消し",
+      "code": 6301177,
+      "name": "Antidote",
+      "name_key": "MIID_Antidote",
+      "kind": 10,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 4
+    },
+    {
+      "id": "IID_特効薬",
+      "code": 6301178,
+      "name": "Medicine",
+      "name_key": "MIID_Medicine",
+      "kind": 10,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 4
+    },
+    {
+      "id": "IID_マスタープルフ",
+      "code": 6301201,
+      "name": "MasterSeal",
+      "name_key": "MIID_MasterSeal",
+      "kind": 10,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_チェンジプルフ",
+      "code": 6301202,
+      "name": "ChangeSeal",
+      "name_key": "MIID_ChangeSeal",
+      "kind": 10,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_マルス_ファルシオン_通常黒",
+      "code": 6301483,
+      "name": "マルス_ファルシオン_通常黒",
+      "name_key": "MIID_マルス_ファルシオン_通常黒",
+      "kind": 1,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_シグルド_ティルフィング_通常黒",
+      "code": 6301484,
+      "name": "シグルド_ティルフィング_通常黒",
+      "name_key": "MIID_シグルド_ティルフィング_通常黒",
+      "kind": 1,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_リーフ_ひかりの剣_通常黒",
+      "code": 6301485,
+      "name": "リーフ_ひかりの剣_通常黒",
+      "name_key": "MIID_リーフ_ひかりの剣_通常黒",
+      "kind": 1,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ロイ_封印の剣_通常黒",
+      "code": 6301486,
+      "name": "ロイ_封印の剣_通常黒",
+      "name_key": "MIID_ロイ_封印の剣_通常黒",
+      "kind": 1,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_エイリーク_ジークリンデ_通常黒",
+      "code": 6301487,
+      "name": "エイリーク_ジークリンデ_通常黒",
+      "name_key": "MIID_エイリーク_ジークリンデ_通常黒",
+      "kind": 1,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_アイク_ラグネル_通常黒",
+      "code": 6301488,
+      "name": "アイク_ラグネル_通常黒",
+      "name_key": "MIID_アイク_ラグネル_通常黒",
+      "kind": 1,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ルキナ_裏剣ファルシオン_通常黒",
+      "code": 6301489,
+      "name": "ルキナ_裏剣ファルシオン_通常黒",
+      "name_key": "MIID_ルキナ_裏剣ファルシオン_通常黒",
+      "kind": 1,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_カムイ_夜刀神_シンクロ専用",
+      "code": 6301490,
+      "name": "カムイ_夜刀神_シンクロ専用",
+      "name_key": "MIID_カムイ_夜刀神_シンクロ専用",
+      "kind": 1,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_カムイ_夜刀神_シンクロ専用黒",
+      "code": 6301491,
+      "name": "カムイ_夜刀神_シンクロ専用黒",
+      "name_key": "MIID_カムイ_夜刀神_シンクロ専用黒",
+      "kind": 1,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ベレト_天帝の剣_シンクロ専用",
+      "code": 6301492,
+      "name": "ベレト_天帝の剣_シンクロ専用",
+      "name_key": "MIID_ベレト_天帝の剣_シンクロ専用",
+      "kind": 1,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ベレト_天帝の剣_シンクロ専用黒",
+      "code": 6301493,
+      "name": "ベレト_天帝の剣_シンクロ専用黒",
+      "name_key": "MIID_ベレト_天帝の剣_シンクロ専用黒",
+      "kind": 1,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_リン_ミュルグレ_通常黒",
+      "code": 6301494,
+      "name": "リン_ミュルグレ_通常黒",
+      "name_key": "MIID_リン_ミュルグレ_通常黒",
+      "kind": 4,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 0
+    },
+    {
+      "id": "IID_ミカヤ_セイニー_通常黒",
+      "code": 6301495,
+      "name": "ミカヤ_セイニー_通常黒",
+      "name_key": "MIID_ミカヤ_セイニー_通常黒",
+      "kind": 6,
+      "rank": "",
+      "equip_condition": null,
+      "native_flag": 0
+    }
+  ],
+  "starter_items": {
+    "1": "IID_鉄の剣",
+    "2": "IID_鉄の槍",
+    "3": "IID_鉄の斧",
+    "4": "IID_鉄の弓",
+    "5": "IID_鉄のナイフ",
+    "6": "IID_ファイアー",
+    "7": "IID_ライブ",
+    "8": "IID_鉄身の法"
+  },
+  "resources": [
+    {
+      "id": "gold",
+      "code": 6302001,
+      "diagnostic_quantity": 1000
+    },
+    {
+      "id": "bond_fragments",
+      "code": 6302002,
+      "diagnostic_quantity": 100
+    },
+    {
+      "id": "iron",
+      "code": 6302003,
+      "diagnostic_quantity": 10
+    },
+    {
+      "id": "steel",
+      "code": 6302004,
+      "diagnostic_quantity": 5
+    },
+    {
+      "id": "silver",
+      "code": 6302005,
+      "diagnostic_quantity": 1
+    }
+  ],
+  "regional_keys": [
+    {
+      "id": "lythos",
+      "name": "Progressive Lythos Key",
+      "code": 6303001,
+      "copies": 1,
+      "groups": [
+        [
+          21,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "firene",
+      "name": "Progressive Firene Key",
+      "code": 6303002,
+      "copies": 2,
+      "groups": [
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          17
+        ]
+      ]
+    },
+    {
+      "id": "brodia",
+      "name": "Progressive Brodia Key",
+      "code": 6303003,
+      "copies": 1,
+      "groups": [
+        [
+          7,
+          8,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "elusia",
+      "name": "Progressive Elusia Key",
+      "code": 6303004,
+      "copies": 2,
+      "groups": [
+        [
+          10,
+          11
+        ],
+        [
+          18,
+          19,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "solm",
+      "name": "Progressive Solm Key",
+      "code": 6303005,
+      "copies": 2,
+      "groups": [
+        [
+          12,
+          13,
+          14
+        ],
+        [
+          15,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "gradlon",
+      "name": "Progressive Gradlon Key",
+      "code": 6303006,
+      "copies": 1,
+      "groups": [
+        [
+          23,
+          24,
+          25
+        ]
+      ]
+    }
+  ],
+  "excluded_emblem_forms": [
+    {
+      "id": "GID_エフラム",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M000_マルス",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M002_シグルド",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M007_敵ルキナ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M008_敵リーフ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M010_敵ベレト",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M010_敵リン",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M011_敵マルス",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M011_敵シグルド",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M011_敵セリカ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M011_敵ミカヤ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M011_敵ロイ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M011_敵リーフ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M014_敵ベレト",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M017_敵マルス",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M017_敵シグルド",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M017_敵セリカ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M017_敵ミカヤ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M017_敵ロイ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M017_敵リーフ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M019_敵ミカヤ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M019_敵ロイ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M020_敵セリカ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M021_敵マルス",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M024_敵マルス",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M026_敵メディウス",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M026_敵ロプトウス",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M026_敵ドーマ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M026_敵ベルド",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M026_敵イドゥン",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M026_敵ネルガル",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M026_敵フォデス",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M026_敵アシュナード",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M026_敵アスタルテ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M026_敵ギムレー",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M026_敵ハイドラ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_M026_敵ネメシス",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手マルス",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手シグルド",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手セリカ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手ミカヤ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手ロイ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手リーフ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手ルキナ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手リン",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手アイク",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手ベレト",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手カムイ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手エイリーク",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手エフラム",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手リュール",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_エーデルガルト",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_ディミトリ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_クロード",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_チキ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_ヘクトル",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_ヴェロニカ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_セネリオ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_カミラ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_クロム",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_ルフレ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E001_敵チキ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E002_敵ヘクトル",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E003_敵ヴェロニカ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E004_敵セネリオ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E004_敵カミラ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E005_敵クロム",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E005_敵ヘクトル",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E005_敵ヴェロニカ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E006_敵チキ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E006_敵ヘクトル",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E006_敵ヴェロニカ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E006_敵セネリオ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E006_敵カミラ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E006_敵クロム",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E006_敵エーデルガルト",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E006_敵ディミトリ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_E006_敵クロード",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手エーデルガルト",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手ディミトリ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手クロード",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手チキ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手ヘクトル",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手ヴェロニカ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手セネリオ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手カミラ",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    },
+    {
+      "id": "GID_相手クロム",
+      "reason": "persona, enemy, tutorial or DLC; not independent base unlock"
+    }
+  ],
+  "unresolved": [
+    "Linked Emblem Alear native creation",
+    "Special/proficiency/animation eligibility acceptance",
+    "Final equipment/resource pool and quantities",
+    "General receipt/save contract integration and permanent-object recovery"
+  ],
+  "dlc_characters": [
+    {
+      "id": "PID_エル",
+      "name": "Nel",
+      "code": 6300036,
+      "native_class": "JID_裏邪竜ノ娘",
+      "gender": 2,
+      "innate_aptitude": 4,
+      "native_level": 20,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_ラファール",
+      "name": "Rafal",
+      "code": 6300037,
+      "native_class": "JID_裏邪竜ノ子",
+      "gender": 1,
+      "innate_aptitude": 8,
+      "native_level": 20,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_セレスティア",
+      "name": "Zelestia",
+      "code": 6300038,
+      "native_class": "JID_メリュジーヌ_味方",
+      "gender": 2,
+      "innate_aptitude": 2,
+      "native_level": 20,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_グレゴリー",
+      "name": "Gregory",
+      "code": 6300039,
+      "native_class": "JID_セイジ",
+      "gender": 1,
+      "innate_aptitude": 128,
+      "native_level": 1,
+      "native_internal_level": 0
+    },
+    {
+      "id": "PID_マデリーン",
+      "name": "Madeline",
+      "code": 6300040,
+      "native_class": "JID_ジェネラル",
+      "gender": 2,
+      "innate_aptitude": 8,
+      "native_level": 1,
+      "native_internal_level": 0
+    }
+  ],
+  "dlc_personal_classes": [
+    {
+      "id": "JID_裏邪竜ノ娘",
+      "name_key": "MJID_ShadowPrincessR",
+      "tier": 0,
+      "max_level": 40,
+      "internal_offset": 0,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [],
+      "base_classes": [],
+      "weapons": {
+        "2": 1
+      },
+      "weapon_ranks": {
+        "2": "A"
+      }
+    },
+    {
+      "id": "JID_裏邪竜ノ子",
+      "name_key": "MJID_ShadowLordR",
+      "tier": 0,
+      "max_level": 40,
+      "internal_offset": 0,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [],
+      "base_classes": [],
+      "weapons": {
+        "3": 1
+      },
+      "weapon_ranks": {
+        "3": "A"
+      }
+    },
+    {
+      "id": "JID_メリュジーヌ_味方",
+      "name_key": "MJID_Melusine",
+      "tier": 0,
+      "max_level": 40,
+      "internal_offset": 0,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [],
+      "base_classes": [],
+      "weapons": {
+        "1": 1,
+        "6": 1
+      },
+      "weapon_ranks": {
+        "1": "A",
+        "6": "S"
+      }
+    }
+  ]
+}

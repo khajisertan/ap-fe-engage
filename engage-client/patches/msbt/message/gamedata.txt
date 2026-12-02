@@ -1,0 +1,11 @@
+[MID_RULE_AP_M006_WIN]
+Defeat Teronda and the ring carrier.
+
+[MID_RULE_AP_M006_LOSE]
+Alear or Alear's partner falls.
+
+[MID_RULE_AP_M015_WIN]
+Reach Seadall's room, then escape with Alear.
+
+[MID_RULE_AP_M015_LOSE]
+Alear falls.

@@ -1,0 +1,5 @@
+#[path="../src/connection_status.rs"]mod connection_status;
+use connection_status::Status;
+#[test]fn restoring_matching_save_reveals_current_synced_status(){let mut s=Status::new();s.transport("Connected; campaign receipts synced");s.delivery_error("identity mismatch");assert_eq!(s.text(),"identity mismatch");assert!(s.clear_delivery());assert_eq!(s.text(),"Connected; campaign receipts synced");assert!(!s.clear_delivery());}
+#[test]fn clearing_native_error_cannot_hide_a_later_transport_failure(){let mut s=Status::new();s.transport("Connected");s.delivery_error("identity mismatch");s.transport("TLS failed");assert!(!s.clear_delivery());assert_eq!(s.text(),"TLS failed");s.delivery_error("save unavailable");assert!(s.clear_delivery());assert_eq!(s.text(),"TLS failed");}
+#[test]fn disconnected_and_repeated_overlays_do_not_poison_transport_status(){let mut s=Status::new();s.transport("Disconnected");s.delivery_error("first");s.delivery_error("second");assert_eq!(s.text(),"second");s.clear_delivery();assert_eq!(s.text(),"Disconnected");s.transport("Connecting");s.delivery_error("wait");s.transport("Connected");assert_eq!(s.text(),"Connected");}

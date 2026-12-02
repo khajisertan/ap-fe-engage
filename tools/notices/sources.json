@@ -1,0 +1,14 @@
+{
+  "MIT": {
+    "file": "MIT.txt",
+    "sha256": "e6221266fbde64035d6105c2bdbb1fadecf7178bc8001a734309770de02eca5e",
+    "source": "https://github.com/r-efi/r-efi/blob/7e1b0322d31d625f81a5656096330934f9cd835d/AUTHORS",
+    "derivation": "AUTHORS-MIT permission and warranty paragraphs, with heading and indentation normalized. Upstream declares authors separately."
+  },
+  "MPL-2.0": {
+    "file": "MPL-2.0.txt",
+    "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+    "source": "https://github.com/DivineDragonFanClub/unity-nx/blob/300dbdad899bce183852ecf6928f670055d6f001/LICENSE-MPL",
+    "derivation": "Unmodified standard Mozilla Public License 2.0 text from the pinned dependency checkout."
+  }
+}

@@ -1,0 +1,598 @@
+{
+  "divine": [
+    {
+      "mission": 116,
+      "chapter_id": "CID_G001",
+      "name": "Tiki",
+      "story_clears": 6,
+      "recommended_level": 20,
+      "hold_level": 0,
+      "emblem": "GID_チキ",
+      "item_code": 6300114,
+      "forms": [
+        "GID_チキ"
+      ],
+      "acquisition_key": "divine.tiki.acquire",
+      "location_code": 6310332
+    },
+    {
+      "mission": 117,
+      "chapter_id": "CID_G002",
+      "name": "Hector",
+      "story_clears": 4,
+      "recommended_level": 15,
+      "hold_level": 0,
+      "emblem": "GID_ヘクトル",
+      "item_code": 6300115,
+      "forms": [
+        "GID_ヘクトル"
+      ],
+      "acquisition_key": "divine.hector.acquire",
+      "location_code": 6310333
+    },
+    {
+      "mission": 118,
+      "chapter_id": "CID_G003",
+      "name": "Veronica",
+      "story_clears": 6,
+      "recommended_level": 20,
+      "hold_level": 0,
+      "emblem": "GID_ヴェロニカ",
+      "item_code": 6300116,
+      "forms": [
+        "GID_ヴェロニカ"
+      ],
+      "acquisition_key": "divine.veronica.acquire",
+      "location_code": 6310334
+    },
+    {
+      "mission": 119,
+      "chapter_id": "CID_G004",
+      "name": "Soren",
+      "story_clears": 9,
+      "recommended_level": 25,
+      "hold_level": 0,
+      "emblem": "GID_セネリオ",
+      "item_code": 6300117,
+      "forms": [
+        "GID_セネリオ"
+      ],
+      "acquisition_key": "divine.soren.acquire",
+      "location_code": 6310335
+    },
+    {
+      "mission": 120,
+      "chapter_id": "CID_G005",
+      "name": "Camilla",
+      "story_clears": 14,
+      "recommended_level": 35,
+      "hold_level": 0,
+      "emblem": "GID_カミラ",
+      "item_code": 6300118,
+      "forms": [
+        "GID_カミラ"
+      ],
+      "acquisition_key": "divine.camilla.acquire",
+      "location_code": 6310336
+    },
+    {
+      "mission": 121,
+      "chapter_id": "CID_G006",
+      "name": "Chrom and Robin",
+      "story_clears": 12,
+      "recommended_level": 30,
+      "hold_level": 0,
+      "emblem": "GID_クロム",
+      "item_code": 6300119,
+      "forms": [
+        "GID_クロム",
+        "GID_ルフレ"
+      ],
+      "acquisition_key": "divine.chrom-robin.acquire",
+      "location_code": 6310337
+    }
+  ],
+  "xenologue": [
+    {
+      "mission": 122,
+      "chapter_id": "CID_E001",
+      "name": "Fell Xenologue 1",
+      "story_clears": 6,
+      "recommended_level": 1,
+      "hold_level": 15
+    },
+    {
+      "mission": 123,
+      "chapter_id": "CID_E002",
+      "name": "Fell Xenologue 2",
+      "story_clears": 8,
+      "recommended_level": 1,
+      "hold_level": 18
+    },
+    {
+      "mission": 124,
+      "chapter_id": "CID_E003",
+      "name": "Fell Xenologue 3",
+      "story_clears": 10,
+      "recommended_level": 1,
+      "hold_level": 21
+    },
+    {
+      "mission": 125,
+      "chapter_id": "CID_E004",
+      "name": "Fell Xenologue 4",
+      "story_clears": 12,
+      "recommended_level": 1,
+      "hold_level": 23
+    },
+    {
+      "mission": 126,
+      "chapter_id": "CID_E005",
+      "name": "Fell Xenologue 5",
+      "story_clears": 14,
+      "recommended_level": 1,
+      "hold_level": 25
+    },
+    {
+      "mission": 127,
+      "chapter_id": "CID_E006",
+      "name": "Fell Xenologue 6",
+      "story_clears": 16,
+      "recommended_level": 1,
+      "hold_level": 28
+    }
+  ],
+  "divine_intro": {
+    "name": "Edelgard, Dimitri and Claude",
+    "emblem": "GID_エーデルガルト",
+    "item_code": 6300120,
+    "forms": [
+      "GID_エーデルガルト",
+      "GID_ディミトリ",
+      "GID_クロード"
+    ],
+    "acquisition_key": "divine.three-houses.acquire",
+    "location_code": 6310338
+  },
+  "loot": [
+    {
+      "code": 6311806,
+      "mission": 116,
+      "key": "paralogue.g001.chest.17.26",
+      "name": "Divine Paralogue - Tiki - 2,000 G Chest",
+      "kind": "chest",
+      "source": {
+        "iid": "IID_2000G",
+        "x": 17,
+        "z": 26
+      },
+      "authored_order": 0
+    },
+    {
+      "code": 6311807,
+      "mission": 116,
+      "key": "paralogue.g001.chest.1.27",
+      "name": "Divine Paralogue - Tiki - Rescue Chest",
+      "kind": "chest",
+      "source": {
+        "iid": "IID_レスキュー",
+        "x": 1,
+        "z": 27
+      },
+      "authored_order": 1
+    },
+    {
+      "code": 6311808,
+      "mission": 116,
+      "key": "paralogue.g001.chest.5.27",
+      "name": "Divine Paralogue - Tiki - Warp Chest",
+      "kind": "chest",
+      "source": {
+        "iid": "IID_ワープ",
+        "x": 5,
+        "z": 27
+      },
+      "authored_order": 2
+    },
+    {
+      "code": 6314640,
+      "mission": 116,
+      "key": "paralogue.g001.drop.rewarp",
+      "name": "Tiki - Rewarp Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影兵_モンク",
+        "iid": "IID_リワープ",
+        "slot": 2,
+        "x": 16,
+        "z": 26
+      },
+      "authored_order": 9
+    },
+    {
+      "code": 6314641,
+      "mission": 116,
+      "key": "paralogue.g001.drop.antitoxin",
+      "name": "Tiki - Antitoxin Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影兵_ランスファイター",
+        "iid": "IID_毒消し",
+        "slot": 2,
+        "x": 26,
+        "z": 5
+      },
+      "authored_order": 10
+    },
+    {
+      "code": 6311809,
+      "mission": 117,
+      "key": "paralogue.g002.chest.28.21",
+      "name": "Divine Paralogue - Hector - 2,000 G Chest",
+      "kind": "chest",
+      "source": {
+        "iid": "IID_2000G",
+        "x": 28,
+        "z": 21
+      },
+      "authored_order": 3
+    },
+    {
+      "code": 6311810,
+      "mission": 117,
+      "key": "paralogue.g002.chest.13.21",
+      "name": "Divine Paralogue - Hector - Dracoshield Chest",
+      "kind": "chest",
+      "source": {
+        "iid": "IID_竜の盾",
+        "x": 13,
+        "z": 21
+      },
+      "authored_order": 4
+    },
+    {
+      "code": 6311811,
+      "mission": 117,
+      "key": "paralogue.g002.chest.17.2",
+      "name": "Divine Paralogue - Hector - Pure Water Chest",
+      "kind": "chest",
+      "source": {
+        "iid": "IID_聖水",
+        "x": 17,
+        "z": 2
+      },
+      "authored_order": 5
+    },
+    {
+      "code": 6311812,
+      "mission": 117,
+      "key": "paralogue.g002.chest.2.13",
+      "name": "Divine Paralogue - Hector - Elixir Chest",
+      "kind": "chest",
+      "source": {
+        "iid": "IID_特効薬",
+        "x": 2,
+        "z": 13
+      },
+      "authored_order": 6
+    },
+    {
+      "code": 6315680,
+      "mission": 117,
+      "key": "paralogue.g002.drop.carrier_5_11_0",
+      "name": "Hector - Antitoxin Drop (5, 11)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影兵_シーフ",
+        "iid": "IID_毒消し",
+        "slot": 1,
+        "x": 5,
+        "z": 11
+      },
+      "sampled": true,
+      "authored_order": 11
+    },
+    {
+      "code": 6315681,
+      "mission": 117,
+      "key": "paralogue.g002.drop.carrier_13_11_1",
+      "name": "Hector - Antitoxin Drop (13, 11)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影兵_アクスファイター",
+        "iid": "IID_毒消し",
+        "slot": 1,
+        "x": 13,
+        "z": 11
+      },
+      "sampled": true,
+      "authored_order": 12
+    },
+    {
+      "code": 6315682,
+      "mission": 117,
+      "key": "paralogue.g002.drop.carrier_14_17_2",
+      "name": "Hector - Antitoxin Drop (14, 17)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影兵_ソードアーマー",
+        "iid": "IID_毒消し",
+        "slot": 1,
+        "x": 14,
+        "z": 17
+      },
+      "sampled": true,
+      "authored_order": 13
+    },
+    {
+      "code": 6315683,
+      "mission": 117,
+      "key": "paralogue.g002.drop.carrier_22_21_3",
+      "name": "Hector - Antitoxin Drop (22, 21)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影兵_アクスアーマー",
+        "iid": "IID_毒消し",
+        "slot": 1,
+        "x": 22,
+        "z": 21
+      },
+      "sampled": true,
+      "authored_order": 14
+    },
+    {
+      "code": 6315684,
+      "mission": 117,
+      "key": "paralogue.g002.drop.carrier_24_9_4",
+      "name": "Hector - Antitoxin Drop (24, 9)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影兵_アクスファイター",
+        "iid": "IID_毒消し",
+        "slot": 1,
+        "x": 24,
+        "z": 9
+      },
+      "sampled": true,
+      "authored_order": 15
+    },
+    {
+      "code": 6315685,
+      "mission": 117,
+      "key": "paralogue.g002.drop.carrier_26_16_5",
+      "name": "Hector - Antitoxin Drop (26, 16)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影兵_モンク",
+        "iid": "IID_毒消し",
+        "slot": 1,
+        "x": 26,
+        "z": 16
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_G000_幻影兵_モンク",
+          "iid": "IID_毒消し",
+          "slot": 3,
+          "x": 26,
+          "z": 16
+        }
+      ],
+      "sampled": true,
+      "authored_order": 16
+    },
+    {
+      "code": 6314720,
+      "mission": 118,
+      "key": "paralogue.g003.drop.2000_g",
+      "name": "Veronica - 2,000 G Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影兵_マージカノン",
+        "iid": "IID_2000G",
+        "slot": 1,
+        "x": 15,
+        "z": 23
+      },
+      "authored_order": 17
+    },
+    {
+      "code": 6315720,
+      "mission": 118,
+      "key": "paralogue.g003.drop.carrier_20_8_0",
+      "name": "Veronica - Elixir/Vulnerary Drop (20, 8)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影兵_ソードアーマー",
+        "iid": "IID_傷薬",
+        "slot": 1,
+        "x": 20,
+        "z": 8
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_G000_幻影兵_ソードアーマー",
+          "iid": "IID_特効薬",
+          "slot": 1,
+          "x": 20,
+          "z": 8
+        }
+      ],
+      "sampled": true,
+      "authored_order": 18
+    },
+    {
+      "code": 6315721,
+      "mission": 118,
+      "key": "paralogue.g003.drop.carrier_8_22_1",
+      "name": "Veronica - Elixir/Vulnerary Drop (8, 22)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影兵_モンク",
+        "iid": "IID_傷薬",
+        "slot": 2,
+        "x": 8,
+        "z": 22
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_G000_幻影兵_モンク",
+          "iid": "IID_特効薬",
+          "slot": 2,
+          "x": 8,
+          "z": 22
+        }
+      ],
+      "sampled": true,
+      "authored_order": 19
+    },
+    {
+      "code": 6315722,
+      "mission": 118,
+      "key": "paralogue.g003.drop.carrier_27_20_2",
+      "name": "Veronica - Elixir/Vulnerary Drop (27, 20)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影兵_モンク",
+        "iid": "IID_傷薬",
+        "slot": 2,
+        "x": 27,
+        "z": 20
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_G000_幻影兵_モンク",
+          "iid": "IID_特効薬",
+          "slot": 2,
+          "x": 27,
+          "z": 20
+        }
+      ],
+      "sampled": true,
+      "authored_order": 20
+    },
+    {
+      "code": 6311813,
+      "mission": 119,
+      "key": "paralogue.g004.chest.3.18",
+      "name": "Divine Paralogue - Soren - Rescue Chest",
+      "kind": "chest",
+      "source": {
+        "iid": "IID_レスキュー",
+        "x": 3,
+        "z": 18
+      },
+      "authored_order": 7
+    },
+    {
+      "code": 6311814,
+      "mission": 119,
+      "key": "paralogue.g004.chest.16.27",
+      "name": "Divine Paralogue - Soren - 2,000 G Chest",
+      "kind": "chest",
+      "source": {
+        "iid": "IID_2000G",
+        "x": 16,
+        "z": 27
+      },
+      "authored_order": 8
+    },
+    {
+      "code": 6314800,
+      "mission": 120,
+      "key": "paralogue.g005.drop.2000_g",
+      "name": "Camilla - 2,000 G Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影飛竜",
+        "iid": "IID_2000G",
+        "slot": 2,
+        "x": 6,
+        "z": 21
+      },
+      "authored_order": 21
+    },
+    {
+      "code": 6315840,
+      "mission": 121,
+      "key": "paralogue.g006.drop.carrier_2_14_0",
+      "name": "Chrom and Robin - Elixir/Vulnerary Drop (2, 14)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影兵_モンク",
+        "iid": "IID_傷薬",
+        "slot": 4,
+        "x": 2,
+        "z": 14
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_G000_幻影兵_モンク",
+          "iid": "IID_特効薬",
+          "slot": 4,
+          "x": 2,
+          "z": 14
+        }
+      ],
+      "sampled": true,
+      "authored_order": 22
+    },
+    {
+      "code": 6315841,
+      "mission": 121,
+      "key": "paralogue.g006.drop.carrier_12_13_1",
+      "name": "Chrom and Robin - 1,000 G Drop (12, 13)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影兵_マージ",
+        "iid": "IID_1000G",
+        "slot": 2,
+        "x": 12,
+        "z": 13
+      },
+      "sampled": true,
+      "authored_order": 23
+    },
+    {
+      "code": 6315842,
+      "mission": 121,
+      "key": "paralogue.g006.drop.carrier_14_13_2",
+      "name": "Chrom and Robin - 1,000 G Drop (14, 13)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影兵_マージ",
+        "iid": "IID_1000G",
+        "slot": 2,
+        "x": 14,
+        "z": 13
+      },
+      "sampled": true,
+      "authored_order": 24
+    },
+    {
+      "code": 6315843,
+      "mission": 121,
+      "key": "paralogue.g006.drop.carrier_24_14_3",
+      "name": "Chrom and Robin - Elixir/Vulnerary Drop (24, 14)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_G000_幻影兵_モンク",
+        "iid": "IID_傷薬",
+        "slot": 4,
+        "x": 24,
+        "z": 14
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_G000_幻影兵_モンク",
+          "iid": "IID_特効薬",
+          "slot": 4,
+          "x": 24,
+          "z": 14
+        }
+      ],
+      "sampled": true,
+      "authored_order": 25
+    }
+  ]
+}

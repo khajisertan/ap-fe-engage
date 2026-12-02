@@ -1,0 +1,58 @@
+[package]
+name = "engage-ap-runtime"
+version = "0.2.9"
+edition = "2021"
+publish = false
+
+[package.metadata.skyline]
+titleid = "0100A6301214E000"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["switch", "aws-lc-provider"]
+switch = ["campaign", "dep:unity-nx", "dep:skyline", "dep:cobapi", "dep:engage-il2cpp"]
+desktop = ["campaign"]
+embedded = []
+campaign = ["dep:engage-ap-campaign-core"]
+death-link = ["campaign"]
+ap-start = ["switch", "engage-il2cpp/root-configsequence", "engage-il2cpp/root-configmenu", "engage-il2cpp/app-basicmenucontent", "engage-il2cpp/app-procdesc", "engage-il2cpp/system-collections-generic-list_1"]
+aws-lc-provider = ["campaign", "rustls/aws_lc_rs", "dep:aws-lc-rs"]
+
+[[bin]]
+name = "desktop"
+path = "src/bin/desktop.rs"
+required-features = ["desktop"]
+
+[[bin]]
+name = "campaign-harness"
+path = "tests/support/campaign_harness.rs"
+required-features = ["desktop", "campaign"]
+
+[dependencies]
+skyline = { version = "=0.6.0", optional = true }
+cobapi = { git = "https://github.com/DivineDragonFanClub/cobapi", rev = "d9971edf5f7526c97dada402a2d37831d91c8d53", optional = true }
+engage-il2cpp = { git = "https://github.com/DivineDragonFanClub/engage-il2cpp", tag = "0.1.2", optional = true, features = ["app-gameuserdata", "app-singletonclass_1", "app-chapterdata", "root-configbasicmenuitem", "app-basicmenuitem", "app-basicmenu", "app-pad", "nn-hid-npadbutton", "app-softwarekeyboard", "system-action_1", "system-object"] }
+unity-nx = { git = "https://github.com/DivineDragonFanClub/unity-nx", tag = "0.1.2", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+engage-ap-campaign-core = { path = "../campaign-core", optional = true }
+base64 = "0.22"
+sha1 = "0.10"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }
+rustls-rustcrypto = "=0.0.2-alpha"
+aws-lc-rs = { version = "=1.19.0", optional = true }
+webpki-roots = "1"
+getrandom = { version = "0.2", features = ["custom"] }
+
+[profile.release]
+panic = "abort"
+lto = true
+
+[profile.dev]
+panic = "abort"
+
+[patch.crates-io]
+libc-nnsdk = { path = "vendor/libc-nnsdk" }

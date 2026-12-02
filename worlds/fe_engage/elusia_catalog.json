@@ -1,0 +1,188 @@
+{
+  "locations": [
+    {
+      "key": "opening.chapter10.clear",
+      "name": "Chapter 10 - Clear",
+      "code": 6310024,
+      "mission": 10,
+      "authored_order": 0
+    },
+    {
+      "key": "opening.chapter11.recruit.ivy",
+      "name": "Chapter 11 - Ivy Recruitment",
+      "code": 6310026,
+      "mission": 11,
+      "authored_order": 2
+    },
+    {
+      "key": "opening.chapter11.recruit.kagetsu",
+      "name": "Chapter 11 - Kagetsu Recruitment",
+      "code": 6310027,
+      "mission": 11,
+      "authored_order": 3
+    },
+    {
+      "key": "opening.chapter11.recruit.zelkov",
+      "name": "Chapter 11 - Zelkov Recruitment",
+      "code": 6310028,
+      "mission": 11,
+      "authored_order": 4
+    },
+    {
+      "key": "opening.chapter11.emblem.lyn",
+      "name": "Chapter 11 - Lyn Acquisition",
+      "code": 6310029,
+      "mission": 11,
+      "authored_order": 5
+    },
+    {
+      "key": "opening.chapter11.emblem.lucina",
+      "name": "Chapter 11 - Lucina Acquisition",
+      "code": 6310030,
+      "mission": 11,
+      "authored_order": 6
+    },
+    {
+      "key": "opening.chapter11.clear",
+      "name": "Chapter 11 - Clear",
+      "code": 6310025,
+      "mission": 11,
+      "authored_order": 1
+    }
+  ],
+  "loot": [
+    {
+      "key": "loot.chapter10.chest.elfire",
+      "name": "Chapter 10 - West Chest (Elfire)",
+      "code": 6310222,
+      "mission": 10,
+      "kind": "chest",
+      "source": {
+        "x": 7,
+        "z": 7,
+        "iid": "IID_エルファイアー",
+        "recovery_pid": "PID_M010_盗賊_シーフ"
+      }
+    },
+    {
+      "key": "loot.chapter10.chest.dracoshield",
+      "name": "Chapter 10 - East Chest (Dracoshield)",
+      "code": 6310223,
+      "mission": 10,
+      "kind": "chest",
+      "source": {
+        "x": 11,
+        "z": 7,
+        "iid": "IID_竜の盾",
+        "recovery_pid": "PID_M010_盗賊_シーフ"
+      }
+    },
+    {
+      "key": "loot.chapter10.drop.master-seal",
+      "name": "Chapter 10 - Hyacinth Master Seal",
+      "code": 6310224,
+      "mission": 10,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M010_ハイアシンス",
+        "iid": "IID_マスタープルフ",
+        "slot": 1,
+        "x": 9,
+        "z": 29
+      }
+    },
+    {
+      "key": "loot.chapter10.drop.freeze",
+      "name": "Chapter 10 - Hortensia Freeze",
+      "code": 6310225,
+      "mission": 10,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M010_オルテンシア",
+        "iid": "IID_フリーズ",
+        "slot": 1,
+        "x": 10,
+        "z": 30
+      }
+    },
+    {
+      "key": "loot.chapter10.drop.energy-drop",
+      "name": "Chapter 10 - Goldmary Energy Drop",
+      "code": 6310226,
+      "mission": 10,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M010_ゴルドマリー",
+        "iid": "IID_力のしずく",
+        "slot": 1,
+        "x": 16,
+        "z": 12
+      }
+    },
+    {
+      "key": "loot.chapter10.drop.killer-axe",
+      "name": "Chapter 10 - Rosado Killer Axe",
+      "code": 6310227,
+      "mission": 10,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M010_ロサード",
+        "iid": "IID_キラーアクス",
+        "slot": 0,
+        "x": 3,
+        "z": 8
+      }
+    },
+    {
+      "key": "loot.chapter10.drop.steel-dagger",
+      "name": "Chapter 10 - Thief Steel Dagger",
+      "code": 6310228,
+      "mission": 10,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M010_盗賊_シーフ",
+        "iid": "IID_鋼のナイフ",
+        "slot": 0,
+        "x": 14,
+        "z": 12
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_M010_盗賊_シーフ",
+          "iid": "IID_鋼のナイフ",
+          "slot": 0,
+          "x": 16,
+          "z": 12
+        }
+      ]
+    },
+    {
+      "key": "loot.chapter11.drop.tomahawk",
+      "name": "Chapter 11 - Axe Fighter Tomahawk",
+      "code": 6310229,
+      "mission": 11,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M011_異形兵_アクスファイター_トマホーク",
+        "iid": "IID_トマホーク",
+        "slot": 0,
+        "x": 3,
+        "z": 10
+      }
+    },
+    {
+      "key": "loot.chapter11.drop.master-seal",
+      "name": "Chapter 11 - Escape Guard Master Seal",
+      "code": 6310230,
+      "mission": 11,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M011_異形兵_アーチャー_離脱",
+        "iid": "IID_マスタープルフ",
+        "slot": 1,
+        "x": 8,
+        "z": 1
+      }
+    }
+  ]
+}

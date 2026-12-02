@@ -1,0 +1,220 @@
+{
+  "paralogues": [
+    {
+      "mission": 101,
+      "chapter_id": "CID_S001",
+      "name": "Budding Talent",
+      "story_clears": 2
+    },
+    {
+      "mission": 102,
+      "chapter_id": "CID_S002",
+      "name": "Mysterious Merchant",
+      "story_clears": 4
+    }
+  ],
+  "locations": [
+    {
+      "mission": 101,
+      "key": "paralogue.jean.recruit",
+      "name": "Budding Talent - Jean Recruitment",
+      "code": 6310302,
+      "authored_order": 1
+    },
+    {
+      "mission": 101,
+      "key": "paralogue.jean.save_one",
+      "name": "Budding Talent - Save a Villager",
+      "code": 6316000,
+      "authored_order": 4
+    },
+    {
+      "mission": 101,
+      "key": "paralogue.jean.save_all",
+      "name": "Budding Talent - Save All Villagers",
+      "code": 6316001,
+      "authored_order": 5
+    },
+    {
+      "mission": 101,
+      "key": "paralogue.jean.clear",
+      "name": "Budding Talent - Clear",
+      "code": 6310301,
+      "authored_order": 0
+    },
+    {
+      "mission": 102,
+      "key": "paralogue.anna.recruit",
+      "name": "Mysterious Merchant - Anna Recruitment",
+      "code": 6310306,
+      "authored_order": 3
+    },
+    {
+      "mission": 102,
+      "key": "paralogue.anna.clear",
+      "name": "Mysterious Merchant - Clear",
+      "code": 6310305,
+      "authored_order": 2
+    }
+  ],
+  "loot": [
+    {
+      "mission": 101,
+      "key": "paralogue.jean.village.defense",
+      "name": "Budding Talent - Defense Village",
+      "code": 6310303,
+      "kind": "village",
+      "source": {
+        "iid": "IID_守備の薬",
+        "x": 3,
+        "z": 5
+      },
+      "authored_order": 0
+    },
+    {
+      "mission": 101,
+      "key": "paralogue.jean.village.strength",
+      "name": "Budding Talent - Strength Village",
+      "code": 6310304,
+      "kind": "village",
+      "source": {
+        "iid": "IID_力のしずく",
+        "x": 19,
+        "z": 2
+      },
+      "authored_order": 1
+    },
+    {
+      "code": 6312020,
+      "mission": 101,
+      "key": "paralogue.s001.drop.poleaxe",
+      "name": "Budding Talent - Poleaxe Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S001_異形兵_アクスファイター",
+        "iid": "IID_ポールアクス",
+        "slot": 0,
+        "x": 9,
+        "z": 3
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_S001_異形兵_アクスファイター",
+          "iid": "IID_ポールアクス",
+          "slot": 0,
+          "x": 11,
+          "z": 4
+        }
+      ],
+      "authored_order": 4
+    },
+    {
+      "code": 6315040,
+      "mission": 101,
+      "key": "paralogue.s001.drop.carrier_16_8_0",
+      "name": "Budding Talent - 1,000 G Drop (16, 8)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S001_異形兵_マージ",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 16,
+        "z": 8
+      },
+      "sampled": true,
+      "authored_order": 5
+    },
+    {
+      "code": 6315041,
+      "mission": 101,
+      "key": "paralogue.s001.drop.carrier_22_9_1",
+      "name": "Budding Talent - 1,000 G Drop (22, 9)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S001_異形兵_ランスペガサス",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 22,
+        "z": 9
+      },
+      "sampled": true,
+      "authored_order": 6
+    },
+    {
+      "mission": 102,
+      "key": "paralogue.anna.chest.strength",
+      "name": "Mysterious Merchant - Strength Chest",
+      "code": 6310307,
+      "kind": "chest",
+      "source": {
+        "iid": "IID_力の薬",
+        "x": 11,
+        "z": 3,
+        "recovery_pid": "PID_S002_蛮族_シーフ"
+      },
+      "alternate_sources": [
+        {
+          "iid": "IID_力の薬",
+          "x": 11,
+          "z": 3,
+          "recovery_pid": "PID_S002_蛮族_シーフ_2"
+        }
+      ],
+      "authored_order": 2
+    },
+    {
+      "mission": 102,
+      "key": "paralogue.anna.chest.seal",
+      "name": "Mysterious Merchant - Master Seal Chest",
+      "code": 6310308,
+      "kind": "chest",
+      "source": {
+        "iid": "IID_マスタープルフ",
+        "x": 15,
+        "z": 3,
+        "recovery_pid": "PID_S002_蛮族_シーフ"
+      },
+      "alternate_sources": [
+        {
+          "iid": "IID_マスタープルフ",
+          "x": 15,
+          "z": 3,
+          "recovery_pid": "PID_S002_蛮族_シーフ_2"
+        }
+      ],
+      "authored_order": 3
+    },
+    {
+      "code": 6315080,
+      "mission": 102,
+      "key": "paralogue.s002.drop.carrier_4_16_0",
+      "name": "Mysterious Merchant - 1,000 G Drop (4, 16)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S002_蛮族_ソードファイター",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 4,
+        "z": 16
+      },
+      "sampled": true,
+      "authored_order": 7
+    },
+    {
+      "code": 6315081,
+      "mission": 102,
+      "key": "paralogue.s002.drop.carrier_23_4_1",
+      "name": "Mysterious Merchant - 1,000 G Drop (23, 4)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S002_蛮族_アーチャー",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 23,
+        "z": 4
+      },
+      "sampled": true,
+      "authored_order": 8
+    }
+  ]
+}

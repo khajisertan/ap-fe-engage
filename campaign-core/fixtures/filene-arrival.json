@@ -1,0 +1,41 @@
+{
+  "source_sha256": "d0142db6806a8b4860208421afe13b947b713c892084b422a8483ab382cdd3cf",
+  "rows": [
+    {
+      "pid": "PID_アルフレッド",
+      "force": 2,
+      "destination": [
+        9,
+        2
+      ],
+      "appearance": [
+        9,
+        0
+      ]
+    },
+    {
+      "pid": "PID_エーティエ",
+      "force": 2,
+      "destination": [
+        10,
+        2
+      ],
+      "appearance": [
+        10,
+        0
+      ]
+    },
+    {
+      "pid": "PID_ブシュロン",
+      "force": 2,
+      "destination": [
+        8,
+        2
+      ],
+      "appearance": [
+        8,
+        0
+      ]
+    }
+  ]
+}

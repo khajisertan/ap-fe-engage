@@ -1,0 +1,2 @@
+use engage_ap_campaign_core::{run::{Binding,Contract},fresh_start::Plan};
+fn main(){let args=std::env::args().skip(1).collect::<Vec<_>>();assert_eq!(args.len(),2,"slot-data path and RoomInfo seed name required");let contract:Contract=serde_json::from_str(&std::fs::read_to_string(&args[0]).unwrap()).unwrap();let binding=Binding{seed:args[1].clone(),team:0,slot:1,contract};let session_id=binding.id();let plan=Plan::new(binding).unwrap();println!("{}",serde_json::to_string_pretty(&serde_json::json!({"session_id":session_id,"plan_id":plan.id(),"plan":plan})).unwrap());}

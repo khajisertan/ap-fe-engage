@@ -1,0 +1,209 @@
+{
+  "locations": [
+    {
+      "mission": 21,
+      "key": "opening.chapter21.recruit.mauvier",
+      "name": "Chapter 21 - Mauvier Recruitment",
+      "code": 6310052,
+      "authored_order": 2
+    },
+    {
+      "mission": 21,
+      "key": "opening.chapter21.emblem.marth",
+      "name": "Chapter 21 - Marth Recovery",
+      "code": 6310053,
+      "authored_order": 3
+    },
+    {
+      "mission": 21,
+      "key": "opening.chapter21.clear",
+      "name": "Chapter 21 - Clear",
+      "code": 6310121,
+      "authored_order": 0
+    },
+    {
+      "mission": 22,
+      "key": "opening.chapter22.recruit.veyle",
+      "name": "Chapter 22 - Veyle Recruitment",
+      "code": 6310054,
+      "authored_order": 4
+    },
+    {
+      "mission": 22,
+      "key": "opening.chapter22.emblem.alear",
+      "name": "Chapter 22 - Emblem Alear Acquisition",
+      "code": 6310055,
+      "authored_order": 5
+    },
+    {
+      "mission": 22,
+      "key": "opening.chapter22.emblem.sigurd",
+      "name": "Chapter 22 - Sigurd Ring Recovery",
+      "code": 6310056,
+      "authored_order": 6
+    },
+    {
+      "mission": 22,
+      "key": "opening.chapter22.emblem.celica",
+      "name": "Chapter 22 - Celica Ring Recovery",
+      "code": 6310057,
+      "authored_order": 7
+    },
+    {
+      "mission": 22,
+      "key": "opening.chapter22.emblem.micaiah",
+      "name": "Chapter 22 - Micaiah Ring Recovery",
+      "code": 6310058,
+      "authored_order": 8
+    },
+    {
+      "mission": 22,
+      "key": "opening.chapter22.emblem.roy",
+      "name": "Chapter 22 - Roy Ring Recovery",
+      "code": 6310059,
+      "authored_order": 9
+    },
+    {
+      "mission": 22,
+      "key": "opening.chapter22.emblem.leif",
+      "name": "Chapter 22 - Leif Ring Recovery",
+      "code": 6310060,
+      "authored_order": 10
+    },
+    {
+      "mission": 22,
+      "key": "opening.chapter22.emblem.lucina",
+      "name": "Chapter 22 - Lucina Ring Recovery",
+      "code": 6310061,
+      "authored_order": 11
+    },
+    {
+      "mission": 22,
+      "key": "opening.chapter22.emblem.lyn",
+      "name": "Chapter 22 - Lyn Ring Recovery",
+      "code": 6310062,
+      "authored_order": 12
+    },
+    {
+      "mission": 22,
+      "key": "opening.chapter22.emblem.ike",
+      "name": "Chapter 22 - Ike Ring Recovery",
+      "code": 6310063,
+      "authored_order": 13
+    },
+    {
+      "mission": 22,
+      "key": "opening.chapter22.emblem.byleth",
+      "name": "Chapter 22 - Byleth Ring Recovery",
+      "code": 6310064,
+      "authored_order": 14
+    },
+    {
+      "mission": 22,
+      "key": "opening.chapter22.emblem.corrin",
+      "name": "Chapter 22 - Corrin Ring Recovery",
+      "code": 6310065,
+      "authored_order": 15
+    },
+    {
+      "mission": 22,
+      "key": "opening.chapter22.emblem.eirika",
+      "name": "Chapter 22 - Eirika Ring Recovery",
+      "code": 6310066,
+      "authored_order": 16
+    },
+    {
+      "mission": 22,
+      "key": "opening.chapter22.clear",
+      "name": "Chapter 22 - Clear",
+      "code": 6310122,
+      "authored_order": 1
+    }
+  ],
+  "loot": [
+    {
+      "mission": 21,
+      "key": "loot.chapter21.drop.carnwenhan",
+      "name": "Chapter 21 - Thief Carnwenhan",
+      "code": 6310269,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_カルンウェナン",
+        "x": 13,
+        "z": 25,
+        "pid": "PID_M021_異形兵_シーフ",
+        "slot": 0
+      }
+    },
+    {
+      "mission": 21,
+      "key": "loot.chapter21.drop.caladbolg",
+      "name": "Chapter 21 - Zephia Caladbolg",
+      "code": 6310270,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_クラドホルグ",
+        "x": 11,
+        "z": 20,
+        "pid": "PID_M021_セピア",
+        "slot": 0
+      }
+    },
+    {
+      "mission": 21,
+      "key": "loot.chapter21.drop.spirit-dust",
+      "name": "Chapter 21 - Griss Spirit Dust",
+      "code": 6310271,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_精霊の粉",
+        "x": 15,
+        "z": 19,
+        "pid": "PID_M021_グリ",
+        "slot": 1
+      }
+    },
+    {
+      "mission": 22,
+      "key": "loot.chapter22.drop.speedwing",
+      "name": "Chapter 22 - Corrupted Wyrm Speedwing",
+      "code": 6310272,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_はやての羽",
+        "x": 16,
+        "z": 12,
+        "pid": "PID_M022_異形竜",
+        "slot": 2
+      }
+    },
+    {
+      "mission": 22,
+      "key": "loot.chapter22.drop.elixir",
+      "name": "Chapter 22 - Bow Knight Elixir",
+      "code": 6310273,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_特効薬",
+        "x": 2,
+        "z": 7,
+        "pid": "PID_M022_異形兵_ボウナイト",
+        "slot": 1
+      }
+    },
+    {
+      "mission": 22,
+      "key": "loot.chapter22.drop.brionac",
+      "name": "Chapter 22 - Halberdier Brionac",
+      "code": 6310274,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_ブリューナク",
+        "x": 13,
+        "z": 3,
+        "pid": "PID_M022_異形兵_ハルバーディア",
+        "slot": 0
+      }
+    }
+  ]
+}

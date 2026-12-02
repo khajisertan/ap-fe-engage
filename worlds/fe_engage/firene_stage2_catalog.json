@@ -1,0 +1,99 @@
+{
+  "locations": [
+    {
+      "mission": 17,
+      "key": "opening.chapter17.emblem.leif",
+      "name": "Chapter 17 - Leif Recovery",
+      "code": 6310045,
+      "authored_order": 1
+    },
+    {
+      "mission": 17,
+      "key": "opening.chapter17.emblem.sigurd",
+      "name": "Chapter 17 - Sigurd Recovery",
+      "code": 6310046,
+      "authored_order": 2
+    },
+    {
+      "mission": 17,
+      "key": "opening.chapter17.clear",
+      "name": "Chapter 17 - Clear",
+      "code": 6310117,
+      "authored_order": 0
+    }
+  ],
+  "loot": [
+    {
+      "mission": 17,
+      "key": "loot.chapter17.drop.master-seal",
+      "name": "Chapter 17 - Veyle Master Seal",
+      "code": 6310252,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M017_ヴェイル",
+        "iid": "IID_マスタープルフ",
+        "slot": 2,
+        "x": 9,
+        "z": 27
+      }
+    },
+    {
+      "mission": 17,
+      "key": "loot.chapter17.drop.flashing-fist-art",
+      "name": "Chapter 17 - Hyacinth Flashing Fist Art",
+      "code": 6310253,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M017_異形兵_ハイアシンス",
+        "iid": "IID_閃進の法",
+        "slot": 0,
+        "x": 9,
+        "z": 23
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_M017_異形兵_ハイアシンス",
+          "iid": "IID_閃進の法",
+          "slot": 0,
+          "x": 9,
+          "z": 24
+        },
+        {
+          "pid": "PID_M017_異形兵_ハイアシンス",
+          "iid": "IID_閃進の法",
+          "slot": 0,
+          "x": 9,
+          "z": 25
+        }
+      ]
+    },
+    {
+      "mission": 17,
+      "key": "loot.chapter17.drop.bolganone",
+      "name": "Chapter 17 - Griss Bolganone",
+      "code": 6310254,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M017_グリ",
+        "iid": "IID_ボルガノン",
+        "slot": 0,
+        "x": 26,
+        "z": 22
+      }
+    },
+    {
+      "mission": 17,
+      "key": "loot.chapter17.drop.fortify",
+      "name": "Chapter 17 - Griss Fortify",
+      "code": 6310255,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M017_グリ",
+        "iid": "IID_リザーブ",
+        "slot": 1,
+        "x": 26,
+        "z": 22
+      }
+    }
+  ]
+}

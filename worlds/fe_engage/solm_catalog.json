@@ -1,0 +1,422 @@
+{
+  "locations": [
+    {
+      "mission": 12,
+      "key": "opening.chapter12.recruit.fogado",
+      "name": "Chapter 12 - Fogado Recruitment",
+      "code": 6310031,
+      "authored_order": 3
+    },
+    {
+      "mission": 12,
+      "key": "opening.chapter12.recruit.pandreo",
+      "name": "Chapter 12 - Pandreo Recruitment",
+      "code": 6310032,
+      "authored_order": 4
+    },
+    {
+      "mission": 12,
+      "key": "opening.chapter12.recruit.bunet",
+      "name": "Chapter 12 - Bunet Recruitment",
+      "code": 6310033,
+      "authored_order": 5
+    },
+    {
+      "mission": 12,
+      "key": "opening.chapter12.clear",
+      "name": "Chapter 12 - Clear",
+      "code": 6310112,
+      "authored_order": 0
+    },
+    {
+      "mission": 13,
+      "key": "opening.chapter13.recruit.timerra",
+      "name": "Chapter 13 - Timerra Recruitment",
+      "code": 6310034,
+      "authored_order": 6
+    },
+    {
+      "mission": 13,
+      "key": "opening.chapter13.recruit.panette",
+      "name": "Chapter 13 - Panette Recruitment",
+      "code": 6310035,
+      "authored_order": 7
+    },
+    {
+      "mission": 13,
+      "key": "opening.chapter13.recruit.merrin",
+      "name": "Chapter 13 - Merrin Recruitment",
+      "code": 6310036,
+      "authored_order": 8
+    },
+    {
+      "mission": 13,
+      "key": "opening.chapter13.emblem.ike",
+      "name": "Chapter 13 - Ike Acquisition",
+      "code": 6310037,
+      "authored_order": 9
+    },
+    {
+      "mission": 13,
+      "key": "opening.chapter13.clear",
+      "name": "Chapter 13 - Clear",
+      "code": 6310113,
+      "authored_order": 1
+    },
+    {
+      "mission": 14,
+      "key": "opening.chapter14.recruit.hortensia",
+      "name": "Chapter 14 - Hortensia Recruitment",
+      "code": 6310038,
+      "authored_order": 10
+    },
+    {
+      "mission": 14,
+      "key": "opening.chapter14.emblem.byleth",
+      "name": "Chapter 14 - Byleth Acquisition",
+      "code": 6310039,
+      "authored_order": 11
+    },
+    {
+      "mission": 14,
+      "key": "opening.chapter14.clear",
+      "name": "Chapter 14 - Clear",
+      "code": 6310114,
+      "authored_order": 2
+    },
+    {
+      "mission": 15,
+      "key": "opening.chapter15.recruit.seadall",
+      "name": "Chapter 15 - Seadall Recruitment",
+      "code": 6310040,
+      "authored_order": 14
+    },
+    {
+      "mission": 15,
+      "key": "opening.chapter15.emblem.corrin",
+      "name": "Chapter 15 - Corrin Acquisition",
+      "code": 6310041,
+      "authored_order": 15
+    },
+    {
+      "mission": 15,
+      "key": "opening.chapter15.clear",
+      "name": "Chapter 15 - Clear",
+      "code": 6310115,
+      "authored_order": 12
+    },
+    {
+      "mission": 16,
+      "key": "opening.chapter16.recruit.rosado",
+      "name": "Chapter 16 - Rosado Recruitment",
+      "code": 6310042,
+      "authored_order": 16
+    },
+    {
+      "mission": 16,
+      "key": "opening.chapter16.recruit.goldmary",
+      "name": "Chapter 16 - Goldmary Recruitment",
+      "code": 6310043,
+      "authored_order": 17
+    },
+    {
+      "mission": 16,
+      "key": "opening.chapter16.emblem.eirika",
+      "name": "Chapter 16 - Eirika Acquisition",
+      "code": 6310044,
+      "authored_order": 18
+    },
+    {
+      "mission": 16,
+      "key": "opening.chapter16.clear",
+      "name": "Chapter 16 - Clear",
+      "code": 6310116,
+      "authored_order": 13
+    }
+  ],
+  "loot": [
+    {
+      "mission": 12,
+      "key": "loot.chapter12.rescue.villager-a",
+      "name": "Chapter 12 - Rescue Villager A (Obstruct)",
+      "code": 6310231,
+      "kind": "rescue",
+      "source": {
+        "iid": "IID_アイスロック",
+        "x": 3,
+        "z": 4,
+        "pid": "PID_M012_村人Ａ"
+      },
+      "authored_order": 0
+    },
+    {
+      "mission": 12,
+      "key": "loot.chapter12.rescue.villager-b",
+      "name": "Chapter 12 - Rescue Villager B (Elixir)",
+      "code": 6310232,
+      "kind": "rescue",
+      "source": {
+        "iid": "IID_特効薬",
+        "x": 4,
+        "z": 4,
+        "pid": "PID_M012_村人Ｂ"
+      },
+      "authored_order": 1
+    },
+    {
+      "mission": 12,
+      "key": "loot.chapter12.rescue.villager-c",
+      "name": "Chapter 12 - Rescue Villager C (Master Seal)",
+      "code": 6310233,
+      "kind": "rescue",
+      "source": {
+        "iid": "IID_マスタープルフ",
+        "x": 3,
+        "z": 3,
+        "pid": "PID_M012_村人Ｃ"
+      },
+      "authored_order": 2
+    },
+    {
+      "mission": 12,
+      "key": "loot.chapter12.drop.levin-sword",
+      "name": "Chapter 12 - Swordmaster Levin Sword",
+      "code": 6310241,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M012_異形兵_ソードマスター",
+        "iid": "IID_いかづちの剣",
+        "slot": 0,
+        "x": 9,
+        "z": 1
+      },
+      "authored_order": 10
+    },
+    {
+      "mission": 12,
+      "key": "loot.chapter12.drop.spear",
+      "name": "Chapter 12 - Lance Flier Spear",
+      "code": 6310242,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M012_異形兵_ランスペガサス",
+        "iid": "IID_スレンドスピア",
+        "slot": 0,
+        "x": 7,
+        "z": 9
+      },
+      "authored_order": 11
+    },
+    {
+      "mission": 13,
+      "key": "loot.chapter13.village.seraph-robe",
+      "name": "Chapter 13 - Village 1 (Seraph Robe)",
+      "code": 6310234,
+      "kind": "village",
+      "source": {
+        "iid": "IID_天使の衣",
+        "x": 13,
+        "z": 14
+      },
+      "authored_order": 3
+    },
+    {
+      "mission": 13,
+      "key": "loot.chapter13.village.rescue",
+      "name": "Chapter 13 - Village 2 (Rescue)",
+      "code": 6310235,
+      "kind": "village",
+      "source": {
+        "iid": "IID_レスキュー",
+        "x": 2,
+        "z": 2
+      },
+      "authored_order": 4
+    },
+    {
+      "mission": 13,
+      "key": "loot.chapter13.drop.elwind",
+      "name": "Chapter 13 - Mage Elwind",
+      "code": 6310243,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M013_異形兵_マージ",
+        "iid": "IID_エルウィンド",
+        "slot": 0,
+        "x": 30,
+        "z": 4
+      },
+      "authored_order": 12
+    },
+    {
+      "mission": 14,
+      "key": "loot.chapter14.chest.silver-spirit-art",
+      "name": "Chapter 14 - Chest (Silver-Spirit Art)",
+      "code": 6310237,
+      "kind": "chest",
+      "source": {
+        "iid": "IID_銀身の法",
+        "x": 3,
+        "z": 26,
+        "recovery_pid": "PID_M014_イルシオン兵_シーフ"
+      },
+      "authored_order": 6
+    },
+    {
+      "mission": 14,
+      "key": "loot.chapter14.chest.wyrmslayer",
+      "name": "Chapter 14 - Chest (Wyrmslayer)",
+      "code": 6310238,
+      "kind": "chest",
+      "source": {
+        "iid": "IID_ドラゴンキラー",
+        "x": 6,
+        "z": 26,
+        "recovery_pid": "PID_M014_イルシオン兵_シーフ"
+      },
+      "authored_order": 7
+    },
+    {
+      "mission": 14,
+      "key": "loot.chapter14.chest.boots",
+      "name": "Chapter 14 - Chest (Boots)",
+      "code": 6310239,
+      "kind": "chest",
+      "source": {
+        "iid": "IID_ブーツ",
+        "x": 24,
+        "z": 26,
+        "recovery_pid": "PID_M014_イルシオン兵_シーフ"
+      },
+      "authored_order": 8
+    },
+    {
+      "mission": 14,
+      "key": "loot.chapter14.chest.radiant-bow",
+      "name": "Chapter 14 - Chest (Radiant Bow)",
+      "code": 6310240,
+      "kind": "chest",
+      "source": {
+        "iid": "IID_光の弓",
+        "x": 27,
+        "z": 26,
+        "recovery_pid": "PID_M014_イルシオン兵_シーフ"
+      },
+      "authored_order": 9
+    },
+    {
+      "mission": 14,
+      "key": "loot.chapter14.drop.hurricane-axe",
+      "name": "Chapter 14 - Marni Hurricane Axe",
+      "code": 6310244,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M014_マロン",
+        "iid": "IID_かぜの大斧",
+        "slot": 0,
+        "x": 12,
+        "z": 23
+      },
+      "authored_order": 13
+    },
+    {
+      "mission": 14,
+      "key": "loot.chapter14.drop.silver-sword",
+      "name": "Chapter 14 - Hero Silver Sword",
+      "code": 6310245,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M014_イルシオン兵_ブレイブヒーロー",
+        "iid": "IID_銀の剣",
+        "slot": 0,
+        "x": 16,
+        "z": 21
+      },
+      "authored_order": 14
+    },
+    {
+      "mission": 14,
+      "key": "loot.chapter14.drop.steel-blade",
+      "name": "Chapter 14 - Swordmaster Steel Blade",
+      "code": 6310246,
+      "kind": "drop",
+      "source": {
+        "pid": "PID_M014_イルシオン兵_ソードマスター",
+        "iid": "IID_鋼の大剣",
+        "slot": 0,
+        "x": 15,
+        "z": 14
+      },
+      "authored_order": 15
+    },
+    {
+      "mission": 15,
+      "key": "loot.chapter15.chest.talisman",
+      "name": "Chapter 15 - Chest (Talisman)",
+      "code": 6310247,
+      "kind": "chest",
+      "source": {
+        "iid": "IID_魔よけ",
+        "x": 17,
+        "z": 6
+      },
+      "authored_order": 16
+    },
+    {
+      "mission": 15,
+      "key": "loot.chapter15.chest.energy-drop",
+      "name": "Chapter 15 - Chest (Energy Drop)",
+      "code": 6310248,
+      "kind": "chest",
+      "source": {
+        "iid": "IID_力のしずく",
+        "x": 17,
+        "z": 8
+      },
+      "authored_order": 17
+    },
+    {
+      "mission": 16,
+      "key": "loot.chapter16.village.recover",
+      "name": "Chapter 16 - Village (Recover)",
+      "code": 6310249,
+      "kind": "village",
+      "source": {
+        "iid": "IID_リカバー",
+        "x": 5,
+        "z": 20
+      },
+      "authored_order": 18
+    },
+    {
+      "mission": 16,
+      "key": "loot.chapter16.drop.master-seal",
+      "name": "Chapter 16 - Marni Master Seal",
+      "code": 6310250,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_マスタープルフ",
+        "x": 3,
+        "z": 9,
+        "pid": "PID_M016_マロン",
+        "slot": 3
+      },
+      "authored_order": 19
+    },
+    {
+      "mission": 16,
+      "key": "loot.chapter16.drop.spirit-dust",
+      "name": "Chapter 16 - Mauvier Spirit Dust",
+      "code": 6310251,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_精霊の粉",
+        "x": 3,
+        "z": 3,
+        "pid": "PID_M016_モーヴ",
+        "slot": 3
+      },
+      "authored_order": 20
+    }
+  ]
+}

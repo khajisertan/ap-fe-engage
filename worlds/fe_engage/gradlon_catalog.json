@@ -1,0 +1,157 @@
+{
+  "locations": [
+    {
+      "mission": 23,
+      "key": "opening.chapter23.clear",
+      "name": "Chapter 23 - Clear",
+      "code": 6310123
+    },
+    {
+      "mission": 24,
+      "key": "opening.chapter24.clear",
+      "name": "Chapter 24 - Clear",
+      "code": 6310124
+    },
+    {
+      "mission": 25,
+      "key": "opening.chapter25.clear",
+      "name": "Chapter 25 - Clear",
+      "code": 6310125
+    }
+  ],
+  "loot": [
+    {
+      "mission": 23,
+      "key": "loot.chapter23.drop.nova",
+      "name": "Chapter 23 - Griss Nova",
+      "code": 6310275,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_ノヴァ",
+        "x": 9,
+        "z": 23,
+        "pid": "PID_M023_グリ",
+        "slot": 0
+      }
+    },
+    {
+      "mission": 23,
+      "key": "loot.chapter23.drop.georgios",
+      "name": "Chapter 23 - Zephia Georgios",
+      "code": 6310276,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_ゲオルギオス",
+        "x": 11,
+        "z": 23,
+        "pid": "PID_M023_セピア",
+        "slot": 0
+      }
+    },
+    {
+      "mission": 23,
+      "key": "loot.chapter23.drop.goddess-icon",
+      "name": "Chapter 23 - Mage Knight Goddess Icon",
+      "code": 6310277,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_女神の像",
+        "x": 28,
+        "z": 19,
+        "pid": "PID_M023_異形兵_マージナイト",
+        "slot": 1
+      }
+    },
+    {
+      "mission": 24,
+      "key": "loot.chapter24.drop.boots",
+      "name": "Chapter 24 - Past Alear Boots",
+      "code": 6310278,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_ブーツ",
+        "x": 29,
+        "z": 13,
+        "pid": "PID_M024_リュール",
+        "slot": 1
+      }
+    },
+    {
+      "mission": 24,
+      "key": "loot.chapter24.drop.ukonvasara",
+      "name": "Chapter 24 - Berserker Ukonvasara",
+      "code": 6310279,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_ウコンバサラ",
+        "x": 21,
+        "z": 21,
+        "pid": "PID_M024_異形兵_ベルセルク",
+        "slot": 0
+      }
+    },
+    {
+      "mission": 24,
+      "key": "loot.chapter24.drop.lendabair",
+      "name": "Chapter 24 - Sniper Lendabair",
+      "code": 6310280,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_レンダウィル",
+        "x": 21,
+        "z": 13,
+        "pid": "PID_M024_異形兵_スナイパー",
+        "slot": 0
+      },
+      "alternate_sources": [
+        {
+          "iid": "IID_レンダウィル",
+          "x": 21,
+          "z": 13,
+          "pid": "PID_M024_異形兵_スナイパー_ルナティック",
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "mission": 25,
+      "key": "loot.chapter25.drop.wille-glanz",
+      "name": "Chapter 25 - Lumera Wille Glanz",
+      "code": 6310281,
+      "kind": "drop",
+      "source": {
+        "iid": "IID_ヴィレグランツ",
+        "x": 13,
+        "z": 29,
+        "pid": "PID_M025_ルミエル",
+        "slot": 0
+      }
+    },
+    {
+      "mission": 25,
+      "key": "loot.chapter25.chest.cinquedea",
+      "name": "Chapter 25 - Chest (Cinquedea)",
+      "code": 6310282,
+      "kind": "chest",
+      "source": {
+        "iid": "IID_シンクエディア",
+        "x": 6,
+        "z": 24,
+        "recovery_pid": "PID_M025_異形兵_シーフ"
+      }
+    },
+    {
+      "mission": 25,
+      "key": "loot.chapter25.chest.dracoshield",
+      "name": "Chapter 25 - Chest (Dracoshield)",
+      "code": 6310283,
+      "kind": "chest",
+      "source": {
+        "iid": "IID_竜の盾",
+        "x": 20,
+        "z": 24,
+        "recovery_pid": "PID_M025_異形兵_シーフ"
+      }
+    }
+  ]
+}

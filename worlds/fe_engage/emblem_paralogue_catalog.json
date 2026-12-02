@@ -1,0 +1,1344 @@
+{
+  "paralogues": [
+    {
+      "mission": 103,
+      "chapter_id": "CID_S003",
+      "name": "The Exalt",
+      "region": "Brodia",
+      "key_copies": 1,
+      "story_clears": 9,
+      "emblem": "GID_ルキナ"
+    },
+    {
+      "mission": 104,
+      "chapter_id": "CID_S004",
+      "name": "The Lady of the Plains",
+      "region": "Firene",
+      "key_copies": 1,
+      "story_clears": 9,
+      "emblem": "GID_リン"
+    },
+    {
+      "mission": 105,
+      "chapter_id": "CID_S005",
+      "name": "The Radiant Hero",
+      "region": "Brodia",
+      "key_copies": 1,
+      "story_clears": 11,
+      "emblem": "GID_アイク"
+    },
+    {
+      "mission": 106,
+      "chapter_id": "CID_S006",
+      "name": "The Instructor",
+      "region": "Elusia",
+      "key_copies": 1,
+      "story_clears": 12,
+      "emblem": "GID_ベレト"
+    },
+    {
+      "mission": 107,
+      "chapter_id": "CID_S007",
+      "name": "The Crux of Fate",
+      "region": "Firene",
+      "key_copies": 2,
+      "story_clears": 13,
+      "emblem": "GID_カムイ"
+    },
+    {
+      "mission": 108,
+      "chapter_id": "CID_S008",
+      "name": "The Azure Twin",
+      "region": "Solm",
+      "key_copies": 2,
+      "story_clears": 14,
+      "emblem": "GID_エイリーク"
+    },
+    {
+      "mission": 109,
+      "chapter_id": "CID_S009",
+      "name": "The Holy Knight",
+      "region": "Elusia",
+      "key_copies": 2,
+      "story_clears": 12,
+      "emblem": "GID_シグルド"
+    },
+    {
+      "mission": 110,
+      "chapter_id": "CID_S010",
+      "name": "The Sage Lord",
+      "region": "Firene",
+      "key_copies": 2,
+      "story_clears": 14,
+      "emblem": "GID_リーフ"
+    },
+    {
+      "mission": 111,
+      "chapter_id": "CID_S011",
+      "name": "The Dawn Maiden",
+      "region": "Elusia",
+      "key_copies": 2,
+      "story_clears": 14,
+      "emblem": "GID_ミカヤ"
+    },
+    {
+      "mission": 112,
+      "chapter_id": "CID_S012",
+      "name": "The Young Lion",
+      "region": "Firene",
+      "key_copies": 2,
+      "story_clears": 15,
+      "emblem": "GID_ロイ"
+    },
+    {
+      "mission": 113,
+      "chapter_id": "CID_S013",
+      "name": "The Caring Princess",
+      "region": "Solm",
+      "key_copies": 2,
+      "story_clears": 15,
+      "emblem": "GID_セリカ"
+    },
+    {
+      "mission": 114,
+      "chapter_id": "CID_S014",
+      "name": "The Hero-King",
+      "region": "Firene",
+      "key_copies": 2,
+      "story_clears": 17,
+      "emblem": "GID_マルス"
+    },
+    {
+      "mission": 115,
+      "chapter_id": "CID_S015",
+      "name": "The Connector",
+      "region": "Lythos",
+      "key_copies": 1,
+      "story_clears": 17,
+      "emblem": null
+    }
+  ],
+  "locations": [
+    {
+      "mission": 103,
+      "key": "paralogue.lucina.clear",
+      "name": "The Exalt - Clear",
+      "code": 6310309,
+      "authored_order": 0
+    },
+    {
+      "mission": 104,
+      "key": "paralogue.lyn.clear",
+      "name": "The Lady of the Plains - Clear",
+      "code": 6310310,
+      "authored_order": 1
+    },
+    {
+      "mission": 105,
+      "key": "paralogue.ike.clear",
+      "name": "The Radiant Hero - Clear",
+      "code": 6310311,
+      "authored_order": 2
+    },
+    {
+      "mission": 106,
+      "key": "paralogue.byleth.save_9",
+      "name": "The Instructor - Protect 9 Crystals",
+      "code": 6316002,
+      "authored_order": 13
+    },
+    {
+      "mission": 106,
+      "key": "paralogue.byleth.save_16",
+      "name": "The Instructor - Protect 16 Crystals",
+      "code": 6316003,
+      "authored_order": 14
+    },
+    {
+      "mission": 106,
+      "key": "paralogue.byleth.clear",
+      "name": "The Instructor - Clear",
+      "code": 6310312,
+      "authored_order": 3
+    },
+    {
+      "mission": 107,
+      "key": "paralogue.corrin.clear",
+      "name": "The Crux of Fate - Clear",
+      "code": 6310313,
+      "authored_order": 4
+    },
+    {
+      "mission": 108,
+      "key": "paralogue.eirika.clear",
+      "name": "The Azure Twin - Clear",
+      "code": 6310314,
+      "authored_order": 5
+    },
+    {
+      "mission": 109,
+      "key": "paralogue.sigurd.clear",
+      "name": "The Holy Knight - Clear",
+      "code": 6310315,
+      "authored_order": 6
+    },
+    {
+      "mission": 110,
+      "key": "paralogue.leif.clear",
+      "name": "The Sage Lord - Clear",
+      "code": 6310316,
+      "authored_order": 7
+    },
+    {
+      "mission": 111,
+      "key": "paralogue.micaiah.clear",
+      "name": "The Dawn Maiden - Clear",
+      "code": 6310317,
+      "authored_order": 8
+    },
+    {
+      "mission": 112,
+      "key": "paralogue.roy.clear",
+      "name": "The Young Lion - Clear",
+      "code": 6310318,
+      "authored_order": 9
+    },
+    {
+      "mission": 113,
+      "key": "paralogue.celica.clear",
+      "name": "The Caring Princess - Clear",
+      "code": 6310319,
+      "authored_order": 10
+    },
+    {
+      "mission": 114,
+      "key": "paralogue.marth.clear",
+      "name": "The Hero-King - Clear",
+      "code": 6310320,
+      "authored_order": 11
+    },
+    {
+      "mission": 115,
+      "key": "paralogue.connector.clear",
+      "name": "The Connector - Clear",
+      "code": 6310321,
+      "authored_order": 12
+    }
+  ],
+  "loot": [
+    {
+      "code": 6315120,
+      "mission": 103,
+      "key": "paralogue.s003.drop.carrier_2_6_0",
+      "name": "The Exalt - 1,000 G Drop (2, 6)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S003_幻影兵_ベルセルク",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 2,
+        "z": 6
+      },
+      "sampled": true,
+      "authored_order": 12
+    },
+    {
+      "code": 6315121,
+      "mission": 103,
+      "key": "paralogue.s003.drop.carrier_3_14_1",
+      "name": "The Exalt - 1,000 G Drop (3, 14)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S003_幻影兵_アクスファイター",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 3,
+        "z": 14
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_S003_幻影兵_ベルセルク",
+          "iid": "IID_1000G",
+          "slot": 1,
+          "x": 3,
+          "z": 14
+        }
+      ],
+      "sampled": true,
+      "authored_order": 13
+    },
+    {
+      "code": 6315122,
+      "mission": 103,
+      "key": "paralogue.s003.drop.carrier_16_6_2",
+      "name": "The Exalt - 1,000 G Drop (16, 6)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S003_幻影兵_ベルセルク",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 16,
+        "z": 6
+      },
+      "sampled": true,
+      "authored_order": 14
+    },
+    {
+      "code": 6315123,
+      "mission": 103,
+      "key": "paralogue.s003.drop.carrier_17_12_3",
+      "name": "The Exalt - 1,000 G Drop (17, 12)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S003_幻影兵_セイジ",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 17,
+        "z": 12
+      },
+      "sampled": true,
+      "authored_order": 15
+    },
+    {
+      "code": 6314160,
+      "mission": 104,
+      "key": "paralogue.s004.drop.2000_g",
+      "name": "The Lady of the Plains - 2,000 G Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S004_リン",
+        "iid": "IID_2000G",
+        "slot": 2,
+        "x": 3,
+        "z": 2
+      },
+      "authored_order": 16
+    },
+    {
+      "code": 6315160,
+      "mission": 104,
+      "key": "paralogue.s004.drop.carrier_3_4_0",
+      "name": "The Lady of the Plains - 500 G Drop (3, 4)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S004_幻影兵_カブル",
+        "iid": "IID_500G",
+        "slot": 2,
+        "x": 3,
+        "z": 4
+      },
+      "sampled": true,
+      "authored_order": 17
+    },
+    {
+      "code": 6315161,
+      "mission": 104,
+      "key": "paralogue.s004.drop.carrier_5_16_1",
+      "name": "The Lady of the Plains - 500 G Drop (5, 16)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S004_幻影兵_クドカ",
+        "iid": "IID_500G",
+        "slot": 2,
+        "x": 5,
+        "z": 16
+      },
+      "sampled": true,
+      "authored_order": 18
+    },
+    {
+      "code": 6315162,
+      "mission": 104,
+      "key": "paralogue.s004.drop.carrier_9_13_2",
+      "name": "The Lady of the Plains - 500 G Drop (9, 13)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S004_幻影兵_マラル",
+        "iid": "IID_500G",
+        "slot": 2,
+        "x": 9,
+        "z": 13
+      },
+      "sampled": true,
+      "authored_order": 19
+    },
+    {
+      "code": 6315163,
+      "mission": 104,
+      "key": "paralogue.s004.drop.carrier_10_3_3",
+      "name": "The Lady of the Plains - 500 G Drop (10, 3)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S004_幻影兵_チャン",
+        "iid": "IID_500G",
+        "slot": 2,
+        "x": 10,
+        "z": 3
+      },
+      "sampled": true,
+      "authored_order": 20
+    },
+    {
+      "code": 6315164,
+      "mission": 104,
+      "key": "paralogue.s004.drop.carrier_17_16_4",
+      "name": "The Lady of the Plains - 500 G Drop (17, 16)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S004_幻影兵_トリオル",
+        "iid": "IID_500G",
+        "slot": 2,
+        "x": 17,
+        "z": 16
+      },
+      "sampled": true,
+      "authored_order": 21
+    },
+    {
+      "code": 6315165,
+      "mission": 104,
+      "key": "paralogue.s004.drop.carrier_19_11_5",
+      "name": "The Lady of the Plains - 500 G Drop (19, 11)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S004_幻影兵_ブラクル",
+        "iid": "IID_500G",
+        "slot": 2,
+        "x": 19,
+        "z": 11
+      },
+      "sampled": true,
+      "authored_order": 22
+    },
+    {
+      "code": 6312101,
+      "mission": 105,
+      "key": "paralogue.s005.drop.elthunder",
+      "name": "The Radiant Hero - Elthunder Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S005_幻影兵_イレース",
+        "iid": "IID_エルサンダー",
+        "slot": 0,
+        "x": 8,
+        "z": 19
+      },
+      "authored_order": 6
+    },
+    {
+      "code": 6315200,
+      "mission": 105,
+      "key": "paralogue.s005.drop.carrier_3_7_0",
+      "name": "The Radiant Hero - 1,000 G Drop (3, 7)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S005_幻影兵_ソードマスター",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 3,
+        "z": 7
+      },
+      "sampled": true,
+      "authored_order": 23
+    },
+    {
+      "code": 6315201,
+      "mission": 105,
+      "key": "paralogue.s005.drop.carrier_17_16_1",
+      "name": "The Radiant Hero - 1,000 G Drop (17, 16)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S005_幻影兵_マスターモンク",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 17,
+        "z": 16
+      },
+      "sampled": true,
+      "authored_order": 24
+    },
+    {
+      "code": 6315202,
+      "mission": 105,
+      "key": "paralogue.s005.drop.carrier_19_1_2",
+      "name": "The Radiant Hero - 1,000 G Drop (19, 1)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S005_幻影兵_ジェネラル",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 19,
+        "z": 1
+      },
+      "sampled": true,
+      "authored_order": 25
+    },
+    {
+      "code": 6315203,
+      "mission": 105,
+      "key": "paralogue.s005.drop.carrier_21_9_3",
+      "name": "The Radiant Hero - 1,000 G Drop (21, 9)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S005_幻影兵_ベルセルク",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 21,
+        "z": 9
+      },
+      "sampled": true,
+      "authored_order": 26
+    },
+    {
+      "code": 6315240,
+      "mission": 106,
+      "key": "paralogue.s006.drop.carrier_9_2_0",
+      "name": "The Instructor - 1,000 G Drop (9, 2)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S006_幻影兵_ディミトリ",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 9,
+        "z": 2
+      },
+      "sampled": true,
+      "authored_order": 27
+    },
+    {
+      "code": 6315241,
+      "mission": 106,
+      "key": "paralogue.s006.drop.carrier_10_3_1",
+      "name": "The Instructor - 1,000 G Drop (10, 3)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S006_幻影兵_クロード",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 10,
+        "z": 3
+      },
+      "sampled": true,
+      "authored_order": 28
+    },
+    {
+      "code": 6315242,
+      "mission": 106,
+      "key": "paralogue.s006.drop.carrier_10_12_2",
+      "name": "The Instructor - 1,000 G Drop (10, 12)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S006_幻影兵_セイジ",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 10,
+        "z": 12
+      },
+      "sampled": true,
+      "authored_order": 29
+    },
+    {
+      "code": 6315243,
+      "mission": 106,
+      "key": "paralogue.s006.drop.carrier_11_2_3",
+      "name": "The Instructor - 1,000 G Drop (11, 2)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S006_幻影兵_エーデルガルト",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 11,
+        "z": 2
+      },
+      "sampled": true,
+      "authored_order": 30
+    },
+    {
+      "code": 6315280,
+      "mission": 107,
+      "key": "paralogue.s007.drop.carrier_2_4_0",
+      "name": "The Crux of Fate - 500 G Drop (2, 4)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S007_幻影兵_レオン",
+        "iid": "IID_500G",
+        "slot": 3,
+        "x": 2,
+        "z": 4
+      },
+      "sampled": true,
+      "authored_order": 31
+    },
+    {
+      "code": 6315281,
+      "mission": 107,
+      "key": "paralogue.s007.drop.carrier_3_3_1",
+      "name": "The Crux of Fate - 500 G Drop (3, 3)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S007_幻影兵_マークス",
+        "iid": "IID_500G",
+        "slot": 3,
+        "x": 3,
+        "z": 3
+      },
+      "sampled": true,
+      "authored_order": 32
+    },
+    {
+      "code": 6315282,
+      "mission": 107,
+      "key": "paralogue.s007.drop.carrier_4_2_2",
+      "name": "The Crux of Fate - 500 G Drop (4, 2)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S007_幻影兵_カミラ",
+        "iid": "IID_500G",
+        "slot": 3,
+        "x": 4,
+        "z": 2
+      },
+      "sampled": true,
+      "authored_order": 33
+    },
+    {
+      "code": 6315283,
+      "mission": 107,
+      "key": "paralogue.s007.drop.carrier_4_4_3",
+      "name": "The Crux of Fate - 500 G Drop (4, 4)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S007_幻影兵_エリーゼ",
+        "iid": "IID_500G",
+        "slot": 3,
+        "x": 4,
+        "z": 4
+      },
+      "sampled": true,
+      "authored_order": 34
+    },
+    {
+      "code": 6315284,
+      "mission": 107,
+      "key": "paralogue.s007.drop.carrier_16_2_4",
+      "name": "The Crux of Fate - 500 G Drop (16, 2)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S007_幻影兵_ヒノカ",
+        "iid": "IID_500G",
+        "slot": 3,
+        "x": 16,
+        "z": 2
+      },
+      "sampled": true,
+      "authored_order": 35
+    },
+    {
+      "code": 6315285,
+      "mission": 107,
+      "key": "paralogue.s007.drop.carrier_17_3_5",
+      "name": "The Crux of Fate - 500 G Drop (17, 3)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S007_幻影兵_リョウマ",
+        "iid": "IID_500G",
+        "slot": 3,
+        "x": 17,
+        "z": 3
+      },
+      "sampled": true,
+      "authored_order": 36
+    },
+    {
+      "code": 6315286,
+      "mission": 107,
+      "key": "paralogue.s007.drop.carrier_18_2_6",
+      "name": "The Crux of Fate - 500 G Drop (18, 2)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S007_幻影兵_タクミ",
+        "iid": "IID_500G",
+        "slot": 3,
+        "x": 18,
+        "z": 2
+      },
+      "sampled": true,
+      "authored_order": 37
+    },
+    {
+      "code": 6315287,
+      "mission": 107,
+      "key": "paralogue.s007.drop.carrier_18_4_7",
+      "name": "The Crux of Fate - 500 G Drop (18, 4)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S007_幻影兵_サクラ",
+        "iid": "IID_500G",
+        "slot": 3,
+        "x": 18,
+        "z": 4
+      },
+      "sampled": true,
+      "authored_order": 38
+    },
+    {
+      "code": 6311800,
+      "mission": 108,
+      "key": "paralogue.s008.chest.2.7",
+      "name": "The Azure Twin - Second Seal Chest",
+      "kind": "chest",
+      "source": {
+        "iid": "IID_チェンジプルフ",
+        "x": 2,
+        "z": 7
+      },
+      "authored_order": 0
+    },
+    {
+      "code": 6311801,
+      "mission": 108,
+      "key": "paralogue.s008.chest.21.7",
+      "name": "The Azure Twin - Seraph Robe Chest",
+      "kind": "chest",
+      "source": {
+        "iid": "IID_天使の衣",
+        "x": 21,
+        "z": 7
+      },
+      "authored_order": 1
+    },
+    {
+      "code": 6315320,
+      "mission": 108,
+      "key": "paralogue.s008.drop.carrier_4_12_0",
+      "name": "The Azure Twin - 1,000 G Drop (4, 12)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S008_幻影兵_ヘルボーン剣槍",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 4,
+        "z": 12
+      },
+      "sampled": true,
+      "authored_order": 39
+    },
+    {
+      "code": 6315321,
+      "mission": 108,
+      "key": "paralogue.s008.drop.carrier_8_7_1",
+      "name": "The Azure Twin - 1,000 G Drop (8, 7)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S008_幻影兵_ケルベロス",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 8,
+        "z": 7
+      },
+      "sampled": true,
+      "authored_order": 40
+    },
+    {
+      "code": 6315322,
+      "mission": 108,
+      "key": "paralogue.s008.drop.carrier_14_7_2",
+      "name": "The Azure Twin - 1,000 G Drop (14, 7)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S008_幻影兵_エルダバール",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 14,
+        "z": 7
+      },
+      "sampled": true,
+      "authored_order": 41
+    },
+    {
+      "code": 6315323,
+      "mission": 108,
+      "key": "paralogue.s008.drop.carrier_20_17_3",
+      "name": "The Azure Twin - 1,000 G Drop (20, 17)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S008_幻影兵_ヘルボーン剣槍",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 20,
+        "z": 17
+      },
+      "sampled": true,
+      "authored_order": 42
+    },
+    {
+      "code": 6314361,
+      "mission": 109,
+      "key": "paralogue.s009.drop.2000_g",
+      "name": "The Holy Knight - 2,000 G Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S009_幻影兵_ザガム",
+        "iid": "IID_2000G",
+        "slot": 3,
+        "x": 8,
+        "z": 10
+      },
+      "authored_order": 43
+    },
+    {
+      "code": 6315360,
+      "mission": 109,
+      "key": "paralogue.s009.drop.carrier_1_2_0",
+      "name": "The Holy Knight - 1,000 G Drop (1, 2)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S009_幻影兵_イシュタル",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 1,
+        "z": 2
+      },
+      "sampled": true,
+      "authored_order": 44
+    },
+    {
+      "code": 6315361,
+      "mission": 109,
+      "key": "paralogue.s009.drop.carrier_1_3_1",
+      "name": "The Holy Knight - 1,000 G Drop (1, 3)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S009_幻影兵_ユリウス",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 1,
+        "z": 3
+      },
+      "sampled": true,
+      "authored_order": 45
+    },
+    {
+      "code": 6312202,
+      "mission": 110,
+      "key": "paralogue.s010.drop.speedwing",
+      "name": "The Sage Lord - Speedwing Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S010_幻影兵_ランスファイター",
+        "iid": "IID_はやての羽",
+        "slot": 1,
+        "x": 4,
+        "z": 13
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_S010_幻影兵_ランスファイター",
+          "iid": "IID_はやての羽",
+          "slot": 1,
+          "x": 5,
+          "z": 10
+        }
+      ],
+      "authored_order": 7
+    },
+    {
+      "code": 6312203,
+      "mission": 110,
+      "key": "paralogue.s010.drop.silence",
+      "name": "The Sage Lord - Silence Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S010_幻影兵_ランスファイター",
+        "iid": "IID_サイレス",
+        "slot": 1,
+        "x": 5,
+        "z": 14
+      },
+      "authored_order": 8
+    },
+    {
+      "code": 6312204,
+      "mission": 110,
+      "key": "paralogue.s010.drop.pure_water",
+      "name": "The Sage Lord - Pure Water Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S010_幻影兵_ランスファイター",
+        "iid": "IID_聖水",
+        "slot": 1,
+        "x": 1,
+        "z": 16
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_S010_幻影兵_ランスファイター",
+          "iid": "IID_聖水",
+          "slot": 1,
+          "x": 2,
+          "z": 7
+        }
+      ],
+      "authored_order": 9
+    },
+    {
+      "code": 6312205,
+      "mission": 110,
+      "key": "paralogue.s010.drop.magic_tonic",
+      "name": "The Sage Lord - Magic Tonic Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S010_幻影兵_ランスファイター",
+        "iid": "IID_魔力の薬",
+        "slot": 1,
+        "x": 2,
+        "z": 14
+      },
+      "authored_order": 10
+    },
+    {
+      "code": 6315400,
+      "mission": 110,
+      "key": "paralogue.s010.drop.carrier_7_3_0",
+      "name": "The Sage Lord - 1,000 G Drop (7, 3)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S010_幻影兵_スナイパー",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 7,
+        "z": 3
+      },
+      "sampled": true,
+      "authored_order": 46
+    },
+    {
+      "code": 6315401,
+      "mission": 110,
+      "key": "paralogue.s010.drop.carrier_20_22_1",
+      "name": "The Sage Lord - 1,000 G Drop (20, 22)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S010_幻影兵_スナイパー",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 20,
+        "z": 22
+      },
+      "sampled": true,
+      "authored_order": 47
+    },
+    {
+      "code": 6315402,
+      "mission": 110,
+      "key": "paralogue.s010.drop.carrier_26_22_2",
+      "name": "The Sage Lord - 1,000 G Drop (26, 22)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S010_幻影兵_サイアス",
+        "iid": "IID_1000G",
+        "slot": 2,
+        "x": 26,
+        "z": 22
+      },
+      "sampled": true,
+      "authored_order": 48
+    },
+    {
+      "code": 6315403,
+      "mission": 110,
+      "key": "paralogue.s010.drop.carrier_26_23_3",
+      "name": "The Sage Lord - 1,000 G Drop (26, 23)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S010_幻影兵_コーエン",
+        "iid": "IID_1000G",
+        "slot": 3,
+        "x": 26,
+        "z": 23
+      },
+      "sampled": true,
+      "authored_order": 49
+    },
+    {
+      "code": 6315440,
+      "mission": 111,
+      "key": "paralogue.s011.drop.carrier_13_1_0",
+      "name": "The Dawn Maiden - 1,000 G Drop (13, 1)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S011_幻影兵_サザ",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 13,
+        "z": 1
+      },
+      "sampled": true,
+      "authored_order": 50
+    },
+    {
+      "code": 6315441,
+      "mission": 111,
+      "key": "paralogue.s011.drop.carrier_10_2_1",
+      "name": "The Dawn Maiden - 1,000 G Drop (10, 2)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S011_幻影兵_ジル",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 10,
+        "z": 2
+      },
+      "sampled": true,
+      "authored_order": 51
+    },
+    {
+      "code": 6315442,
+      "mission": 111,
+      "key": "paralogue.s011.drop.carrier_12_3_2",
+      "name": "The Dawn Maiden - 1,000 G Drop (12, 3)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S011_幻影兵_エディ",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 12,
+        "z": 3
+      },
+      "sampled": true,
+      "authored_order": 52
+    },
+    {
+      "code": 6315443,
+      "mission": 111,
+      "key": "paralogue.s011.drop.carrier_13_2_3",
+      "name": "The Dawn Maiden - 1,000 G Drop (13, 2)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S011_幻影兵_ツイハーク",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 13,
+        "z": 2
+      },
+      "sampled": true,
+      "authored_order": 53
+    },
+    {
+      "code": 6315480,
+      "mission": 112,
+      "key": "paralogue.s012.drop.carrier_15_16_0",
+      "name": "The Young Lion - 1,000 G Drop (15, 16)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S012_幻影兵_スナイパー_増援1",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 15,
+        "z": 16
+      },
+      "sampled": true,
+      "authored_order": 54
+    },
+    {
+      "code": 6315481,
+      "mission": 112,
+      "key": "paralogue.s012.drop.carrier_19_3_1",
+      "name": "The Young Lion - 1,000 G Drop (19, 3)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S012_幻影兵_リリーナ",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 19,
+        "z": 3
+      },
+      "sampled": true,
+      "authored_order": 55
+    },
+    {
+      "code": 6315482,
+      "mission": 112,
+      "key": "paralogue.s012.drop.carrier_22_13_2",
+      "name": "The Young Lion - 1,000 G Drop (22, 13)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S012_幻影兵_ドラゴンナイト_増援4",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 22,
+        "z": 13
+      },
+      "sampled": true,
+      "authored_order": 56
+    },
+    {
+      "code": 6315483,
+      "mission": 112,
+      "key": "paralogue.s012.drop.carrier_9_17_3",
+      "name": "The Young Lion - 1,000 G Drop (9, 17)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S012_幻影兵_ゲイル",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 9,
+        "z": 17
+      },
+      "sampled": true,
+      "authored_order": 57
+    },
+    {
+      "code": 6315520,
+      "mission": 113,
+      "key": "paralogue.s013.drop.carrier_4_12_0",
+      "name": "The Caring Princess - 1,000 G Drop (4, 12)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S013_幻影兵_召喚師１",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 4,
+        "z": 12
+      },
+      "sampled": true,
+      "authored_order": 58
+    },
+    {
+      "code": 6315521,
+      "mission": 113,
+      "key": "paralogue.s013.drop.carrier_7_4_1",
+      "name": "The Caring Princess - 1,000 G Drop (7, 4)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S013_幻影竜１",
+        "iid": "IID_1000G",
+        "slot": 2,
+        "x": 7,
+        "z": 4
+      },
+      "sampled": true,
+      "authored_order": 59
+    },
+    {
+      "code": 6315522,
+      "mission": 113,
+      "key": "paralogue.s013.drop.carrier_11_8_2",
+      "name": "The Caring Princess - 1,000 G Drop (11, 8)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S013_幻影兵_召喚師２",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 11,
+        "z": 8
+      },
+      "sampled": true,
+      "authored_order": 60
+    },
+    {
+      "code": 6315523,
+      "mission": 113,
+      "key": "paralogue.s013.drop.carrier_17_12_3",
+      "name": "The Caring Princess - 1,000 G Drop (17, 12)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S013_幻影兵_召喚師３",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 17,
+        "z": 12
+      },
+      "sampled": true,
+      "authored_order": 61
+    },
+    {
+      "code": 6311802,
+      "mission": 114,
+      "key": "paralogue.s014.chest.4.9",
+      "name": "The Hero-King - Elixir Chest",
+      "kind": "chest",
+      "source": {
+        "iid": "IID_特効薬",
+        "x": 4,
+        "z": 9
+      },
+      "authored_order": 2
+    },
+    {
+      "code": 6311803,
+      "mission": 114,
+      "key": "paralogue.s014.chest.7.9",
+      "name": "The Hero-King - Speed Tonic Chest",
+      "kind": "chest",
+      "source": {
+        "iid": "IID_速さの薬",
+        "x": 7,
+        "z": 9
+      },
+      "authored_order": 3
+    },
+    {
+      "code": 6311804,
+      "mission": 114,
+      "key": "paralogue.s014.chest.5.7",
+      "name": "The Hero-King - Silver Greataxe Chest",
+      "kind": "chest",
+      "source": {
+        "iid": "IID_銀の大斧",
+        "x": 5,
+        "z": 7
+      },
+      "authored_order": 4
+    },
+    {
+      "code": 6311805,
+      "mission": 114,
+      "key": "paralogue.s014.chest.8.7",
+      "name": "The Hero-King - Antitoxin Chest",
+      "kind": "chest",
+      "source": {
+        "iid": "IID_毒消し",
+        "x": 8,
+        "z": 7
+      },
+      "authored_order": 5
+    },
+    {
+      "code": 6312286,
+      "mission": 114,
+      "key": "paralogue.s014.drop.secret_book",
+      "name": "The Hero-King - Secret Book Drop",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S014_幻影兵_シーフ",
+        "iid": "IID_秘伝の書",
+        "slot": 1,
+        "x": 6,
+        "z": 2
+      },
+      "authored_order": 11
+    },
+    {
+      "code": 6315560,
+      "mission": 114,
+      "key": "paralogue.s014.drop.carrier_5_14_0",
+      "name": "The Hero-King - 1,000 G/2,000 G Drop (5, 14)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S014_幻影兵_アストリア",
+        "iid": "IID_2000G",
+        "slot": 2,
+        "x": 5,
+        "z": 14
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_S014_幻影兵_アストリア",
+          "iid": "IID_1000G",
+          "slot": 1,
+          "x": 5,
+          "z": 14
+        }
+      ],
+      "sampled": true,
+      "authored_order": 62
+    },
+    {
+      "code": 6315561,
+      "mission": 114,
+      "key": "paralogue.s014.drop.carrier_17_20_1",
+      "name": "The Hero-King - 1,000 G Drop (17, 20)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S014_幻影兵_ウォーリアー",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 17,
+        "z": 20
+      },
+      "sampled": true,
+      "authored_order": 63
+    },
+    {
+      "code": 6315562,
+      "mission": 114,
+      "key": "paralogue.s014.drop.carrier_22_16_2",
+      "name": "The Hero-King - 1,000 G Drop (22, 16)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S014_幻影兵_ジェネラル",
+        "iid": "IID_1000G",
+        "slot": 2,
+        "x": 22,
+        "z": 16
+      },
+      "sampled": true,
+      "authored_order": 64
+    },
+    {
+      "code": 6315600,
+      "mission": 115,
+      "key": "paralogue.s015.drop.carrier_10_23_0",
+      "name": "The Connector - 1,000 G Drop (10, 23)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S015_異形兵_マージナイト",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 10,
+        "z": 23
+      },
+      "sampled": true,
+      "authored_order": 65
+    },
+    {
+      "code": 6315601,
+      "mission": 115,
+      "key": "paralogue.s015.drop.carrier_2_26_1",
+      "name": "The Connector - 1,000 G Drop (2, 26)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S015_異形兵_ウルフナイト",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 2,
+        "z": 26
+      },
+      "sampled": true,
+      "authored_order": 66
+    },
+    {
+      "code": 6315602,
+      "mission": 115,
+      "key": "paralogue.s015.drop.carrier_25_19_2",
+      "name": "The Connector - 1,000 G Drop (25, 19)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S015_異形兵_ボウナイト",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 25,
+        "z": 19
+      },
+      "sampled": true,
+      "authored_order": 67
+    },
+    {
+      "code": 6315603,
+      "mission": 115,
+      "key": "paralogue.s015.drop.carrier_9_2_3",
+      "name": "The Connector - 1,000 G Drop (9, 2)",
+      "kind": "drop",
+      "source": {
+        "pid": "PID_S015_異形兵_ウォーリアー",
+        "iid": "IID_1000G",
+        "slot": 1,
+        "x": 9,
+        "z": 2
+      },
+      "sampled": true,
+      "authored_order": 68
+    }
+  ]
+}
