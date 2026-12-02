@@ -1,6 +1,3 @@
-#[cfg(all(feature="campaign",feature="switch",not(feature="aws-lc-provider")))]
-compile_error!("The native campaign client requires the explicitly selected AWS-LC provider");
-
 #[cfg(feature = "switch")]
 mod menu_refresh;
 #[cfg(feature = "switch")]
@@ -19,7 +16,7 @@ mod lifecycle;
 mod native_transport;
 #[cfg(feature = "switch")]
 mod native_entropy;
-#[cfg(feature = "aws-lc-provider")]
+#[cfg(feature = "campaign")]
 mod aws_lc_qualification;
 pub mod protocol;
 pub mod io_budget;

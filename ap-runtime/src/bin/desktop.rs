@@ -38,7 +38,6 @@ mod chat_transport;
 #[path = "../io_budget.rs"] mod io_budget;
 #[path = "../resolver.rs"] mod resolver;
 #[path = "../desktop_transport.rs"] mod desktop_transport;
-#[cfg(feature = "aws-lc-provider")]
 #[path = "../aws_lc_qualification.rs"] mod aws_lc_qualification;
 fn main() {
     worker::log("desktop_started", serde_json::json!({}));

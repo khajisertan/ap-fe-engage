@@ -297,22 +297,12 @@ fn session(config: &Config, endpoint: &Endpoint, attempts: &mut ConnectionAttemp
                 .add(rustls::pki_types::CertificateDer::from(cert))
                 .map_err(|_| fail("ca_invalid"))?;
         }
-        #[cfg(feature = "aws-lc-provider")]
-        let (provider, provider_name) = {
-            crate::aws_lc_qualification::check()?;
-            log(
-                "crypto_provider_self_test",
-                json!({"result":"passed","provider":"aws-lc-rs-1.19.0"}),
-            );
-            (
-                rustls::crypto::aws_lc_rs::default_provider(),
-                "aws-lc-rs-1.19.0",
-            )
-        };
-        #[cfg(not(feature = "aws-lc-provider"))]
-        let (provider, provider_name) = (
-            rustls_rustcrypto::provider(),
-            "rustls-rustcrypto-0.0.2-alpha",
+        crate::aws_lc_qualification::check()?;
+        let provider = rustls::crypto::aws_lc_rs::default_provider();
+        let provider_name = "aws-lc-rs-1.19.0";
+        log(
+            "crypto_provider_self_test",
+            json!({"result":"passed","provider":provider_name}),
         );
         let tls_config = rustls::ClientConfig::builder_with_provider(Arc::new(provider))
             .with_safe_default_protocol_versions()

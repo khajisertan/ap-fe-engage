@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "game_version": "2.0.0",
-  "reviewed_contract_sha256": "918a0f9fd8f6272723624a01ec709b03ff8e82b857cb63dcf75338b621d0526e",
+  "reviewed_contract_sha256": "50c6d541ed2c5de916692ab847ac48e3b57c974909739cdd0ca6c533dfc29abc",
   "tables": {
     "assettable": ["289d294bb38c1e39b4cf20c3bde476944006f1d8809dab53f30fefeff58cbf19", "bfb96cf7d3317776a3ee59e784b5285c50cd3bfed9f71da5ee82a621238676f7"],
     "item": ["16ffcdaa68fca9726317d46a2b4a1ec8fab1350e8b47ff1b3039ea792d3b8289", "49bf47ae04fb388990ba582843532f26851f256263178c0eb9d0e0f7e12810d4"]

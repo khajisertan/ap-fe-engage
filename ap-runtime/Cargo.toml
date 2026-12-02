@@ -11,14 +11,13 @@ titleid = "0100A6301214E000"
 crate-type = ["cdylib", "rlib"]
 
 [features]
-default = ["switch", "aws-lc-provider"]
+default = ["switch"]
 switch = ["campaign", "dep:unity-nx", "dep:skyline", "dep:cobapi", "dep:engage-il2cpp"]
 desktop = ["campaign"]
 embedded = []
-campaign = ["dep:engage-ap-campaign-core"]
+campaign = ["dep:engage-ap-campaign-core", "dep:aws-lc-rs", "rustls/aws_lc_rs"]
 death-link = ["campaign"]
 ap-start = ["switch", "engage-il2cpp/root-configsequence", "engage-il2cpp/root-configmenu", "engage-il2cpp/app-basicmenucontent", "engage-il2cpp/app-procdesc", "engage-il2cpp/system-collections-generic-list_1"]
-aws-lc-provider = ["campaign", "rustls/aws_lc_rs", "dep:aws-lc-rs"]
 
 [[bin]]
 name = "desktop"
@@ -42,7 +41,6 @@ base64 = "0.22"
 sha1 = "0.10"
 flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }
-rustls-rustcrypto = "=0.0.2-alpha"
 aws-lc-rs = { version = "=1.19.0", optional = true }
 webpki-roots = "1"
 getrandom = { version = "0.2", features = ["custom"] }

@@ -364,6 +364,7 @@ fn real_tcp_slow_drip_expires_across_successful_reads() {
         Operation::Message
     );
 }
+#[cfg(feature = "campaign")]
 #[test]
 fn stalled_tls_handshake_uses_socket_shared_operation_budget() {
     use std::net::TcpListener;
@@ -382,7 +383,7 @@ fn stalled_tls_handshake_uses_socket_shared_operation_budget() {
     )
     .unwrap();
     let config =
-        rustls::ClientConfig::builder_with_provider(Arc::new(rustls_rustcrypto::provider()))
+        rustls::ClientConfig::builder_with_provider(Arc::new(rustls::crypto::aws_lc_rs::default_provider()))
             .with_safe_default_protocol_versions()
             .unwrap()
             .with_root_certificates(rustls::RootCertStore::empty())
