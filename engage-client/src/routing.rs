@@ -374,7 +374,16 @@ pub(crate) fn launch_menu(chapter: u8, item: engage::app::basicmenuitem::BasicMe
     }
     use engage::app::basicmenuitem::IBasicMenuItemMethods;
     let ap_campaign=crate::general_grants::blocks_missions()&&crate::missions::enabled();
-    if ap_campaign{if let Err(e)=crate::missions::begin(chapter){crate::campaign::status(&e);return BasicMenuResult::se_miss();}}
+    if ap_campaign {
+        if let Err(error) = crate::missions::begin(chapter) {
+            engage_ap_runtime::worker::log(
+                "campaign_mission_start_refused",
+                serde_json::json!({"mission": chapter, "reason": error}),
+            );
+            crate::campaign::status(&error);
+            return BasicMenuResult::se_miss();
+        }
+    }
     if !crate::menu_teardown::arm(item.get_menu()) {
         if ap_campaign {
             if let Err(error) = crate::missions::cancel_begin(chapter) {

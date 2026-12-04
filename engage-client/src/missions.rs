@@ -1,7 +1,7 @@
 //! Current campaign mission context and recovery bridge. Persisted keys remain stable.
 
 mod native{
-    use engage::app::{gameuserdata::{GameUserData,IGameUserDataMethods},singletonclass_1::ISingletonClass_1Methods,gamevariable::IGameVariableMethods,chapterdata::IChapterDataMethods};
+    use engage::app::{gameuserdata::{GameUserData,GameUserData_Sequences,IGameUserDataMethods},singletonclass_1::ISingletonClass_1Methods,gamevariable::IGameVariableMethods,chapterdata::IChapterDataMethods};
     use engage_ap_campaign_core::{run::Run,mission::{self,Context}};
     use engage_ap_runtime::{general_network as net,general_delivery::SaveState,worker,campaign as ui};
     use engage::app::gamevariable::IGameVariable;
@@ -48,6 +48,28 @@ mod native{
     fn fixture(run:&Run,state:&SaveState)->Result<(),String>{
         let owned=state.ownership(&run).map_err(str::to_owned)?;
         crate::ownership::set_campaign_fixture(Some(crate::ownership_data::Fixture{id:"campaign-bound".into(),characters:owned.characters,emblems:owned.emblems}));Ok(())
+    }
+    fn resumable_context(run: &Run, user: GameUserData) -> Result<Context, String> {
+        let saved = context(run)?;
+        // Native clear data can restore the pre-finale AP variables in the
+        // Somniel after the victory has already committed to the bound run.
+        if saved.mission != 26
+            || !run.final_victory
+            || user.get_sequence().value != GameUserData_Sequences::hub().value
+            || !user.is_completed("CID_M026")
+        {
+            return Ok(saved);
+        }
+        if !saved.pending_checks.is_empty() {
+            return Err("Completed finale checkpoint has unexpected pending AP checks".into());
+        }
+        crate::mission_rewards::complete(run, 26)?;
+        let idle = Context::idle(run.binding.key());
+        write(&idle)?;
+        worker::log("campaign_postgame_context_reconciled", json!({
+            "saved_mission": saved.mission, "saved_completed": saved.completed,
+        }));
+        Ok(idle)
     }
     fn clear_check(run:&Run,mission:u8)->Result<(),String>{
         crate::loot_checks::flush_pending(&run.binding)?;
@@ -102,7 +124,7 @@ mod native{
         crate::runtime_patches::ensure_scripts(Some(&mission::chapter_id(mission)))?;
         crate::time_crystal::require_ready()?;
         if crate::guest_runtime::active(){return Err("Wait for temporary guests to finish recovery before launching another mission".into());}
-        let (run,state)=snapshot(true)?;let u=GameUserData::get_instance();let old=context(&run)?;
+        let (run,state)=snapshot(true)?;let u=GameUserData::get_instance();let old=resumable_context(&run,u)?;
         
         crate::loot_checks::flush_pending(&run.binding)?;
         if !crate::loot_checks::ready() { return Err("AP loot hook unavailable for this build".into()); }
@@ -208,7 +230,7 @@ mod native{
         crate::mission_rewards::loaded();
         let (run,state)=snapshot(false)?;let u=GameUserData::get_instance();
         if u.get_chapter().is_null(){return Err("Chapter unavailable during mission restore".into());}
-        let c=context(&run)?;let active=c.resume(&u.get_chapter().get_cid().to_string(),u.get_sequence().value).map_err(str::to_owned)?;
+        let c=resumable_context(&run,u)?;let active=c.resume(&u.get_chapter().get_cid().to_string(),u.get_sequence().value).map_err(str::to_owned)?;
         let cid = (active != 0).then(|| mission::chapter_id(active));
         if let Err(error) = crate::runtime_patches::ensure_scripts(cid.as_deref()) {
             crate::lua_bridge::unavailable(&error);
