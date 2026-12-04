@@ -14,7 +14,7 @@ class BuildProfileTests(unittest.TestCase):
         profiles = json.loads((ROOT / 'tools/campaign_build_profiles.json').read_bytes())['profiles']
         self.assertEqual(set(profiles), {'release-profile', 'shop-recovery-fixture',
             'battle-recovery-fixture', 'admission-fixture', 'completion-loot-fixture',
-            'engagelink-preview-fixture'})
+            'engagelink-preview-fixture', 'credits-row-fixture'})
         variants = set()
         for name, row in profiles.items():
             self.assertIn('release-profile', row['features'])

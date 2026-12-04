@@ -374,12 +374,16 @@ pub fn main() {
     creation_network::install();
     hub_services::install();
     save_summary::install();
+    #[cfg(feature = "release-profile")]
+    credits::install();
     emit("plugin_loaded", None, false);
     cobapi::register_system_event_handler(on_event);
     println!("[Engage AP] client loaded; campaign runtime marker required");
 }
 
 mod production_deployment;
+#[cfg(feature = "release-profile")]
+mod credits;
 mod deployment_lifecycle_policy;
 mod opening_formation_policy;
 

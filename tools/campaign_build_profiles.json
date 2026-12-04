@@ -1,6 +1,12 @@
 {
   "schema": 1,
   "profiles": {
+    "credits-row-fixture": {
+      "features": ["release-profile", "credits-row-fixture"],
+      "variant": "-credits-row-fixture",
+      "switch": "CreditsRowFixture",
+      "purpose": "Three labeled test rows in the ending battle records"
+    },
     "engagelink-preview-fixture": {
       "features": ["release-profile", "engagelink-preview-fixture"],
       "variant": "-engagelink-preview-fixture",

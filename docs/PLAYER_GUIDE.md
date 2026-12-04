@@ -85,3 +85,7 @@ Start a **New Game** for each AP run and choose your difficulty and **Casual** o
 ### Universal Tracker
 
 Install Universal Tracker and the Fire Emblem Engage APWorld used to generate your room, then connect the tracker to your Engage slot. It rebuilds the room's logic directly from slot data, so you can connect without the original player YAML. Shop checks appear in logic when their stock is available because replaying missions can earn the gold to buy them.
+
+## Battle Data credits
+
+When you defeat Sombron, the Battle Data roll shows when each delivered recruit joined your army. Their card shows their sprite, who sent them, and the game and check they came from. The roll ends with a card for each slot whose checks sent you items, including your own. Each source check counts once. The highlight shows a recruit who earned battle MVP after joining, or a notable item that slot sent.

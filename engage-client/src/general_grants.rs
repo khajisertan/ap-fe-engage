@@ -451,6 +451,10 @@ mod native {
             if matches!(r.reward(), engage_ap_campaign_core::run::Reward::Character { .. }) {
                 reconcile_saved_personal_skills(self, false);
             }
+            #[cfg(feature = "release-profile")]
+            if !self.already_owned && r.plan().is_some() {
+                crate::credits::record_join(self.vars, r.index());
+            }
             crate::unit_deliveries::committed(r,self.already_owned);
             if engage_ap_runtime::general_network::enabled(){network::general_receipt_token(r.binding(),r.index(),r.item(),true,self.already_owned);}
             worker::log("ph06_receipt_committed",json!({"index":r.index(),"reward":r.reward(),"plan":r.plan(),"cache":r.cache()}));
@@ -704,7 +708,7 @@ mod native {
         worker::log("campaign_saved_session_selected",json!({"identity":binding.id(),"slot":binding.slot}));Ok(())
     }
 
-    fn checked_network()->Result<(Run,SaveState),String>{
+    pub(crate) fn checked_network()->Result<(Run,SaveState),String>{
         // Binding/check validation is read-only and must also work in battle or
         // cutscenes. Only the mutation/bind entry points require idle Somniel.
         if !engage_ap_runtime::general_network::enabled(){return Err("AP network mode disabled".into());}

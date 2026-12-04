@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [switch]$ReleaseProfile,
+    [switch]$CreditsRowFixture,
     [switch]$EngageLinkPreviewFixture,
     [switch]$ShopRecoveryFixture,
     [switch]$BattleRecoveryFixture,
