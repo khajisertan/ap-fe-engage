@@ -244,6 +244,7 @@ use engage::app::unitstatussetter::{IUnitStatusSetter, UnitStatusSetter};
 
 #[skyline::hook(offset=0x1c65240)]
 fn details(this: UnitStatusSetter, unit: Unit, method: OptionalMethod) {
+    crate::ap_item_visual::clear_details(this);
     #[cfg(not(feature = "engagelink-preview-fixture"))]
     crate::engagelink_preview::reset_details_discs(this);
     call_original!(this, unit, method);
@@ -257,6 +258,7 @@ fn details(this: UnitStatusSetter, unit: Unit, method: OptionalMethod) {
         crate::engagelink_preview::map_nameplate(unit, this.m_unit_name(), this.m_god_name());
         crate::engagelink_preview::nameplate_sprite(unit, this.m_god_icon());
     }
+    crate::ap_item_visual::details(this, unit);
 }
 
 use engage::app::{

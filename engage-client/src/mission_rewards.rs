@@ -74,7 +74,11 @@ mod native {
     }
     
     pub fn current_attempt(run: &Run) -> Result<core::Attempt, String> {
-        let ledger = core::load(&mut Save(&run.binding), &run.binding.key()).map_err(str::to_owned)?;
+        bound_attempt(&run.binding)
+    }
+
+    pub(crate) fn bound_attempt(binding: &Binding) -> Result<core::Attempt, String> {
+        let ledger = core::load(&mut Save(binding), &binding.key()).map_err(str::to_owned)?;
         ledger.safe().map_err(str::to_owned)?;
         ledger.current.ok_or_else(|| "Mission reward attempt missing".into())
     }

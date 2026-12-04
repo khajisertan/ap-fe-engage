@@ -99,7 +99,7 @@ pub fn equipped_title(unit: Unit, title: TMP_Text) {
     let mission = crate::routing::active_mission();
     let Some(binding) = crate::general_grants::loot_save_binding() else { return; };
     let key = binding.key();
-    for (item, check) in crate::loot_checks::carried_candidates(mission, unit) {
+    for (item, check) in visible_candidates(mission, unit) {
         if !item.get_is_equipped() || !item.is_weapon() || !crate::loot_checks::check_enabled(&binding, check) { continue; }
         let location = check.location.code;
         let Some(w) = watches.0.iter().rev().find(|w| w.body.is_none() && w.mission == mission && w.binding == key && w.location == location) else { continue; };
@@ -184,8 +184,53 @@ fn carried_reward(unit: Unit, item: UnitItem) -> Option<engage_ap_runtime::track
     let location=carried_location(unit,item,&binding)?;
     engage_ap_runtime::tracker::carried_reward(&binding, location)
 }
+fn visible_candidates(mission: u8, unit: Unit) -> impl Iterator<Item = (UnitItem, &'static engage_ap_campaign_core::loot::Check)> {
+    crate::loot_checks::carried_candidates(mission, unit)
+        .chain(crate::retry_retention::stolen_chest_items(mission, unit))
+}
+
+use engage::app::unitstatussetter::{IUnitStatusSetter, IUnitStatusSetter_ItemSetter, UnitStatusSetter};
+
+pub fn clear_details(panel: UnitStatusSetter) {
+    if panel.is_null() || panel.m_item().is_null() { return; }
+    for row in panel.m_item().iter().filter(|row| !row.is_null()) {
+        let image = artwork(row.m_icon());
+        if !image.is_null() && crate::guest_indicators::owns_ap_icon(image) {
+            restore_title(row.m_name().into());
+            paint_item_icon(row.m_icon(), false, false, 48.);
+        }
+    }
+}
+
+pub fn details(panel: UnitStatusSetter, unit: Unit) {
+    if panel.is_null() || panel.m_item().is_null() { return; }
+    let checks = ap_items(unit);
+    if checks.outstanding.is_empty() { return; }
+    for (index, row) in panel.m_item().iter().enumerate() {
+        let item = InfoUtil::get_unit_item(unit, index as i32);
+        if row.is_null() || !matches_item(item, checks.outstanding.iter().copied()) { continue; }
+        let known = carried_reward(unit, item).is_some();
+        let frame = row.m_icon();
+        if !paint_item_icon(frame, true, known, 48.) { continue; }
+        let title = row.m_name();
+        if !item.is_weapon() {
+            if !title.is_null() { title.set_text("AP Item"); }
+            if !row.m_count().is_null() { row.m_count().set_text(""); }
+        }
+        let image = artwork(frame);
+        if !title.is_null() && !image.is_null() {
+            let label: TMP_Text = title.into();
+            let c = label.get_color();
+            TITLES.get_or_init(Default::default).lock().unwrap().insert(
+                image.get_instance_id(), (label.get_instance_id(), [c.r,c.g,c.b,c.a]));
+            if known { blue_title(image, label); }
+        }
+        watch(frame, unit, item, None);
+        observed(&DETAILS, "unit_details");
+    }
+}
 fn carried_location(unit:Unit,item:UnitItem,binding:&Binding)->Option<i64> {
-    crate::loot_checks::carried_candidates(crate::routing::active_mission(), unit)
+    visible_candidates(crate::routing::active_mission(), unit)
         .find(|(candidate, check)| matches_item(item, std::iter::once(*candidate)) && crate::loot_checks::check_enabled(binding, check))
         .map(|(_, check)| check.location.code)
 }
@@ -201,7 +246,7 @@ fn ap_items(unit: Unit) -> CarriedItems {
     if !crate::loot_checks::ready() || unit.is_null() || unit.is_dead() {
         return result;
     }
-    let mut checks = crate::loot_checks::carried_candidates(crate::routing::active_mission(), unit).peekable();
+    let mut checks = visible_candidates(crate::routing::active_mission(), unit).peekable();
     if checks.peek().is_none() {
         return result;
     }
@@ -257,6 +302,7 @@ fn icon_base(frame: GameObject, data: ItemData, valid: bool, equip: bool, drop: 
 }
 
 static MAP: AtomicBool = AtomicBool::new(false);
+static DETAILS: AtomicBool = AtomicBool::new(false);
 static STRIP: AtomicBool = AtomicBool::new(false);
 static HELP: AtomicBool = AtomicBool::new(false);
 static WEAPON: AtomicBool = AtomicBool::new(false);

@@ -364,6 +364,41 @@ pub fn enemy_rewards(mission: u8, enemy: Unit) {
     }
 }
 
+/// Look up the same persisted pickup identity used on defeat. Check the
+/// recorded attempt so a replay or a rewind cannot inherit an old marker.
+pub(crate) fn stolen_chest_items(mission: u8, unit: Unit) -> Vec<(UnitItem, &'static engage_ap_campaign_core::loot::Check)> {
+    use engage_ap_campaign_core::loot::{catalogue, Kind};
+    if !(101..=121).contains(&mission) || unit.is_null() || unit.get_force_type().value != 1 {
+        return Vec::new();
+    }
+    let drops = drop_sources(unit);
+    let mut matches = Vec::new();
+    for (item, drop) in drops {
+        let iid = item.m_item().get_iid().to_string();
+        for check in catalogue().iter().filter(|check| check.location.mission == mission
+            && check.kind == Kind::Chest && check.source.iid == iid) {
+            matches.push((item, check, format!("stolen:{drop}:script:chest:{}", check.location.key)));
+        }
+    }
+    if matches.is_empty() { return Vec::new(); }
+    // UI refreshes need only the saved claim and its attempt. Rebuilding the
+    // permanent roster and reconciling the receipt journal here would put
+    // reward processing on the map gauge's rendering path.
+    let user = GameUserData::get_instance();
+    if user.is_null() { return Vec::new(); }
+    let vars = user.get_variable();
+    if vars.is_null() || !vars.is_exist(KEY) { return Vec::new(); }
+    let body = vars.get_string(KEY);
+    if body.is_null() { return Vec::new(); }
+    let Ok((owner, id, claims)) = serde_json::from_str::<Claims>(&body.to_string()) else { return Vec::new(); };
+    matches.retain(|(_, _, key)| claims.contains(key));
+    if matches.is_empty() { return Vec::new(); }
+    let Some(binding) = crate::general_grants::loot_save_binding() else { return Vec::new(); };
+    if binding.id() != owner || !crate::mission_rewards::bound_attempt(&binding)
+        .is_ok_and(|a| a.id == id && a.mission == mission && !a.completed) { return Vec::new(); }
+    matches.into_iter().map(|(item, check, _)| (item, check)).collect()
+}
+
 extern "C" fn scripted_gain(args: Array<DynValue>, _: OptionalMethod) -> DynValue {
     let mission = crate::routing::active_mission();
     let key = crate::ownership::string(args, 2);
