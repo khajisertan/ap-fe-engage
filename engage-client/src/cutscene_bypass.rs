@@ -1,4 +1,4 @@
-//! Optional pre-load bypass for AP mission opening and ending scenes.
+//! Optional pre-load bypass for AP mission and exploration scenes.
 use engage::app::{gameskip::GameSkip, scriptsystem::ScriptSystem};
 use engage::moon_sharp::interpreter::dynvalue::DynValue;
 use engage_ap_runtime::worker;
@@ -34,26 +34,34 @@ fn scenes(mission: u8) -> Option<Scenes> {
     // Only bypass reviewed presentation calls. The containing event still runs.
     Some(match mission {
         1 => ("M001", &["MID_OP2", "MID_OP3", "MID_ED1", "MID_ED3"], &["Scene01", "Scene02", "Scene03", "S04", "Scene04", "S05", "S06"]),
-        2 => ("M002", &["MID_OP1", "MID_OP2", "MID_OP3", "MID_OP4", "MID_EV8_2"], &["Kengen01"]),
+        2 => (
+            "M002",
+            &["MID_OP1", "MID_OP2", "MID_OP3", "MID_OP4", "MID_EV8_2", "MID_ED1", "MID_ED3", "MID_ED4"],
+            &["Kengen01"],
+        ),
         3 => (
             "M003",
             &["MID_OP1", "MID_ED1", "MID_ED4", "MID_ED5", "MID_ED6"],
             &["S07", "Scene05", "Scene30", "S09", "Scene06", "S08"],
         ),
-        4 => ("M004", &["MID_OP1"], &["Scene07", "Kengen02"]),
-        5 => ("M005", &["MID_OP1", "MID_OP3", "MID_OP4"], &["Scene08"]),
-        6 => ("M006", &["MID_OP1", "MID_OP2", "MID_OP3"], &["Kengen03"]),
+        4 => ("M004", &["MID_OP1", "MID_ED1", "MID_ED2", "MID_ED3"], &["Scene07", "Kengen02", "S10"]),
+        5 => (
+            "M005",
+            &["MID_OP1", "MID_OP3", "MID_OP4", "MID_ED1", "MID_ED2", "MID_ED3", "MID_ED4"],
+            &["Scene08", "Scene09"],
+        ),
+        6 => ("M006", &["MID_OP1", "MID_OP2", "MID_OP3", "MID_ED1", "MID_ED2"], &["Kengen03"]),
         7 => (
             "M007",
-            &["MID_OP1", "MID_OP2", "MID_OP2_2"],
-            &["Scene10", "Scene11", "Scene12"],
+            &["MID_OP1", "MID_OP2", "MID_OP2_2", "MID_ED1"],
+            &["Scene10", "Scene11", "Scene12", "Scene13"],
         ),
         8 => (
             "M008",
-            &["MID_OP1", "MID_OP2", "MID_OP3", "MID_OP4", "MID_OP5"],
-            &["S11", "Kengen04", "S12"],
+            &["MID_OP1", "MID_OP2", "MID_OP3", "MID_OP4", "MID_OP5", "MID_EV7", "MID_ED1", "MID_ED2", "MID_ED3"],
+            &["S11", "Kengen04", "S12", "Kengen05"],
         ),
-        9 => ("M009", &["MID_OP1"], &["S13", "Scene14"]),
+        9 => ("M009", &["MID_OP1", "MID_ED1", "MID_TK1P", "MID_ED2"], &["S13", "Scene14"]),
         10 => (
             "M010",
             &["MID_OP1", "MID_OP2", "MID_ED1", "MID_ED2"],
@@ -62,25 +70,29 @@ fn scenes(mission: u8) -> Option<Scenes> {
         11 => ("M011", &["MID_ED1", "MID_ED2", "MID_ED3"], &["Kengen06", "Kengen07"]),
         12 => (
             "M012",
-            &["MID_OP1", "MID_OP2", "MID_OP2_2", "MID_OP3"],
+            &["MID_OP1", "MID_OP2", "MID_OP2_2", "MID_OP3", "MID_ED1", "MID_ED2", "MID_ED3"],
             &["Scene17"],
         ),
         13 => (
             "M013",
-            &["MID_OP1", "MID_OP2", "MID_OP3", "MID_OP4", "MID_OP6"],
+            &["MID_OP1", "MID_OP2", "MID_OP3", "MID_OP4", "MID_OP6", "MID_ED1"],
             &["S15", "Kengen08"],
         ),
-        14 => ("M014", &["MID_OP1", "MID_OP2", "MID_OP3", "MID_OP4"], &[]),
-        15 => ("M015", &["MID_OP2"], &["Scene18", "Kengen10"]),
+        14 => (
+            "M014",
+            &["MID_OP1", "MID_OP2", "MID_OP3", "MID_OP4", "MID_ED1", "MID_ED2", "MID_ED3", "MID_ED4"],
+            &["Kengen09"],
+        ),
+        15 => ("M015", &["MID_OP2", "MID_ED1", "MID_ED2"], &["Scene18", "Kengen10"]),
         16 => (
             "M016",
-            &["MID_OP1", "MID_OP2", "MID_OP3", "MID_OP4", "MID_OP6"],
+            &["MID_OP1", "MID_OP2", "MID_OP3", "MID_OP4", "MID_OP6", "MID_ED1", "MID_ED2"],
             &["Kengen11"],
         ),
-        17 => ("M017", &["MID_OP1", "MID_OP2"], &["Scene19", "Scene20"]),
-        18 => ("M018", &["MID_OP1", "MID_OP2"], &[]),
+        17 => ("M017", &["MID_OP1", "MID_OP2", "MID_ED1", "MID_ED3", "MID_ED4"], &["Scene19", "Scene20", "S16"]),
+        18 => ("M018", &["MID_OP1", "MID_OP2", "MID_ED1", "MID_ED2"], &[]),
         19 => ("M019", &["MID_OP1", "MID_OP2", "MID_ED1", "MID_ED2"], &[]),
-        20 => ("M020", &["MID_OP1", "MID_OP2", "MID_OP3"], &[]),
+        20 => ("M020", &["MID_OP1", "MID_OP2", "MID_OP3", "MID_ED1", "MID_ED2", "MID_ED3", "MID_ED4"], &["Scene21"]),
         21 => (
             "M021",
             &[
@@ -102,9 +114,9 @@ fn scenes(mission: u8) -> Option<Scenes> {
             ],
             &["S19", "Scene24", "S20"],
         ),
-        23 => ("M023", &["MID_OP1", "MID_OP2"], &[]),
-        24 => ("M024", &["MID_OP1", "MID_OP2", "MID_OP3"], &[]),
-        25 => ("M025", &["MID_OP1", "MID_OP2"], &["Scene26"]),
+        23 => ("M023", &["MID_OP1", "MID_OP2", "MID_ED1"], &["Scene25"]),
+        24 => ("M024", &["MID_OP1", "MID_OP2", "MID_OP3", "MID_ED1", "MID_ED2", "MID_ED3", "MID_ED4"], &[]),
+        25 => ("M025", &["MID_OP1", "MID_OP2", "MID_ED2"], &["Scene26", "Scene27"]),
         26 => (
             "M026",
             &[
@@ -112,11 +124,8 @@ fn scenes(mission: u8) -> Option<Scenes> {
             ],
             &["Scene32", "S21", "Scene28", "Scene29", "Scene31"],
         ),
-        101..=102 => (
-            PARALOGUE_GROUPS[(mission - 101) as usize],
-            &["MID_OP1"],
-            &[],
-        ),
+        101 => ("S001", &["MID_OP1", "MID_ED4"], &[]),
+        102 => ("S002", &["MID_OP1", "MID_ED1", "MID_ED2", "MID_ED3"], &[]),
         103..=114 => (
             PARALOGUE_GROUPS[(mission - 101) as usize],
             EMBLEM_TRIAL_PUPPETS,
