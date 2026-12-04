@@ -283,6 +283,15 @@ extern "C" fn divine_intro_available(_: Array<DynValue>, _: OptionalMethod) -> D
         .is_ok_and(|run| engage_ap_campaign_core::dlc_routes::divine_intro_available(&run)))
 }
 
+extern "C" fn fell_finale_cleared(_: Array<DynValue>, _: OptionalMethod) -> DynValue {
+    let cleared = crate::general_grants::shop_snapshot().is_ok_and(|run| {
+        engage_ap_campaign_core::mission::completion_location(&run.binding.contract, 127)
+            .is_some_and(|location| run.local_checks.contains(&location.code)
+                || run.server_checks.contains(&location.code))
+    });
+    DynValue::new_boolean(cleared)
+}
+
 extern "C" fn divine_intro_check(_: Array<DynValue>, _: OptionalMethod) -> DynValue {
     let result = crate::general_grants::bound_network().and_then(|run| {
         engage_ap_runtime::general_network::record_divine_intro(&run.binding)
@@ -429,6 +438,7 @@ extern "C" fn register(script: EventScript) {
     crate::lua_bridge::register(script,"AP_CampaignBound",campaign_bound);
     crate::lua_bridge::register(script,"AP_StoryFundsActive",campaign_bound);
     crate::lua_bridge::register(script,"AP_FellFinaleActive",campaign_bound);
+    crate::lua_bridge::register(script, "AP_FellFinaleCleared", fell_finale_cleared);
     crate::lua_bridge::register_action(script, "AP_StoryFunds", story_funds);
     crate::lua_bridge::registered();
     log("lua_registered", serde_json::json!({"ready":crate::lua_bridge::available()}));
