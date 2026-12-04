@@ -31,23 +31,22 @@ const EMBLEM_TRIAL_PUPPETS: &[&str] = &["MID_OP1", "MID_ED1", "MID_LC1"];
 const DIVINE_PUPPETS: &[&str] = &["MID_OP1", "MID_OP2", "MID_ED1", "MID_ED2"];
 
 fn scenes(mission: u8) -> Option<Scenes> {
-    // Include only scene calls in the mission's opening, map opening, ending,
-    // or defeat script. Turn events and Somniel have separate call sites.
+    // Only bypass reviewed presentation calls. The containing event still runs.
     Some(match mission {
-        1 => ("M001", &["MID_OP2", "MID_OP3", "MID_ED1", "MID_ED3"], &["Scene01", "Scene02", "S05", "S06"]),
-        2 => ("M002", &["MID_OP1", "MID_OP2", "MID_OP3", "MID_OP4"], &[]),
+        1 => ("M001", &["MID_OP2", "MID_OP3", "MID_ED1", "MID_ED3"], &["Scene01", "Scene02", "Scene03", "S04", "Scene04", "S05", "S06"]),
+        2 => ("M002", &["MID_OP1", "MID_OP2", "MID_OP3", "MID_OP4", "MID_EV8_2"], &["Kengen01"]),
         3 => (
             "M003",
             &["MID_OP1", "MID_ED1", "MID_ED4", "MID_ED5", "MID_ED6"],
-            &["S07", "Scene05", "Scene30", "S09", "Scene06"],
+            &["S07", "Scene05", "Scene30", "S09", "Scene06", "S08"],
         ),
-        4 => ("M004", &["MID_OP1"], &["Scene07"]),
+        4 => ("M004", &["MID_OP1"], &["Scene07", "Kengen02"]),
         5 => ("M005", &["MID_OP1", "MID_OP3", "MID_OP4"], &["Scene08"]),
-        6 => ("M006", &["MID_OP1", "MID_OP2", "MID_OP3"], &[]),
+        6 => ("M006", &["MID_OP1", "MID_OP2", "MID_OP3"], &["Kengen03"]),
         7 => (
             "M007",
             &["MID_OP1", "MID_OP2", "MID_OP2_2"],
-            &["Scene10", "Scene11"],
+            &["Scene10", "Scene11", "Scene12"],
         ),
         8 => (
             "M008",
@@ -60,7 +59,7 @@ fn scenes(mission: u8) -> Option<Scenes> {
             &["MID_OP1", "MID_OP2", "MID_ED1", "MID_ED2"],
             &["S14", "Scene15", "Scene16"],
         ),
-        11 => ("M011", &["MID_ED1", "MID_ED2", "MID_ED3"], &[]),
+        11 => ("M011", &["MID_ED1", "MID_ED2", "MID_ED3"], &["Kengen06", "Kengen07"]),
         12 => (
             "M012",
             &["MID_OP1", "MID_OP2", "MID_OP2_2", "MID_OP3"],
@@ -72,7 +71,7 @@ fn scenes(mission: u8) -> Option<Scenes> {
             &["S15", "Kengen08"],
         ),
         14 => ("M014", &["MID_OP1", "MID_OP2", "MID_OP3", "MID_OP4"], &[]),
-        15 => ("M015", &["MID_OP2"], &["Scene18"]),
+        15 => ("M015", &["MID_OP2"], &["Scene18", "Kengen10"]),
         16 => (
             "M016",
             &["MID_OP1", "MID_OP2", "MID_OP3", "MID_OP4", "MID_OP6"],
@@ -111,7 +110,7 @@ fn scenes(mission: u8) -> Option<Scenes> {
             &[
                 "MID_OP2", "MID_OP3", "MID_ED1", "MID_ED2", "MID_ED3", "MID_ED4",
             ],
-            &["Scene32", "S21"],
+            &["Scene32", "S21", "Scene28", "Scene29", "Scene31"],
         ),
         101..=102 => (
             PARALOGUE_GROUPS[(mission - 101) as usize],
