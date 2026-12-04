@@ -422,6 +422,7 @@ pub fn install() {
 
     crate::result_presentation::install();
     crate::depart_menu::install();
+    crate::emblem_prep::install();
     crate::plugin_settings::install_toggles();
 
     {

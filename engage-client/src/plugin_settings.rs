@@ -13,6 +13,7 @@ enum Command {
     BattleStatus = 41,
     DeathLink = 72,
     CombatAssist = 73,
+    SkipCutscenes = 74,
 }
 
 impl Command {
@@ -22,6 +23,7 @@ impl Command {
             Self::BattleStatus => "AP Diagnostic: Battle status",
             Self::DeathLink => "AP: DeathLink",
             Self::CombatAssist => "AP: Combat Assist",
+            Self::SkipCutscenes => "AP: Skip Cutscenes",
         }
     }
 
@@ -59,6 +61,11 @@ impl Setting for DeathLink {
 struct CombatAssist;
 impl Setting for CombatAssist {
     const COMMAND: Command = Command::CombatAssist;
+}
+
+struct SkipCutscenes;
+impl Setting for SkipCutscenes {
+    const COMMAND: Command = Command::SkipCutscenes;
 }
 
 struct MenuItem<S>(std::marker::PhantomData<S>);
@@ -101,11 +108,15 @@ impl<S: Setting> ConfigBasicMenuItemCommandMethods for MenuItem<S> {
                 crate::combat_assist::toggle();
                 true
             }
+            Command::SkipCutscenes => {
+                crate::cutscene_bypass::toggle();
+                true
+            }
         };
         if !applied {
             return BasicMenuResult::se_miss();
         }
-        if matches!(S::COMMAND, Command::DeathLink | Command::CombatAssist) {
+        if matches!(S::COMMAND, Command::DeathLink | Command::CombatAssist | Command::SkipCutscenes) {
             Self::set_command_text(this, None);
             this.update_text();
         }
@@ -127,6 +138,9 @@ impl<S: Setting> ConfigBasicMenuItemCommandMethods for MenuItem<S> {
                     "Off"
                 }
             }
+            Command::SkipCutscenes => {
+                if crate::cutscene_bypass::enabled() { "On" } else { "Off" }
+            }
         };
         this.set_m_command_text(text.into());
     }
@@ -140,6 +154,7 @@ impl<S: Setting> ConfigBasicMenuItemCommandMethods for MenuItem<S> {
             Command::BattleStatus => "Read-only battle snapshot. Use at the first controllable player phase with Alear on map. Records Engage+ eligibility without changing actions, HP or gauges.",
             Command::DeathLink => "Share mission defeats. Use the seed setting or save an On/Off override for this slot.",
             Command::CombatAssist => "Test aid for this game session. Boosts damage dealt and protects allies in combat.",
+            Command::SkipCutscenes => "Skip selected mission cutscenes in AP play for this session.",
         };
         this.set_m_help_text(text.into());
     }
@@ -160,6 +175,9 @@ pub(super) fn install_toggles() {
     }
     crate::death_link::install();
     cobapi::install_game_setting(make_item::<DeathLink>);
+    if crate::cutscene_bypass::install() {
+        cobapi::install_game_setting(make_item::<SkipCutscenes>);
+    }
 }
 
 pub(super) fn install_sync() {

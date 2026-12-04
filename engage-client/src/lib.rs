@@ -106,6 +106,8 @@ mod ownership_policy;
 mod recruits;
 mod routing;
 mod plugin_settings;
+mod cutscene_bypass;
+mod emblem_prep;
 mod native_inventory_snapshot;
 mod routing_policy;
 mod native_entry;
