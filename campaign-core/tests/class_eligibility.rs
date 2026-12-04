@@ -3,6 +3,48 @@ use engage_ap_campaign_core::catalogue::{catalogue, reclass_bit, Eligibility};
 fn has(mask:u64, id:&str)->bool { mask & reclass_bit(id).unwrap() != 0 }
 
 #[test]
+fn five_extras_match_the_fixed_seed_family_comparison() {
+    let seed = "87bef01a4f9fab989169e22dff91cac2";
+    for (pid, base, expected) in [
+        ("PID_ヴェイル", "JID_モンク", 0x44c940e0002884),
+        ("PID_アイビー", "JID_アクスペガサス", 0x1000f216290090a),
+    ] {
+        assert_eq!(Eligibility::Restricted(5).mask(seed, pid, base, 2, true).unwrap(), Some(expected));
+    }
+}
+
+#[test]
+fn larger_counts_cover_every_family_before_adding_variants() {
+    use std::collections::BTreeSet;
+    for gender in [1, 2] {
+        for dlc in [false, true] {
+            let roll = |policy: Eligibility| policy.mask("family-boundary", "avatar", "JID_ソードナイト", gender, dlc).unwrap().unwrap();
+            let full = roll(Eligibility::Unrestricted);
+            let cat = catalogue();
+            let eligible: Vec<_> = cat.classes.iter().chain(&cat.dlc_personal_classes)
+                .filter(|job| job.tier == 0 && has(full, &job.id)).collect();
+            let families = |mask| eligible.iter().filter(|job| has(mask, &job.id)).map(|job| {
+                let mut ids = job.promotions.clone();
+                if ids.is_empty() { ids.push(job.id.clone()); }
+                ids.sort();
+                ids
+            }).collect::<BTreeSet<_>>().len();
+            let family_count = families(full);
+            let mut previous = 0;
+            for n in 0..=99 {
+                let mask = roll(Eligibility::Restricted(n));
+                let count = 1 + usize::from(n);
+                assert_eq!(eligible.iter().filter(|job| has(mask, &job.id)).count(), count.min(eligible.len()));
+                assert_eq!(families(mask), count.min(family_count));
+                assert_eq!(mask & previous, previous);
+                previous = mask;
+            }
+            assert_eq!(previous, full);
+        }
+    }
+}
+
+#[test]
 fn zero_extra_preserves_only_the_seeded_branch() {
     let mask=Eligibility::Restricted(0).mask("test","Veyle","JID_アクスファイター",2,false).unwrap().unwrap();
     assert_eq!(mask.count_ones(),3);

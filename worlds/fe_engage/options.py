@@ -87,7 +87,7 @@ class ClassChangeEligibility(Choice):
     default = option_native
 
 class RestrictedExtraBaseClasses(Range):
-    """Additional base classes per unit in restricted mode. Zero keeps only the seeded line."""
+    """Additional base classes per unit in restricted mode. Each draw opens a different promotion family until all eligible families are covered. Further draws add remaining weapon variants. Zero keeps only the seeded line."""
     display_name = 'Restricted extra base classes'
     range_start = 0
     range_end = 99

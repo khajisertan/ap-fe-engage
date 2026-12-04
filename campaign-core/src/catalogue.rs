@@ -358,6 +358,44 @@ fn reclass_pool() -> impl Iterator<Item=&'static Class> {
     catalogue().classes.iter().chain(&catalogue().dlc_personal_classes)
 }
 
+fn same_promotion_family(a: &Class, b: &Class) -> bool {
+    a.id == b.id || (!a.promotions.is_empty() && a.promotions.len() == b.promotions.len()
+        && a.promotions.iter().all(|id| b.promotions.contains(id)))
+}
+
+fn restricted_bases(seed: &str, pid: &str, seeded: &str, mut bases: Vec<&'static Class>,
+                    extras: u8) -> Result<Vec<&'static Class>> {
+    let index = bases.iter().position(|job| job.id == seeded).ok_or("seeded base outside eligibility pool")?;
+    let seeded = bases.remove(index);
+    let draws = usize::from(extras).min(bases.len());
+    let mut selected = vec![seeded];
+    // Keep catalog order for seeded draws. Standalone classes each form their own family.
+    let mut families: Vec<Vec<&Class>> = Vec::new();
+    for &job in &bases {
+        if same_promotion_family(job, seeded) { continue; }
+        if let Some(family) = families.iter_mut().find(|family| same_promotion_family(family[0], job)) {
+            family.push(job);
+        } else {
+            families.push(vec![job]);
+        }
+    }
+    let distinct = draws.min(families.len());
+    for draw in 0..distinct {
+        let index = stable_choice(seed, pid, &format!("extra-base-v1-{draw}"), families.len())?;
+        let variants = families.remove(index);
+        let variant = stable_choice(seed, pid, &format!("family-weapon-v1-{draw}"), variants.len())?;
+        selected.push(variants[variant]);
+    }
+    if draws > distinct {
+        bases.retain(|job| !selected.iter().any(|picked| picked.id == job.id));
+        for draw in distinct..draws {
+            let index = stable_choice(seed, pid, &format!("extra-variant-v1-{draw}"), bases.len())?;
+            selected.push(bases.remove(index));
+        }
+    }
+    Ok(selected)
+}
+
 pub fn reclass_bit(id: &str) -> Option<u64> {
     static BITS: OnceLock<BTreeMap<String,u64>> = OnceLock::new();
     BITS.get_or_init(|| reclass_pool().enumerate().map(|(i,j)| {
@@ -380,19 +418,11 @@ impl Eligibility {
             }
             bases.push(job);
         }
-        let mut selected = Vec::new();
-        match self {
-            Self::Restricted(n) => {
-                let idx=bases.iter().position(|j| j.id==base).ok_or("seeded base outside eligibility pool")?;
-                selected.push(bases.remove(idx));
-                for draw in 0..usize::from(n).min(bases.len()) {
-                    let idx=stable_choice(seed,pid,&format!("extra-base-v1-{draw}"),bases.len())?;
-                    selected.push(bases.remove(idx));
-                }
-            }
-            Self::Unrestricted => selected=bases,
+        let selected = match self {
+            Self::Restricted(n) => restricted_bases(seed, pid, base, bases, n)?,
+            Self::Unrestricted => bases,
             Self::Native => unreachable!(),
-        }
+        };
         let mut mask=0;
         for job in selected {
             for id in std::iter::once(&job.id).chain(&job.promotions) {

@@ -110,7 +110,8 @@ Fire Emblem Engage:
     restricted: 0
 
   restricted_extra_base_classes:
-    # Additional base classes per unit in restricted mode. Zero keeps only the seeded line.
+    # Additional base classes per unit in restricted mode. Each draw opens a different promotion family until all eligible families are covered.
+    # Further draws add remaining weapon variants. Zero keeps only the seeded line.
     #
     # You can define additional values between the minimum and maximum values.
     # Minimum value is 0
