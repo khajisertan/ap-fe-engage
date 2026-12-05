@@ -7,7 +7,7 @@ use std::{
     path::{Path, PathBuf},
     sync::{
         atomic::{AtomicBool, Ordering},
-        Mutex,
+        Arc, Mutex,
     },
 };
 
@@ -78,21 +78,23 @@ fn key(b: &Binding, slot: u32) -> String {
     format!("FEEngage:EngageLink:v1:{}:{}:{}", b.seed, b.team, slot)
 }
 
-fn cache_file(b: &Binding, slot: u32) -> PathBuf {
+fn cache_directory(b: &Binding) -> PathBuf {
     PathBuf::from(crate::worker::directory())
         .join("engagelink-v1")
         .join(b.id())
-        .join(format!("{slot}.json"))
 }
 
 static CACHE: Mutex<()> = Mutex::new(());
 
-fn read_build(path: &Path) -> Option<Build> {
-    if std::fs::metadata(path).ok()?.len() > 8192 {
-        return None;
-    }
-    let build: Build = serde_json::from_slice(&std::fs::read(path).ok()?).ok()?;
-    build.valid().then_some(build)
+fn read_build(path: &Path) -> std::io::Result<Option<Build>> {
+    let size = match std::fs::metadata(path) {
+        Ok(meta) => meta.len(),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(error) => return Err(error),
+    };
+    if size > 8192 { return Ok(None); }
+    let bytes = std::fs::read(path)?;
+    Ok(serde_json::from_slice::<Build>(&bytes).ok().filter(Build::valid))
 }
 
 fn remove_if_present(path: &Path) -> std::io::Result<()> {
@@ -103,13 +105,12 @@ fn remove_if_present(path: &Path) -> std::io::Result<()> {
 }
 
 fn update_cache(path: &Path, build: Option<&Build>) -> std::io::Result<()> {
-    let _guard = CACHE.lock().unwrap();
     let backup = path.with_extension("bak");
     let Some(build) = build else {
         remove_if_present(&backup)?;
         return remove_if_present(path);
     };
-    if read_build(path).as_ref() == Some(build) {
+    if read_build(path).ok().flatten().as_ref() == Some(build) {
         return Ok(());
     }
     std::fs::create_dir_all(path.parent().unwrap())?;
@@ -125,18 +126,113 @@ fn update_cache(path: &Path, build: Option<&Build>) -> std::io::Result<()> {
     remove_if_present(&backup)
 }
 
-pub fn roster(b: &Binding) -> Roster {
-    let _guard = CACHE.lock().unwrap();
-    b.contract
-        .engagelink_partners
-        .iter()
-        .filter_map(|p| {
-            let file = cache_file(b, p.slot);
-            let build = read_build(&file).or_else(|| read_build(&file.with_extension("bak")))?;
-            Some((p.slot, build))
-        })
-        .collect()
+struct Prefetch {
+    binding: Option<Arc<Binding>>,
+    builds: Option<Roster>,
+    worker_running: bool,
 }
+
+static PREFETCH: Mutex<Prefetch> = Mutex::new(Prefetch {
+    binding: None, builds: None, worker_running: false,
+});
+
+/// The caller holds CACHE so the scan sees a coherent set of files.
+fn read_roster(b: &Binding) -> (Roster, bool) {
+    let directory = cache_directory(b);
+    let mut complete = true;
+    let mut read = |path: &Path| read_build(path).unwrap_or_else(|_| {
+        complete = false;
+        None
+    });
+    let mut builds = Roster::new();
+    for peer in &b.contract.engagelink_partners {
+        let file = directory.join(format!("{}.json", peer.slot));
+        if let Some(build) = read(&file).or_else(|| read(&file.with_extension("bak"))) {
+            builds.insert(peer.slot, build);
+        }
+    }
+    (builds, complete)
+}
+
+fn ready_roster(b: &Binding) -> Option<Roster> {
+    let state = PREFETCH.lock().unwrap();
+    if state.binding.as_deref() == Some(b) { state.builds.clone() } else { None }
+}
+
+// Always take CACHE before PREFETCH when both are needed. Warm reads never take CACHE.
+fn read_and_publish(b: &Binding) -> Roster {
+    let (builds, complete) = read_roster(b);
+    let mut state = PREFETCH.lock().unwrap();
+    if complete && state.binding.as_deref() == Some(b) {
+        state.builds = Some(builds.clone());
+    }
+    builds
+}
+
+fn prefetch_worker() {
+    loop {
+        let binding = {
+            let mut state = PREFETCH.lock().unwrap();
+            match &state.binding {
+                Some(binding) if state.builds.is_none() => Arc::clone(binding),
+                _ => { state.worker_running = false; return; }
+            }
+        };
+        let _disk = CACHE.lock().unwrap();
+        let still_needed = {
+            let state = PREFETCH.lock().unwrap();
+            state.binding.as_deref() == Some(&binding) && state.builds.is_none()
+        };
+        if still_needed { read_and_publish(&binding); }
+        let mut state = PREFETCH.lock().unwrap();
+        if state.binding.as_deref() == Some(&binding) {
+            // A failed optional read is retried at deployment.
+            state.worker_running = false;
+            return;
+        }
+    }
+}
+
+/// Queue the selected save's builds. Rapid save changes share one background worker.
+pub fn prefetch(binding: Option<&Binding>) {
+    let binding = binding.filter(|b| !b.contract.engagelink_partners.is_empty());
+    let mut state = PREFETCH.lock().unwrap();
+    if state.binding.as_deref() != binding {
+        state.binding = binding.cloned().map(Arc::new);
+        state.builds = None;
+    }
+    if binding.is_some() && state.builds.is_none() && !state.worker_running {
+        state.worker_running = std::thread::Builder::new().name("engagelink-roster".into())
+            .spawn(prefetch_worker).is_ok();
+    }
+}
+
+pub fn roster(b: &Binding) -> Roster {
+    if b.contract.engagelink_partners.is_empty() { return Roster::new(); }
+    ready_roster(b).unwrap_or_else(|| {
+        let _disk = CACHE.lock().unwrap();
+        ready_roster(b).unwrap_or_else(|| read_and_publish(b))
+    })
+}
+
+fn store_observed(b: &Binding, slot: u32, path: &Path, build: Option<&Build>) -> std::io::Result<()> {
+    let _disk = CACHE.lock().unwrap();
+    let result = update_cache(path, build);
+    let mut state = PREFETCH.lock().unwrap();
+    if state.binding.as_deref() == Some(b) {
+        if result.is_err() {
+            // An interrupted replacement can leave the backup as the readable copy.
+            state.builds = None;
+        } else if let Some(builds) = &mut state.builds {
+            match build {
+                Some(build) => { builds.insert(slot, build.clone()); }
+                None => { builds.remove(&slot); }
+            }
+        }
+    }
+    result
+}
+
 
 struct Publisher {
     identity: String,
@@ -250,6 +346,7 @@ impl LinkSession {
         if !matches!(cmd, Some("Retrieved" | "SetReply")) {
             return;
         }
+        let mut directory = None;
         for peer in &b.contract.engagelink_partners {
             let k = key(b, peer.slot);
             let value = match cmd {
@@ -260,7 +357,6 @@ impl LinkSession {
             let Some(value) = value else {
                 continue;
             };
-            let path = cache_file(b, peer.slot);
             let build = if value.is_null() {
                 None
             } else {
@@ -268,7 +364,8 @@ impl LinkSession {
                 if !build.valid() { continue; }
                 Some(build)
             };
-            if let Err(error) = update_cache(&path, build.as_ref()) {
+            let path = directory.get_or_insert_with(|| cache_directory(b)).join(format!("{}.json", peer.slot));
+            if let Err(error) = store_observed(b, peer.slot, &path, build.as_ref()) {
                 crate::worker::log("engagelink_cache_write_failed", json!({"slot":peer.slot,"error":error.to_string()}));
             } else {
                 crate::worker::log("engagelink_cache_observed", json!({"slot":peer.slot,"equipment":build.as_ref().map(|kit| kit.equipment.len())}));
@@ -296,6 +393,56 @@ mod tests {
         catalogue::ClassOptions,
         run::{Contract, StartingPartner},
     };
+    #[test]
+    #[ignore = "host timing comparison"]
+    fn time_lender_roster_load() {
+        let _serial = crate::campaign::TEST_DIRECTORY.lock().unwrap();
+        for lenders in [1, 64] {
+            let mut b = Binding {
+                seed: format!("roster-timing-{:?}", std::time::SystemTime::now()),
+                team: 0, slot: 1,
+                contract: Contract::current("roster-timing", ClassOptions::default()).unwrap(),
+            };
+            for slot in 2..2 + lenders {
+                b.contract.engagelink_partners.push(StartingPartner {
+                    slot, name: format!("Lender{slot}"), job: "JID_Test".into(),
+                    weapons: vec![], hair: Default::default(),
+                });
+            }
+            let dir = cache_directory(&b);
+            std::fs::create_dir_all(&dir).unwrap();
+            let build = Build { gender: 1, job: "JID_Test".into(), level: 7, equipment: vec![] };
+            for cached in [false, true] {
+                if cached {
+                    for peer in &b.contract.engagelink_partners {
+                        update_cache(&dir.join(format!("{}.json", peer.slot)), Some(&build)).unwrap();
+                    }
+                }
+                let measure = |mode: &str| {
+                    let mut times = Vec::new();
+                    for _ in 0..31 {
+                        let start = std::time::Instant::now();
+                        let result = roster(&b);
+                        times.push(start.elapsed().as_nanos());
+                        assert_eq!(result.len(), if cached { lenders as usize } else { 0 });
+                    }
+                    times.sort_unstable();
+                    eprintln!("{lenders} lenders, files={cached}, {mode}: median {} ns, p95 {} ns", times[15], times[29]);
+                };
+                assert!(ready_roster(&b).is_none());
+                measure("disk");
+                prefetch(Some(&b));
+                let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
+                while ready_roster(&b).is_none() {
+                    assert!(std::time::Instant::now() < deadline, "lender prefetch timed out");
+                    std::thread::sleep(std::time::Duration::from_millis(1));
+                }
+                measure("prefetched");
+                prefetch(None);
+            }
+            std::fs::remove_dir_all(dir).unwrap();
+        }
+    }
     #[test]
     fn committed_notice_targets_lender_and_survives_duplicate_delivery_once() {
         let _serial = crate::campaign::TEST_DIRECTORY.lock().unwrap();
@@ -401,9 +548,30 @@ mod tests {
         assert_eq!(locked.builds.get(&2), Some(&full));
         let save = serde_json::to_vec(&locked).unwrap();
         let restore = || serde_json::from_slice::<Deployment>(&save).unwrap();
-        let path = cache_file(&borrower, 2);
+        let path = cache_directory(&borrower).join("2.json");
         std::fs::rename(&path, path.with_extension("bak")).unwrap();
+        let mut other = borrower.clone();
+        other.team += 1;
+        {
+            let _disk = CACHE.lock().unwrap();
+            prefetch(Some(&other));
+            prefetch(Some(&borrower));
+        }
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+        while ready_roster(&borrower).is_none() {
+            assert!(std::time::Instant::now() < deadline, "prefetch did not finish");
+            std::thread::yield_now();
+        }
+        {
+            let _disk = CACHE.lock().unwrap();
+            assert_eq!(roster(&borrower).get(&2), Some(&full));
+            assert!(ready_roster(&other).is_none());
+        }
+        std::fs::create_dir(path.with_extension("tmp")).unwrap();
+        reader.observe(&json!({"cmd":"SetReply","key":k,"value":empty}));
+        assert!(ready_roster(&borrower).is_none());
         assert_eq!(roster(&borrower).get(&2), Some(&full));
+        std::fs::remove_dir(path.with_extension("tmp")).unwrap();
         reader.observe(&json!({"cmd":"SetReply","key":k,"value":empty}));
         reader.observe(&json!({"cmd":"SetReply","key":k,"value":full}));
         reader.observe(&json!({"cmd":"SetReply","key":k,"value":empty}));
@@ -440,5 +608,7 @@ mod tests {
             ..restore()
         };
         assert_eq!(empty_save.restore(&borrower, (1, 4)), Some(Roster::new()));
+        prefetch(None);
+        assert!(ready_roster(&borrower).is_none());
     }
 }

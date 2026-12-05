@@ -91,6 +91,7 @@ pub fn connected(seed:&str,packet:&Value)->io::Result<()> {
         store.transact(|r|{r.server_checks.extend(candidate.server_checks);Ok(())})?;
         #[cfg(feature="death-link")]
         crate::death_link::select(Some(&binding));
+        crate::engagelink::prefetch(Some(&binding));
         Ok(())
     })?;
     worker::log("campaign_session_selected",json!({"identity":candidate.binding.id(),"slot":candidate.binding.slot,"team":candidate.binding.team}));
@@ -174,11 +175,17 @@ pub fn final_victory_pending(binding: &Binding) -> io::Result<bool> {
 
 pub fn worker_epoch()->io::Result<u64>{sessions(|s|Ok(s.epoch()))}
 pub fn select_loaded_save(binding:Option<&Binding>)->io::Result<()>{sessions(|s|{let result=s.save_selected(binding);
+crate::engagelink::prefetch(binding.filter(|_| result.is_ok()));
 #[cfg(feature="death-link")]
 crate::death_link::select(if result.is_ok(){binding}else{None});
 CURRENT_EPOCH.store(s.epoch(),std::sync::atomic::Ordering::Release);result})}
-pub fn pin_connected_save(binding:&Binding)->io::Result<()>{sessions(|s|s.pin_connected_save(binding))}
+pub fn pin_connected_save(binding:&Binding)->io::Result<()>{sessions(|s|{
+    s.pin_connected_save(binding)?;
+    crate::engagelink::prefetch(Some(binding));
+    Ok(())
+})}
 pub fn allow_new_game()->io::Result<()>{sessions(|s|{s.new_game();
+crate::engagelink::prefetch(None);
 #[cfg(feature="death-link")]
 crate::death_link::select(None);
 CURRENT_EPOCH.store(s.epoch(),std::sync::atomic::Ordering::Release);Ok(())})}
