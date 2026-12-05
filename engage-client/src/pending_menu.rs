@@ -250,9 +250,9 @@ fn snapshot(tab:u8)->Table{
   if let Some(model)=MODEL.lock().unwrap().as_mut(){model.slot=run.binding.slot;}
   let mut table=engage_ap_runtime::tracker::build(&run,&state,&pending,&metadata,tab,engage_ap_runtime::setup_connection_ready());
   if tab==2{
-   let applied=state.applied_indices();
+   let access = engage_ap_campaign_core::locations::MissionAccess::new(&run, &state.applied_indices())?;
    engage_ap_runtime::tracker::annotate_access(&mut table,|mission|{
-    if mission<=3{Ok(())}else{crate::firene::launch_from_snapshot(mission,&run,&applied)}
+    if mission<=3{Ok(())}else{crate::firene::launch_from_snapshot(mission,&access)}
    });
   }Ok(table)
  })();result.unwrap_or_else(|e|Table::unavailable(&e))

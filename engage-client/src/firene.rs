@@ -65,11 +65,12 @@ mod native{
  }
  pub fn launch(mission:u8)->Result<(),String>{
   let (run,state)=crate::general_grants::mission_snapshot(false)?;
-  launch_from_snapshot(mission,&run,&state.applied_indices())
+  let view = locations::MissionAccess::new(&run, &state.applied_indices())?;
+  launch_from_snapshot(mission, &view)
  }
  // Shared eligibility rules; callers with a coherent snapshot can reuse it.
- pub fn launch_from_snapshot(mission:u8,run:&engage_ap_campaign_core::run::Run,
-  applied:&std::collections::BTreeSet<usize>)->Result<(),String>{
+ pub fn launch_from_snapshot(mission: u8, view: &locations::MissionAccess<'_>) -> Result<(), String> {
+  let run = view.run();
   if !engage_ap_campaign_core::mission::supported(&run.binding.contract, mission) {
    return Err("This mission is outside the AP campaign.".into());
   }
@@ -82,9 +83,9 @@ mod native{
    use engage_ap_campaign_core::dlc_routes;
    let route = dlc_routes::route(mission).ok_or("Unknown Divine route")?;
    if !run.binding.contract.divine_paralogues() { return Err("Enable Divine Paralogues in the AP campaign".into()); }
-   if !dlc_routes::divine_access(run, mission) {
+   if view.story_clears() < route.story_clears {
     return Err(format!("{} requires {} distinct story clears ({}/{})",
-        route.name, route.story_clears, run.distinct_story_clears(), route.story_clears));
+        route.name, route.story_clears, view.story_clears(), route.story_clears));
    }
    if !DLCManager::has_content(DLCManager_Content::e0()) {
     return Err("Install the Expansion Pass to launch Divine Paralogues".into());
@@ -106,9 +107,9 @@ mod native{
    use engage_ap_campaign_core::dlc_routes;
    let route = dlc_routes::route(mission).ok_or("Unknown Xenologue route")?;
    if !run.binding.contract.supports_xenologue(mission) { return Err("Enable this Fell Xenologue route in the AP campaign".into()); }
-   if !dlc_routes::xenologue_access(run, mission) {
+   if view.story_clears() < route.story_clears {
     return Err(format!("{} requires {} distinct story clears ({}/{})",
-        route.name, route.story_clears, run.distinct_story_clears(), route.story_clears));
+        route.name, route.story_clears, view.story_clears(), route.story_clears));
    }
    if !DLCManager::has_content(DLCManager_Content::e0()) {
     return Err("Install the Expansion Pass to launch Fell Xenologue".into());
@@ -124,19 +125,19 @@ mod native{
    return Ok(());
   }
   if let Some(route) = locations::paralogue(mission) {
-   if !locations::paralogue_access(run, applied, route).map_err(str::to_owned)? {
+   if !view.paralogue_access(route).map_err(str::to_owned)? {
     return Err(format!("{} Story clears: {}/{}.", paralogue_help(mission),
-        run.distinct_story_clears(), route.story_clears));
+        view.story_clears(), route.story_clears));
    }
    return Ok(());
   }
   if mission == 26 {
-   let progress = final_progress(run)?;
+   let progress = view.final_progress()?;
    return if progress.final_battle_unlocked() { Ok(()) } else {
     Err(format!("Final battle requires story chapters cleared ({}/{})", progress.current, progress.required))
    };
   }
-  if !locations::access(run,applied,mission).map_err(str::to_owned)?{
+  if !view.story_access(mission){
    if mission>=23{return Err("Receive and apply a Gradlon Key before launching this mission".into());}
    if mission>=21{return Err("Receive and apply a Lythos Key before launching this mission".into());}
    if mission>=18{return Err("Receive and apply two Elusia Keys before launching this mission".into());}
