@@ -12,13 +12,17 @@ from release_contract import verify_release_pair
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def find_powershell():
+    return shutil.which("powershell") or shutil.which("pwsh")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game_data", type=Path, help="Directory containing scripts/")
     parser.add_argument("asset_table", type=Path, help="Retail AssetTable.xml next to Item.xml")
     parser.add_argument("output", type=Path, help="New directory for this verification run")
     args = parser.parse_args()
-    powershell = shutil.which("powershell") or shutil.which("pwsh")
+    powershell = find_powershell()
     if powershell is None:
         parser.error("Install PowerShell to build the native client.")
     output = args.output.resolve()
@@ -26,12 +30,12 @@ def main():
     env = dict(os.environ, CARGO_HOME=str(ROOT / ".tools/cargo"))
     python = sys.executable
 
-    def run(*command):
+    def run(*command, cwd=ROOT):
         print(subprocess.list2cmdline(list(map(str, command))), flush=True)
-        subprocess.run(command, cwd=ROOT, env=env, check=True)
+        subprocess.run(command, cwd=cwd, env=env, check=True)
 
-    for suite in ("test_campaign_build_profiles.py", "test_contract_digest.py", "test_package_release.py", "test_reward_pool.py"):
-        run(python, "-m", "unittest", "discover", "-s", "tools", "-p", suite)
+    for suite in ("test_campaign_build_profiles", "test_contract_digest", "test_package_release", "test_reward_pool"):
+        run(python, "-m", "unittest", "-v", suite, cwd=ROOT / "tools")
     run("cargo", "test", "--locked", "--offline", "--manifest-path", "campaign-core/Cargo.toml")
     run("cargo", "test", "--locked", "--offline", "--all-features", "--manifest-path",
         "engage-client/policy_tests/Cargo.toml")
