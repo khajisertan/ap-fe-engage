@@ -15,24 +15,38 @@ pub fn valid(value:&Value)->bool{
 pub fn merge(existing:Option<&Value>,next:&Value)->Value{
  if !valid(next)||existing.is_some_and(|v|v!=next){json!({"ambiguous":true})}else{next.clone()}
 }
+pub fn staged_conflict(path: &std::path::Path, read: impl Fn(&std::path::Path) -> Option<Value>) -> Option<Value> {
+    read(&path.with_extension("tmp")).filter(|value| value["ambiguous"] == true)
+}
+
+pub fn read_published(path: &std::path::Path, read: impl Fn(&std::path::Path) -> Option<Value>) -> Option<Value> {
+    if let Some(conflict) = staged_conflict(path, &read) { return Some(conflict); }
+    if path.try_exists().ok()? { read(path) } else { read(&path.with_extension("bak")) }
+}
+
 /// Native save-success callbacks are serialized on the game thread. The SD
 /// filesystem can refuse replacement by rename, so retain a readable fallback.
 pub fn publish_file(path: &std::path::Path, bytes: &[u8], primary_valid: bool) -> std::io::Result<()> {
     use std::{fs, io::Write};
     let staging = path.with_extension("tmp");
-    let backup = path.with_extension("bak");
     {
         let mut file = fs::File::create(&staging)?;
         file.write_all(bytes)?;
         file.sync_all()?;
     }
+    finish_staged(path, primary_valid)
+}
+
+pub fn finish_staged(path: &std::path::Path, primary_valid: bool) -> std::io::Result<()> {
+    use std::fs;
+    let backup = path.with_extension("bak");
     if primary_valid {
         if backup.try_exists()? { fs::remove_file(&backup)?; }
         fs::rename(path, &backup)?;
     } else if path.try_exists()? {
         fs::remove_file(path)?;
     }
-    fs::rename(staging, path)
+    fs::rename(path.with_extension("tmp"), path)
 }
 
 #[cfg(test)]mod tests{
@@ -51,6 +65,25 @@ pub fn publish_file(path: &std::path::Path, bytes: &[u8], primary_valid: bool) -
      publish_file(&path, b"replacement", true).unwrap();
      assert_eq!(fs::read(&path).unwrap(), b"replacement");
      assert_eq!(fs::read(path.with_extension("bak")).unwrap(), b"original");
+     fs::remove_dir_all(dir).unwrap();
+ }
+ #[test]
+ fn staged_conflict_survives_interruption_between_renames_and_retry() {
+     use std::fs;
+     let dir = std::env::temp_dir().join(format!("engage-sidecar-conflict-{}", std::process::id()));
+     fs::create_dir_all(&dir).unwrap();
+     let path = dir.join("save.json");
+     let original = summary("a", "Slot A", "host", 1, 10).unwrap();
+     let conflict = merge(Some(&original), &summary("b", "Slot B", "host", 2, 10).unwrap());
+     let read = |p: &std::path::Path| serde_json::from_slice(&fs::read(p).ok()?).ok();
+     publish_file(&path, &serde_json::to_vec(&original).unwrap(), false).unwrap();
+     fs::write(path.with_extension("tmp"), serde_json::to_vec(&conflict).unwrap()).unwrap();
+     assert_eq!(read_published(&path, read).as_ref(), Some(&conflict));
+     fs::rename(&path, path.with_extension("bak")).unwrap();
+     assert_eq!(read_published(&path, read).as_ref(), Some(&conflict));
+     finish_staged(&path, false).unwrap();
+     assert_eq!(read_published(&path, read), Some(conflict));
+     assert_eq!(read(&path.with_extension("bak")), Some(original));
      fs::remove_dir_all(dir).unwrap();
  }
  #[test]fn text_is_bounded_and_markup_inert(){let v=summary("binding","<b>Alear</b>\n","host",1,203).unwrap();assert_eq!(v["slot"]," b Alear /b ");assert!(valid(&v));assert_eq!(safe_text("Céline",3),"Cél");}

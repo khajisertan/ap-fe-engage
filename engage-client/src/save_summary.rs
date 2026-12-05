@@ -26,11 +26,16 @@ fn read_from(path:&std::path::Path,key:&str)->Option<Value>{
 }
 fn read_record(key: &str) -> Option<Value> {
     let path = record_path(key)?;
-    if path.try_exists().ok()? { read_from(&path, key) } else { read_from(&path.with_extension("bak"), key) }
+    policy::read_published(&path, |candidate| read_from(candidate, key))
 }
 fn publish(key:&str,value:Value)->std::io::Result<()>{
  let Some(path)=record_path(key)else{return Ok(())};std::fs::create_dir_all(directory())?;
  let primary = read_from(&path, key);
+ // Finish a synced conflict marker in place. Truncating it on retry could
+ // expose the old backup again if power is lost a second time.
+ if policy::staged_conflict(&path, |candidate| read_from(candidate, key)).is_some() {
+     return policy::finish_staged(&path, primary.is_some());
+ }
  let old = primary.as_ref().cloned().or_else(|| read_from(&path.with_extension("bak"), key));
  let value = policy::merge(old.as_ref(), &value);
  if primary.as_ref() == Some(&value) { return Ok(()); }
