@@ -53,3 +53,51 @@ fn corrupt_room_history_refuses_selection_without_replacing_the_current_store() 
  s.new_game();assert!(s.authorize_connection(&wrong).is_ok());
 }
 
+
+#[test]
+fn cold_selection_refuses_foreign_intent_before_repair() {
+    let temp = Temp::new();
+    let owner = binding();
+    let mut other = owner.clone();
+    other.slot += 1;
+    let mut sessions = Sessions::load(&temp.0).unwrap();
+    sessions.select(&owner).unwrap();
+    sessions.current().unwrap().create(owner.clone()).unwrap();
+    let root = temp.0.join("campaigns");
+    let foreign = root.join(other.id());
+    fs::create_dir(&foreign).unwrap();
+    fs::copy(root.join(owner.id()).join("campaign.pending.json"),
+             foreign.join("campaign.pending.json")).unwrap();
+    assert_eq!(sessions.resume(&other).unwrap_err().to_string(), "campaign_identity_mismatch");
+    assert_eq!(sessions.snapshot().unwrap().unwrap().binding, owner);
+    assert!(!foreign.join("campaign.0.json").exists());
+    assert!(!foreign.join("campaign.1.json").exists());
+}
+
+#[test]
+#[ignore = "offline timing sample, run explicitly with --ignored --nocapture"]
+fn time_cold_session_selection() {
+    use std::time::Instant;
+    for count in [0, 250] {
+        let temp = Temp::new();
+        let b = binding();
+        let mut sessions = Sessions::load(&temp.0).unwrap();
+        sessions.select(&b).unwrap();
+        let store = sessions.current().unwrap();
+        store.create(b.clone()).unwrap();
+        let receipts = vec![NetworkItem { item: 6304001, location: -1, player: 1, flags: 0 }; count];
+        store.transact(|run| run.receive(0, &receipts)).unwrap();
+        drop(sessions);
+
+        let mut times = Vec::new();
+        for _ in 0..31 {
+            let mut fresh = Sessions::load(&temp.0).unwrap();
+            let begin = Instant::now();
+            fresh.resume(&b).unwrap();
+            times.push(begin.elapsed().as_micros());
+            assert_eq!(fresh.snapshot().unwrap().unwrap().items.len(), count);
+        }
+        times.sort_unstable();
+        println!("{count} receipts: median {} us, p95 {} us", times[15], times[29]);
+    }
+}

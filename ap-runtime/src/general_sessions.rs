@@ -43,19 +43,16 @@ impl Sessions{
   binding.validate().map_err(worker::fail)?;
   let key=binding.id();
   if let Some(store)=self.stores.get(&key){
-   if !resume || store.snapshot()?.is_some(){
+   if !resume || store.current_run()?.is_some(){
     self.selected=Some(key);
     return Ok(());
    }
   }
 
   let path=self.root.join("campaigns").join(&key);
-  match Store::inspect(&path)? {
-   Some(run) if run.binding != *binding => return Err(worker::fail("campaign_identity_mismatch")),
-   None if resume => return Err(worker::fail("campaign_save_journal_missing")),
-   _=>{}
-  }
-  self.stores.insert(key.clone(),Store::load(path)?);
+  let store=Store::open(&path,Some(binding))?;
+  if resume && store.current_run()?.is_none(){return Err(worker::fail("campaign_save_journal_missing"));}
+  self.stores.insert(key.clone(),store);
   self.selected=Some(key);
   Ok(())
  }

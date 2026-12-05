@@ -41,20 +41,17 @@ impl PreparedReceipt {
 }
 impl Store {
     pub fn load(root:impl AsRef<Path>)->io::Result<Self> {
-        Self::open(root.as_ref(), true)
+        Self::open(root.as_ref(), None)
     }
-    pub(crate) fn inspect(root: &Path) -> io::Result<Option<Run>> {
-        Ok(Self::open(root, false)?.run)
-    }
-    fn open(root: &Path, repair: bool) -> io::Result<Self> {
+    pub(crate) fn open(root: &Path, expected: Option<&Binding>) -> io::Result<Self> {
         let root = root.to_path_buf();
         let copies = [root.join("campaign.0.json"), root.join("campaign.1.json")];
         let bodies = [read_snapshot(&copies[0])?, read_snapshot(&copies[1])?];
         let intent_path = root.join(INTENT);
         let intent_body = read_snapshot(&intent_path)?;
         let intent = recoverable_snapshot(intent_body.as_deref())?;
-        let repair_mismatched_pair = intent.is_none() && bodies[0] != bodies[1];
-        let run = if let (Some(body), Some(intent)) = (intent_body.as_deref(), intent) {
+        let valid_intent = intent.as_ref().and(intent_body.as_deref());
+        let run = if let (Some(body), Some(intent)) = (valid_intent, intent) {
             for copy in &bodies {
                 if copy.as_deref() == Some(body) {
                     continue;
@@ -65,7 +62,17 @@ impl Store {
                     }
                 }
             }
-            if repair && bodies.iter().any(|copy| copy.as_deref() != Some(body)) {
+            Some(intent)
+        } else {
+            run::select([bodies[0].as_deref(), bodies[1].as_deref()]).map_err(error)?
+        };
+        if let (Some(binding), Some(selected)) = (expected, &run) {
+            if selected.binding != *binding {
+                return Err(error("campaign_identity_mismatch"));
+            }
+        }
+        if let Some(body) = valid_intent {
+            if bodies.iter().any(|copy| copy.as_deref() != Some(body)) {
                 // The intent can be the only intact file during repair. Sync
                 // it again without truncating before touching either copy.
                 fs::OpenOptions::new().write(true).open(&intent_path)?.sync_all()?;
@@ -75,14 +82,11 @@ impl Store {
                     }
                 }
             }
-            Some(intent)
-        } else {
-            run::select([bodies[0].as_deref(), bodies[1].as_deref()]).map_err(error)?
-        };
+        }
         let mut store = Self {root,run,uncertain:false,delivery_cursor:0,delivery_halted:false};
         // Interrupted writes can leave two valid copies at different revisions.
         // Persist the selected extension using the same intent as new writes.
-        if repair && repair_mismatched_pair {
+        if valid_intent.is_none() && bodies[0] != bodies[1] {
             if let Some(selected) = store.run.clone() {
                 store.persist(selected)?;
             }
@@ -121,9 +125,12 @@ impl Store {
         *self=recovered;self.delivery_cursor=cursor;
         Ok(())
     }
-    pub fn snapshot(&self)->io::Result<Option<Run>> {
+    pub(crate) fn current_run(&self)->io::Result<Option<&Run>> {
         if self.uncertain{return Err(error("campaign_journal_write_uncertain"));}
-        if self.delivery_halted{return Err(error("campaign_native_pending_recovery_required"));}Ok(self.run.clone())
+        if self.delivery_halted{return Err(error("campaign_native_pending_recovery_required"));}Ok(self.run.as_ref())
+    }
+    pub fn snapshot(&self)->io::Result<Option<Run>> {
+        Ok(self.current_run()?.cloned())
     }
     pub fn completed_locations(&self, binding: &Binding) -> Option<std::collections::BTreeSet<i64>> {
         let run = self.run.as_ref()?;
