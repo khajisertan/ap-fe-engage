@@ -278,11 +278,22 @@ mod native {
         address: usize,
         original: String,
     }
-    static PERSONAL_EDITS: Mutex<Option<Vec<PersonalWeaponEdit>>> = Mutex::new(None);
+    const WEAPONS_PENDING: &str = "AP personal weapon setup is pending";
+    static PERSONAL_EDITS: Mutex<Result<Vec<PersonalWeaponEdit>, &'static str>> =
+        Mutex::new(Err(WEAPONS_PENDING));
+
+    fn personal_weapons_ready(state: &Result<Vec<PersonalWeaponEdit>, &'static str>) -> Result<(), String> {
+        state.as_ref().map(|_| ()).map_err(|message| message.to_string())
+    }
 
     pub fn restore_personal_weapons() {
         let mut owned = PERSONAL_EDITS.lock().unwrap();
-        let Some(edits) = owned.take() else { return };
+        if let Ok(edits) = std::mem::replace(&mut *owned, Err(WEAPONS_PENDING)) {
+            restore_weapon_edits(edits);
+        }
+    }
+
+    fn restore_weapon_edits(edits: Vec<PersonalWeaponEdit>) {
         let mut restored = Vec::new();
         for edit in edits {
             let row = catalogue().equipment.iter().find(|r| r.code == edit.code).unwrap();
@@ -296,24 +307,29 @@ mod native {
                 restored.push(&row.id);
             }
         }
-        drop(owned);
         worker::log("personal_weapon_restore_readback", json!({"restored": restored}));
     }
 
     fn personal_weapons() -> Result<(), String> {
         let mut owned = PERSONAL_EDITS.lock().unwrap();
-        if owned.is_some() { return Ok(()); }
+        if owned.is_err() {
+            *owned = apply_personal_weapons();
+        }
+        personal_weapons_ready(&owned)
+    }
+
+    fn apply_personal_weapons() -> Result<Vec<PersonalWeaponEdit>, &'static str> {
         let mut edits = Vec::new();
         for code in [6300203, 6301015, 6301080, 6301100] {
             let row = catalogue().equipment.iter().find(|r| r.code == code).unwrap();
             let data = StructData_1::<ItemData>::try_get(row.id.as_str().into());
-            if data.is_null() { return Err("personal weapon metadata unavailable".into()); }
+            if data.is_null() { return Err("personal weapon metadata unavailable"); }
             let condition = data.get_equip_condition();
             if condition.is_null() { continue; }
             let original = condition.to_string();
             if original.is_empty() { continue; }
             if Some(original.as_str()) != row.equip_condition.as_deref() {
-                return Err("personal weapon condition differs; check other mods".into());
+                return Err("personal weapon condition differs; check other mods");
             }
             edits.push((data, PersonalWeaponEdit {
                 code, address: data.as_instance().as_ptr() as usize, original,
@@ -324,15 +340,12 @@ mod native {
             data.set_equip_condition("");
             let value = data.get_equip_condition();
             if !value.is_null() && !value.to_string().is_empty() {
-                *owned = Some(applied);
-                drop(owned);
-                restore_personal_weapons();
-                return Err("personal weapon restriction readback failed".into());
+                restore_weapon_edits(applied);
+                return Err("personal weapon restriction readback failed");
             }
             applied.push(edit);
         }
-        *owned = Some(applied);
-        Ok(())
+        Ok(applied)
     }
     struct Native {vars:GameVariable,already_owned:bool,faults:bool}
     impl Backend for Native {
@@ -838,6 +851,7 @@ mod native {
     pub fn mission_snapshot(verify_native:bool)->Result<(Run,SaveState),String>{
         let (run, state) = checked_network()?;
         if verify_native {
+            personal_weapons_ready(&PERSONAL_EDITS.lock().unwrap())?;
             let vars = GameUserData::get_instance().get_variable();
             Native { vars, already_owned: false, faults: false }.verify_owned(&run, &state)?;
         }
