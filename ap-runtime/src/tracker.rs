@@ -100,6 +100,14 @@ impl Metadata {
   self.games.get(&slot).and_then(|g|self.names.get(g)).and_then(|n|n.locations.get(&id)).cloned().unwrap_or_else(||format!("Location {id}"))
  }
  pub fn players(&mut self,p:&Value){if let Some(a)=p.as_array(){for p in a{if p["team"].as_u64()==Some(self.team as u64){if let Some(slot)=p["slot"].as_u64().and_then(|n|u32::try_from(n).ok()){if let Some(name)=p["alias"].as_str().filter(|n|!n.trim().is_empty()).or(p["name"].as_str()){self.players.insert(slot,clean(name));}}}}}}
+ fn hint_value<'a>(&self, p: &'a Value) -> Option<&'a Value> {
+    let key = self.key();
+    match p["cmd"].as_str() {
+        Some("Retrieved") => p["keys"].get(&key),
+        Some("SetReply") if p["key"] == key => p.get("value"),
+        _ => None,
+    }
+ }
  pub fn observe(&mut self,p:&Value)->bool{
   match p["cmd"].as_str().unwrap_or(""){
    "LocationInfo"=>{
@@ -112,8 +120,7 @@ impl Metadata {
    },
    "RoomUpdate"=>{self.players(&p["players"]);true},
    "Retrieved"|"SetReply"=>{
-    let key=self.key();let value=if p["cmd"]=="Retrieved"{p["keys"].get(&key)}else if p["key"]==key{p.get("value")}else{None};
-    let Some(value)=value else{return false};
+    let Some(value)=self.hint_value(p) else{return false};
     let Ok(mut hints)=serde_json::from_value::<Vec<Hint>>(value.clone()) else{return false};
     if hints.len()>8192{return false;}
     hints.retain(|h|h.receiving_player==self.slot||h.finding_player==self.slot);
@@ -191,6 +198,9 @@ pub fn observe(b:&Binding,p:&Value){
  let view = {
   let mut guard = CACHE.lock().unwrap();
   let Some(view) = guard.as_mut().filter(|view| view.identity == key) else { return };
+  if matches!(p["cmd"].as_str(), Some("Retrieved" | "SetReply")) && view.hint_value(p).is_none() {
+      return;
+  }
   if !Arc::make_mut(view).observe(p) { return; }
   Arc::clone(view)
  };

@@ -156,6 +156,11 @@ fn shop_scouts_reconnect_resolve_and_survive_an_offline_reload() {
     let requests = tracker::connected(&binding,&packet);
     assert!(requests.as_array().unwrap().contains(&scout));
     let before_scout = tracker::snapshot(&binding);
+    for unrelated in [json!({"cmd":"SetReply","key":"lender_build","value":[]}),
+                      json!({"cmd":"Retrieved","keys":{"lender_build":[]}})] {
+        tracker::observe(&binding, &unrelated);
+        assert!(std::sync::Arc::ptr_eq(&before_scout, &tracker::snapshot(&binding)));
+    }
     assert!(std::sync::Arc::ptr_eq(&before_scout, &tracker::snapshot(&binding)));
     assert!(tracker::shop_reward(&binding,codes[0]).is_none());
     let reply = json!({"cmd":"LocationInfo","locations":[{"item":42,"location":codes[0],"player":2}]});
