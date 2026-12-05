@@ -418,15 +418,27 @@ mod tests {
                         update_cache(&dir.join(format!("{}.json", peer.slot)), Some(&build)).unwrap();
                     }
                 }
-                let mut times = Vec::new();
-                for _ in 0..31 {
-                    let start = std::time::Instant::now();
-                    let result = roster(&b);
-                    times.push(start.elapsed().as_micros());
-                    assert_eq!(result.len(), if cached { lenders as usize } else { 0 });
+                let measure = |mode: &str| {
+                    let mut times = Vec::new();
+                    for _ in 0..31 {
+                        let start = std::time::Instant::now();
+                        let result = roster(&b);
+                        times.push(start.elapsed().as_nanos());
+                        assert_eq!(result.len(), if cached { lenders as usize } else { 0 });
+                    }
+                    times.sort_unstable();
+                    eprintln!("{lenders} lenders, files={cached}, {mode}: median {} ns, p95 {} ns", times[15], times[29]);
+                };
+                assert!(ready_roster(&b).is_none());
+                measure("disk");
+                prefetch(Some(&b));
+                let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
+                while ready_roster(&b).is_none() {
+                    assert!(std::time::Instant::now() < deadline, "lender prefetch timed out");
+                    std::thread::sleep(std::time::Duration::from_millis(1));
                 }
-                times.sort_unstable();
-                eprintln!("{lenders} lenders, cached={cached}: median {} us, p95 {} us", times[15], times[29]);
+                measure("prefetched");
+                prefetch(None);
             }
             std::fs::remove_dir_all(dir).unwrap();
         }
