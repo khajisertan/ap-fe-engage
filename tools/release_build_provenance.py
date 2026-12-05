@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 
 
@@ -47,7 +48,7 @@ INPUT_FILES = (
 )
 
 
-def inputs():
+def source_files():
     files = {name: digest((ROOT / name).read_bytes()) for name in INPUT_FILES}
     for name in SOURCE_DIRS:
         contents = inventory(ROOT / name)
@@ -58,10 +59,53 @@ def inputs():
         if path.suffix not in ('.json','.py'):
             continue
         files[path.relative_to(ROOT).as_posix()] = digest(path.read_bytes())
+    return files
+
+
+def inputs():
+    files = source_files()
     return {
         "source_sha256": digest(json.dumps(files, sort_keys=True).encode("utf-8")),
         "lock_sha256": digest((ROOT / "engage-client/Cargo.lock").read_bytes()),
     }
+
+
+def verify_build_inputs(dep_info):
+    """Check Cargo's emitted inputs, including native assets and local path crates."""
+    import tomllib
+    files = source_files()
+    target = ROOT / "engage-client/target"
+    # Cargo writes absolute paths with escaped spaces and a colon-space after the target.
+    _, sep, dependencies = dep_info.read_text(encoding="utf-8").strip().partition(": ")
+    if not sep or not dependencies.strip():
+        raise ValueError(f"Empty or malformed release dep-info: {dep_info}")
+    missing = set()
+    for token in re.split(r"(?<!\\)\s+", dependencies.strip()):
+        path = Path(token.replace("\\ ", " ")).resolve()
+        if path.is_relative_to(target):
+            # This crate's build script and each embedded contract input are inventoried.
+            if path.name == "contract_inputs.rs" and path.parent.name == "out":
+                continue
+        if not path.is_relative_to(ROOT) or path.relative_to(ROOT).as_posix() not in files:
+            missing.add(str(path))
+    manifests = [ROOT / "engage-client/Cargo.toml"]
+    seen = set()
+    while manifests:
+        manifest = manifests.pop()
+        if manifest in seen:
+            continue
+        seen.add(manifest)
+        if manifest.relative_to(ROOT).as_posix() not in files:
+            missing.add(str(manifest))
+        config = tomllib.loads(manifest.read_text(encoding="utf-8"))
+        sections = [config, *config.get("target", {}).values()]
+        for section in sections:
+            for kind in ("dependencies", "build-dependencies"):
+                for dependency in section.get(kind, {}).values():
+                    if isinstance(dependency, dict) and "path" in dependency:
+                        manifests.append((manifest.parent / dependency["path"] / "Cargo.toml").resolve())
+    if missing:
+        raise ValueError("Release inputs missing from provenance: " + ", ".join(sorted(missing)))
 
 
 def record_body(binary, lock, current):

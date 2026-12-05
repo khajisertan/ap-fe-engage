@@ -38,6 +38,14 @@ def relative_relocations(nro):
             if kind == 1027}
 
 
+def calculate_contract(manifest, read_input):
+    # Load the trusted standalone calculator without importing the APWorld package.
+    spec = spec_from_file_location("engage_contract_digest", CONTRACT_DIR / "contract_digest.py")
+    calculator = module_from_spec(spec)
+    spec.loader.exec_module(calculator)
+    return calculator.calculate(manifest, read_input)
+
+
 def client_digest(nro):
     manifest = (CONTRACT_DIR / "contract_manifest.json").read_bytes()
     if nro.count(manifest) != 1:
@@ -68,11 +76,7 @@ def client_digest(nro):
     except (KeyError, StructError) as error:
         raise ValueError("Cannot read the packaged NRO contract input table") from error
 
-    # Load the standalone calculator without importing the APWorld package.
-    spec = spec_from_file_location("engage_contract_digest", CONTRACT_DIR / "contract_digest.py")
-    calculator = module_from_spec(spec)
-    spec.loader.exec_module(calculator)
-    return calculator.calculate(manifest, inputs.__getitem__)
+    return calculate_contract(manifest, inputs.__getitem__)
 
 
 def verify_cobalt_contract(package):
@@ -87,6 +91,24 @@ def verify_cobalt_contract(package):
         raise ValueError(f"Packaged Cobalt contract digest differs from the reviewed release. "
                          f"Expected {expected}, got {actual}. Review the contract inputs before updating the pin.")
     return actual
+
+
+def verify_release_pair(cobalt, apworld):
+    client = verify_cobalt_contract(cobalt)
+    with ZipFile(apworld) as archive:
+        names = archive.namelist()
+        if len(names) != len(set(names)):
+            raise ValueError("APWorld contains duplicate archive entries")
+
+        def read_input(name):
+            member = (name.removeprefix("worlds/") if name.startswith("worlds/fe_engage/")
+                      else "fe_engage/contract_inputs/" + name)
+            return archive.read(member)
+
+        world = calculate_contract(archive.read("fe_engage/contract_manifest.json"), read_input)
+    if client != world:
+        raise ValueError(f"Packaged contracts differ. Client {client}, APWorld {world}")
+    return client
 
 
 if __name__ == "__main__":

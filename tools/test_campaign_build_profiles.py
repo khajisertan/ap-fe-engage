@@ -1,12 +1,14 @@
 """Build interface regressions for retired and conflicting profiles."""
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import tempfile
 import unittest
 
+from verify_release import find_powershell
+
 ROOT = Path(__file__).resolve().parents[1]
+POWERSHELL = find_powershell()
 
 
 class BuildProfileTests(unittest.TestCase):
@@ -22,23 +24,23 @@ class BuildProfileTests(unittest.TestCase):
             variants.add(row['variant'])
             self.assertEqual(len(row['features']), 1 if name == 'release-profile' else 2)
 
-    @unittest.skipUnless(shutil.which('powershell'), 'Windows PowerShell required')
+    @unittest.skipUnless(POWERSHELL, 'PowerShell required')
     def test_retired_switches_refuse_before_writing(self):
         for switch in ['GuestPrototype', 'GeneralNetworkTests', 'FundingFixture', 'Fx3Probe', 'ClassicQACombatAssist', 'QualificationCombatAssist']:
             with self.subTest(switch=switch), tempfile.TemporaryDirectory() as tmp:
                 destination = Path(tmp) / 'candidate'
-                result = subprocess.run(['powershell', '-NoProfile', '-File',
+                result = subprocess.run([POWERSHELL, '-NoProfile', '-File',
                     str(ROOT / 'tools/build_campaign_client.ps1'), '-' + switch,
                     '-CandidateDirectory', str(destination)], cwd=ROOT, capture_output=True, text=True)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(switch, result.stdout + result.stderr)
                 self.assertFalse(destination.exists())
 
-    @unittest.skipUnless(shutil.which('powershell'), 'Windows PowerShell required')
+    @unittest.skipUnless(POWERSHELL, 'PowerShell required')
     def test_conflicting_fixtures_refuse_before_writing(self):
         with tempfile.TemporaryDirectory() as tmp:
             destination = Path(tmp) / 'candidate'
-            result = subprocess.run(['powershell', '-NoProfile', '-File',
+            result = subprocess.run([POWERSHELL, '-NoProfile', '-File',
                 str(ROOT / 'tools/build_campaign_client.ps1'), '-ShopRecoveryFixture',
                 '-BattleRecoveryFixture', '-CandidateDirectory', str(destination)],
                 cwd=ROOT, capture_output=True, text=True)
