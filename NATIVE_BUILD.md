@@ -87,6 +87,12 @@ python -B tools/package_campaign_world.py --output artifacts/release/fe_engage.a
 
 The release script compiles the client, checks its hook exports against the SDK, and writes the NRO and provenance under `artifacts/release/`. The packager verifies the provenance, replays the 64 patch recipes, and checks the campaign fingerprint embedded in the NRO. Use `-Offline` on the release script once the Cargo dependencies are cached. Distribute the ZIP, APWorld, and [example YAML](docs/Fire%20Emblem%20Engage.yaml) from the same snapshot.
 
+After preparing the private inputs, preview art, and offline Cargo dependencies, run the full host tests, native profile checks, build-input audit, and packaging with one command. Give each run a new output directory.
+
+```powershell
+python -B tools/verify_release.py .tools/private-inputs .tools/private-inputs/AssetTable.xml artifacts/verified-release
+```
+
 To compile-check the release profile with the cached Skyline toolchain, run `python -B tools/check_probe_profiles.py --profile release-profile`.
 
 ## Editing runtime patches

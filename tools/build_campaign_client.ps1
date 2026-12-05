@@ -29,7 +29,11 @@ $env:CC_aarch64_skyline_switch = Join-Path $compilerRoot 'bin/aarch64-none-elf-g
 $env:AR_aarch64_skyline_switch = Join-Path $compilerRoot 'bin/aarch64-none-elf-ar.exe'
 $versionMatch = Get-Content (Join-Path $taskWorkspace "engage-client/Cargo.toml") | Select-String '^version = "([^"]+)"' | Select-Object -First 1
 $clientVersion = $versionMatch.Matches[0].Groups[1].Value
-$candidateRoot = Join-Path $taskWorkspace $CandidateDirectory
+$candidateRoot = if ([System.IO.Path]::IsPathRooted($CandidateDirectory)) {
+    $CandidateDirectory
+} else {
+    Join-Path $taskWorkspace $CandidateDirectory
+}
 New-Item -ItemType Directory -Force -Path $candidateRoot | Out-Null
 $awsPatch = (Join-Path $taskWorkspace '.tools/aws-lc-sys-switch').Replace('\','/')
 $libcPatch = (Join-Path $taskWorkspace 'ap-runtime/vendor/libc-nnsdk').Replace('\','/')
