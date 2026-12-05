@@ -171,6 +171,10 @@ mod native{
     }
     pub fn complete(mission:u8)->Result<(),String>{
         if mission == 26 { return Err("Final victory requires the Sombron witness".into()); }
+        persist_victory(mission)
+    }
+
+    fn persist_victory(mission:u8)->Result<(),String>{
         let (run,_)=snapshot(false)?;let mut c=context(&run)?;
         if c.mission!=mission{return Err("Completed mission differs from bound context".into());}
         c.completed=true;
@@ -190,12 +194,7 @@ mod native{
     
     pub fn complete_final() -> Result<(), String> {
         authorize_check(26)?;
-        let (run, _) = snapshot(false)?;
-        let mut current = context(&run)?;
-        current.completed = true;
-        write(&current)?;
-        clear_check(&run,26)?;
-        crate::mission_rewards::complete(&run, 26)
+        persist_victory(26)
     }
     pub fn authorize_check(mission:u8)->Result<(),String>{
         let (run,_)=snapshot(false)?;let c=context(&run)?;let u=GameUserData::get_instance();
