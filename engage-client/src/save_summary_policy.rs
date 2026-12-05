@@ -15,8 +15,44 @@ pub fn valid(value:&Value)->bool{
 pub fn merge(existing:Option<&Value>,next:&Value)->Value{
  if !valid(next)||existing.is_some_and(|v|v!=next){json!({"ambiguous":true})}else{next.clone()}
 }
+/// Native save-success callbacks are serialized on the game thread. The SD
+/// filesystem can refuse replacement by rename, so retain a readable fallback.
+pub fn publish_file(path: &std::path::Path, bytes: &[u8], primary_valid: bool) -> std::io::Result<()> {
+    use std::{fs, io::Write};
+    let staging = path.with_extension("tmp");
+    let backup = path.with_extension("bak");
+    {
+        let mut file = fs::File::create(&staging)?;
+        file.write_all(bytes)?;
+        file.sync_all()?;
+    }
+    if primary_valid {
+        if backup.try_exists()? { fs::remove_file(&backup)?; }
+        fs::rename(path, &backup)?;
+    } else if path.try_exists()? {
+        fs::remove_file(path)?;
+    }
+    fs::rename(staging, path)
+}
+
 #[cfg(test)]mod tests{
  use super::*;
+ #[test]
+ fn failed_staging_preserves_previous_record_and_retry_keeps_backup() {
+     use std::fs;
+     let dir = std::env::temp_dir().join(format!("engage-sidecar-{}", std::process::id()));
+     fs::create_dir_all(&dir).unwrap();
+     let path = dir.join("save.json");
+     publish_file(&path, b"original", false).unwrap();
+     fs::create_dir(path.with_extension("tmp")).unwrap();
+     assert!(publish_file(&path, b"replacement", true).is_err());
+     assert_eq!(fs::read(&path).unwrap(), b"original");
+     fs::remove_dir(path.with_extension("tmp")).unwrap();
+     publish_file(&path, b"replacement", true).unwrap();
+     assert_eq!(fs::read(&path).unwrap(), b"replacement");
+     assert_eq!(fs::read(path.with_extension("bak")).unwrap(), b"original");
+     fs::remove_dir_all(dir).unwrap();
+ }
  #[test]fn text_is_bounded_and_markup_inert(){let v=summary("binding","<b>Alear</b>\n","host",1,203).unwrap();assert_eq!(v["slot"]," b Alear /b ");assert!(valid(&v));assert_eq!(safe_text("Céline",3),"Cél");}
  #[test]fn invalid_and_unknown_records_fall_back(){assert!(summary("b","s","h",3,2).is_none());assert!(summary("b","s","h",0,0).is_none());let mut v=summary("b","s","h",2,203).unwrap();v["schema"]=json!(2);assert!(!valid(&v));assert!(!valid(&json!({})));}
  #[test]fn old_checkpoint_is_not_replaced_by_new_progress(){let old=summary("b","s","h",1,203).unwrap();let new=summary("b","s","h",5,203).unwrap();assert_eq!(merge(Some(&old),&old),old);assert!(!valid(&merge(Some(&old),&new)));assert_eq!(merge(None,&new),new);}

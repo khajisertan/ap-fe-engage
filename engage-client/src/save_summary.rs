@@ -7,7 +7,7 @@ use engage::app::gamesavedataheader::{GameSaveDataHeader,IGameSaveDataHeaderMeth
 use unity::{SystemObject,OptionalMethod,Array,Cast,Il2CppString};
 use sha2::{Digest,Sha256};
 use serde_json::{Value,json};
-use std::{collections::BTreeMap,sync::Mutex,path::PathBuf,io::{Read,Write}};
+use std::{collections::BTreeMap,sync::Mutex,path::PathBuf,io::Read};
 use engage_ap_runtime::worker;
 use crate::save_summary_policy as policy;
 // The native full-load path requests this same bounded capacity (0x1e69e84).
@@ -18,18 +18,25 @@ fn address(o:impl SystemObject)->usize{o.as_instance().as_ptr() as usize}
 fn directory()->PathBuf{PathBuf::from(worker::directory()).join("save-summaries-v1")}
 fn digest(bytes:&[u8])->String{format!("{:x}",Sha256::digest(bytes))}
 fn record_path(key:&str)->Option<PathBuf>{(key.len()==64&&key.bytes().all(|c|c.is_ascii_hexdigit())).then(||directory().join(format!("{key}.json")))}
-fn read_record(key:&str)->Option<Value>{
- let mut bytes=vec![];std::fs::File::open(record_path(key)?).ok()?.take(32769).read_to_end(&mut bytes).ok()?;if bytes.len()>32768{return None;}
+fn read_from(path:&std::path::Path,key:&str)->Option<Value>{
+ let mut bytes=vec![];std::fs::File::open(path).ok()?.take(32769).read_to_end(&mut bytes).ok()?;if bytes.len()>32768{return None;}
  let envelope:Value=serde_json::from_slice(&bytes).ok()?;let payload=envelope["payload"].as_str()?;
  if envelope["file_sha256"]!=key||envelope["payload_sha256"]!=digest(payload.as_bytes()){return None;}
  serde_json::from_str(payload).ok()
 }
+fn read_record(key: &str) -> Option<Value> {
+    let path = record_path(key)?;
+    if path.try_exists().ok()? { read_from(&path, key) } else { read_from(&path.with_extension("bak"), key) }
+}
 fn publish(key:&str,value:Value)->std::io::Result<()>{
  let Some(path)=record_path(key)else{return Ok(())};std::fs::create_dir_all(directory())?;
- let old=read_record(key);let value=policy::merge(old.as_ref(),&value);let payload=value.to_string();
+ let primary = read_from(&path, key);
+ let old = primary.as_ref().cloned().or_else(|| read_from(&path.with_extension("bak"), key));
+ let value = policy::merge(old.as_ref(), &value);
+ if primary.as_ref() == Some(&value) { return Ok(()); }
+ let payload = value.to_string();
  let body=json!({"file_sha256":key,"payload_sha256":digest(payload.as_bytes()),"payload":payload}).to_string();
- // Partial/corrupt optional metadata fails checksum validation and falls back to native text.
- let mut f=std::fs::File::create(path)?;f.write_all(body.as_bytes())?;f.sync_all()
+ policy::publish_file(&path, body.as_bytes(), primary.is_some())
 }
 fn capture()->Option<Value>{
  // Read-only validated snapshot; do not invoke the mission mutation helpers.
