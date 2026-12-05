@@ -25,7 +25,8 @@ def main():
         raise ValueError(f"Host matrix references absent test suites: {sorted(missing)}")
     results = []
     groups = [("desktop", sorted(tests - CAMPAIGN_TESTS)),
-              ("desktop,campaign", sorted(CAMPAIGN_TESTS))]
+              ("desktop,campaign", sorted(CAMPAIGN_TESTS)),
+              ("desktop,campaign,death-link", [])]
     for features, suites in groups:
         command = ["cargo", "test", "--lib", "--no-fail-fast", "--offline", "--locked", "--manifest-path",
                    "ap-runtime/Cargo.toml", "--no-default-features", "--features",

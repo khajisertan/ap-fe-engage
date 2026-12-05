@@ -123,6 +123,22 @@ class CobaltContractTests(unittest.TestCase):
             self.build(drifted, output)
         self.assertEqual(output.read_bytes(), previous)
 
+    def test_finished_apworld_must_match_packaged_client(self):
+        from zipfile import ZipFile
+        cobalt = self.root / "Cobalt.zip"
+        world = self.root / "fe_engage.apworld"
+        self.build(self.nro(self.inputs), cobalt)
+        for contents in (self.inputs, self.inputs | {"a.rs": b"drifted"}):
+            with ZipFile(world, "w") as archive:
+                archive.writestr("fe_engage/contract_manifest.json", self.manifest)
+                for name, data in contents.items():
+                    archive.writestr("fe_engage/contract_inputs/" + name, data)
+            if contents == self.inputs:
+                self.assertEqual(release_contract.verify_release_pair(cobalt, world), self.reviewed)
+            else:
+                with self.assertRaisesRegex(ValueError, "Packaged contracts differ"):
+                    release_contract.verify_release_pair(cobalt, world)
+
     def test_unreadable_contract_table_cannot_create_release_zip(self):
         output = self.root / "Cobalt.zip"
         nro = bytearray(self.nro(self.inputs))
