@@ -12,7 +12,8 @@ pub fn reset(){*FACTS.lock().unwrap()=None;}
 fn accessible(expected:&Run)->Option<Vec<u8>>{
  let (run,state)=crate::general_grants::mission_snapshot(false).ok()?;if run.binding!=expected.binding{return None;}let indices=state.applied_indices();
  let missions:std::collections::BTreeSet<_>=run.binding.contract.locations().into_iter().map(|l|l.mission).filter(|m|*m>3).collect();
- Some(missions.into_iter().filter(|m|crate::firene::launch_from_snapshot(*m,&run,&indices).is_ok()).collect())
+ let view=engage_ap_campaign_core::locations::MissionAccess::new(&run,&indices).ok()?;
+ Some(missions.into_iter().filter(|m|crate::firene::launch_from_snapshot(*m,&view).is_ok()).collect())
 }
 fn mission_name(m:u8)->String{if let Some(r)=engage_ap_campaign_core::locations::paralogue(m){return r.name.clone();}if let Some(r)=engage_ap_campaign_core::dlc_routes::route(m){return r.name.clone();}format!("Chapter {m}")}
 

@@ -78,23 +78,63 @@ pub fn locations(contract:&Contract)->Vec<Location>{
     rows.retain(|row| row.mission == 0 || crate::mission::supported(contract, row.mission));
     rows
 }
-/// Resolve access groups from receipts applied to this save. Native adapter
-/// support is a separate gate from regional entitlement.
-pub fn regional_entitlement(run: &Run, applied: &BTreeSet<usize>, mission: u8) -> Result<bool, &'static str> {
-    run.validate()?;
-    let mut keys = RegionalReceipts::default();
-    for &index in applied {
-        let item = run.items.get(index).ok_or("campaign_save_history_mismatch")?;
-        if let crate::run::Reward::RegionalKey { id } = run.binding.contract.reward(item.item)? {
-            keys.receive(index as u64, &id)?;
+/// One read-only view of receipts applied to a particular native save.
+pub struct MissionAccess<'a> {
+    run: &'a Run,
+    keys: RegionalReceipts,
+    emblems: BTreeSet<String>,
+    story_clears: std::cell::OnceCell<usize>,
+}
+
+impl<'a> MissionAccess<'a> {
+    pub fn new(run: &'a Run, applied: &BTreeSet<usize>) -> Result<Self, &'static str> {
+        run.validate()?;
+        let mut keys = RegionalReceipts::default();
+        let mut emblems: BTreeSet<_> = run.binding.contract.starting_emblems.iter().cloned().collect();
+        for &index in applied {
+            let item = run.items.get(index).ok_or("campaign_save_history_mismatch")?;
+            match run.binding.contract.reward(item.item)? {
+                crate::run::Reward::RegionalKey { id } => { keys.receive(index as u64, &id)?; }
+                crate::run::Reward::Emblem { id } => { emblems.insert(id); }
+                _ => {}
+            }
         }
+        Ok(Self { run, keys, emblems, story_clears: Default::default() })
     }
-    Ok(keys.mission_unlocked(mission))
+
+    pub fn run(&self) -> &'a Run { self.run }
+
+    pub fn story_clears(&self) -> usize {
+        *self.story_clears.get_or_init(|| self.run.distinct_story_clears())
+    }
+
+    pub fn story_access(&self, mission: u8) -> bool {
+        (1..=25).contains(&mission) && self.keys.mission_unlocked(mission)
+            && crate::mission::supported(&self.run.binding.contract, mission)
+    }
+
+    pub fn paralogue_access(&self, route: &Paralogue) -> Result<bool, &'static str> {
+        let key_stage = crate::catalogue::catalogue().regional_keys.iter()
+            .find(|key| key.id.eq_ignore_ascii_case(&route.region))
+            .and_then(|key| route.key_copies.checked_sub(1).and_then(|stage| key.groups.get(stage)))
+            .and_then(|missions| missions.first()).copied().ok_or("campaign_paralogue_key_invalid")?;
+        Ok(self.keys.mission_unlocked(key_stage)
+            && self.story_clears() >= route.story_clears
+            && route.emblem.as_ref().is_none_or(|id| self.emblems.contains(id)))
+    }
+
+    pub fn final_progress(&self) -> Result<crate::goal::Progress, &'static str> {
+        let goal = self.run.binding.contract.goal.ok_or("Chapter 26 requires a matching final-battle campaign")?;
+        Ok(crate::goal::Progress { required: goal.story_threshold()?, current: self.story_clears() })
+    }
+}
+
+pub fn regional_entitlement(run: &Run, applied: &BTreeSet<usize>, mission: u8) -> Result<bool, &'static str> {
+    Ok(MissionAccess::new(run, applied)?.keys.mission_unlocked(mission))
 }
 
 pub fn access(run: &Run, applied: &BTreeSet<usize>, mission: u8) -> Result<bool, &'static str> {
-    Ok((1..=25).contains(&mission) && regional_entitlement(run, applied, mission)?
-        && crate::mission::supported(&run.binding.contract, mission))
+    Ok((1..=25).contains(&mission) && MissionAccess::new(run, applied)?.story_access(mission))
 }
 
 /// Early Firene recruitment paralogues share the Chapter 4 key stage.
@@ -110,17 +150,7 @@ pub fn recruitment_paralogue_access(
 }
 
 pub fn paralogue_access(run: &Run, applied: &BTreeSet<usize>, route: &Paralogue) -> Result<bool, &'static str> {
-    let key_stage = crate::catalogue::catalogue().regional_keys.iter()
-        .find(|key| key.id.eq_ignore_ascii_case(&route.region))
-        .and_then(|key| route.key_copies.checked_sub(1).and_then(|stage| key.groups.get(stage)))
-        .and_then(|missions| missions.first()).copied().ok_or("campaign_paralogue_key_invalid")?;
-    if !regional_entitlement(run, applied, key_stage)? || run.distinct_story_clears() < route.story_clears {
-        return Ok(false);
-    }
-    match &route.emblem {
-        Some(id) => Ok(run.ownership_indices(applied)?.emblems.contains(id)),
-        None => Ok(true),
-    }
+    MissionAccess::new(run, applied)?.paralogue_access(route)
 }
 
 pub fn chapter4_authored_ally(mission:u8,force:i32,pid:&str)->bool{mission==4&&force==2&&matches!(pid,"PID_セリーヌ"|"PID_ルイ"|"PID_クロエ")}

@@ -42,12 +42,17 @@ impl Goal {
     }
 
     pub fn final_battle_progress(self, run: &Run) -> Result<Progress> {
+        let required = self.story_threshold()?;
+        run.validate()?;
+        Ok(Progress { current: run.distinct_story_clears(), required })
+    }
+
+    pub(crate) fn story_threshold(self) -> Result<u8> {
         let Self::StoryClears { required } = self else {
             return Err("Chapter 26 is outside this campaign");
         };
         self.validate()?;
-        run.validate()?;
-        Ok(Progress { current: run.distinct_story_clears(), required })
+        Ok(required)
     }
 }
 

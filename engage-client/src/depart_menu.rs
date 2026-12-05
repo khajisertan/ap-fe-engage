@@ -44,7 +44,7 @@ fn cache_status(run:&Run,state:&SaveState,selected_group:Option<u8>){
   *total+=1;
   if !run.local_checks.contains(&location.code)&&!run.server_checks.contains(&location.code){*left+=1;}
  }
- let applied=state.applied_indices();
+ let view=engage_ap_campaign_core::locations::MissionAccess::new(run, &state.applied_indices());
  let mut mission_rows=std::collections::BTreeMap::new();
  let groups=GROUPS.iter().enumerate().map(|(group,(_,missions))|{
   let mut checks=CheckProgress::default();
@@ -55,7 +55,7 @@ fn cache_status(run:&Run,state:&SaveState,selected_group:Option<u8>){
    let mut accessible=false;
    let show_mission=selected_group==Some(group as u8);
    if show_mission || access.is_err() || (!checks.ready && left>0){
-    let status=if m<=3{Ok(())}else{crate::firene::launch_from_snapshot(m,run,&applied)};
+    let status=if m<=3{Ok(())}else{view.as_ref().map_err(|e|e.to_string()).and_then(|v|crate::firene::launch_from_snapshot(m,v))};
     accessible=status.is_ok();
     if show_mission{
      let mut mission_checks=CheckProgress::default();
@@ -97,10 +97,10 @@ fn access(m:u8)->Result<(),String>{
 }
 fn group_access(g:u8)->Result<(),String>{
  let (run,state)=crate::general_grants::mission_snapshot(false)?;
- let applied=state.applied_indices();
+ let view=engage_ap_campaign_core::locations::MissionAccess::new(&run, &state.applied_indices())?;
  let (_,missions)=GROUPS.get(g as usize).ok_or("Unknown mission group")?;
  crate::depart_policy::group_access(missions.iter().copied().filter(|m|supported(&run.binding.contract,*m)),
-     |mission| if mission<=3 { Ok(()) } else { crate::firene::launch_from_snapshot(mission,&run,&applied) })
+     |mission| if mission<=3 { Ok(()) } else { crate::firene::launch_from_snapshot(mission,&view) })
 }
 extern "C" fn row_attribute(row:BasicMenuItem,_:OptionalMethod)->BasicMenuItemAttribute{
  let locked=match decode(row){

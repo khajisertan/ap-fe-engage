@@ -302,6 +302,8 @@ class EngageWorld(World):
     def shortened_pool(self, locations):
         missions = {row['mission'] for row in locations}
         required = [6305001]
+        if self.link_partners():
+            required.append(self.item_name_to_id['EngageLink Ring'])
         required.extend(key['code'] for key in DELIVERY['regional_keys']
                         for chapters in key['groups'] if any(chapter in missions for chapter in chapters))
         trial_emblems = {row['emblem'] for row in TRIALS['paralogues'] if row['mission'] in missions}
@@ -347,7 +349,7 @@ class EngageWorld(World):
         if self.victory_chapter is not None:
             required = self.shortened_pool(locations)
         codes = build_pool(len(locations), required, self.random, DELIVERY, POLICY)
-        if self.link_partners():
+        if self.victory_chapter is None and self.link_partners():
             codes[codes.index(self.item_name_to_id[PRODUCTION_FILLER])] = self.item_name_to_id['EngageLink Ring']
         if self.options.start_with_time_crystal.value:
             codes.remove(6305001)
