@@ -1,6 +1,6 @@
 //! Read-only tracker snapshots and optional AP presentation cache.
 //! This module never grants items, sends checks, or requests paid hints.
-use std::{collections::{BTreeMap,BTreeSet},sync::{Mutex,OnceLock}};
+use std::{collections::{BTreeMap,BTreeSet},sync::{Arc,Mutex}};
 use serde::{Deserialize,Serialize};
 use serde_json::{Value,json};
 use engage_ap_campaign_core::run::{Binding,Run};
@@ -132,29 +132,34 @@ impl Metadata {
   }
  }
 }
-static CACHE:OnceLock<Mutex<Option<Metadata>>>=OnceLock::new();
+static CACHE: Mutex<Option<Arc<Metadata>>> = Mutex::new(None);
+// Serialize binding changes, cold loads and writes so an older packet cannot
+// overwrite a newer catalog on disk. Warm readers only take CACHE.
+static CACHE_UPDATE: Mutex<()> = Mutex::new(());
 static REVISION:std::sync::atomic::AtomicU64=std::sync::atomic::AtomicU64::new(1);
 /// Presentation invalidation only; never drives receipt/check authority.
 pub fn revision()->u64{REVISION.load(std::sync::atomic::Ordering::Acquire)}
-fn cache()->&'static Mutex<Option<Metadata>>{CACHE.get_or_init(||Mutex::new(None))}
 fn path(b:&Binding)->std::path::PathBuf{std::path::PathBuf::from(crate::worker::directory()).join("tracker-v1").join(format!("{}.json",b.id()))}
 fn read(b:&Binding)->Metadata{
  let loaded=std::fs::metadata(path(b)).ok().filter(|m|m.len()<=16*1024*1024).and_then(|_|std::fs::read(path(b)).ok()).and_then(|v|serde_json::from_slice::<Metadata>(&v).ok()).filter(|m|m.identity==b.key());
  loaded.unwrap_or_else(||Metadata{identity:b.key(),team:b.team,slot:b.slot,..Default::default()})
 }
-pub fn snapshot(b:&Binding)->Metadata{
- let mut c=cache().lock().unwrap();if c.as_ref().is_none_or(|m|m.identity!=b.key()){*c=Some(read(b));}c.as_ref().unwrap().clone()
+pub fn snapshot(b: &Binding) -> Arc<Metadata> {
+    let key = b.key();
+    let cached = || CACHE.lock().unwrap().as_ref().filter(|m| m.identity == key).cloned();
+    if let Some(view) = cached() { return view; }
+    let _update = CACHE_UPDATE.lock().unwrap();
+    if let Some(view) = cached() { return view; }
+    let view = Arc::new(read(b));
+    *CACHE.lock().unwrap() = Some(Arc::clone(&view));
+    view
 }
 /// Resolve one tooltip without cloning the entire tracker/name catalogue.
 pub fn carried_reward(b:&Binding,location:i64)->Option<CarriedReward>{
- let mut c=cache().lock().unwrap();
- if c.as_ref().is_none_or(|m|m.identity!=b.key()){*c=Some(read(b));}
- c.as_ref()?.carried_reward(b,location)
+ snapshot(b).carried_reward(b,location)
 }
 pub fn shop_reward(b:&Binding,location:i64)->Option<CarriedReward>{
- let mut c=cache().lock().ok()?;
- if c.as_ref().is_none_or(|m|m.identity!=b.key()){*c=Some(read(b));}
- c.as_ref()?.shop_reward(b,location)
+ snapshot(b).shop_reward(b,location)
 }
 pub fn carried_description(reward:Option<&CarriedReward>)->String{
  match reward{
@@ -163,9 +168,10 @@ pub fn carried_description(reward:Option<&CarriedReward>)->String{
  }
 }
 pub fn connected(b:&Binding,p:&Value)->Value{
+ let _update = CACHE_UPDATE.lock().unwrap();
  let mut m=read(b);m.hints_live=false;m.players(&p["players"]);
  if let Some(slots)=p["slot_info"].as_object(){for (slot,info) in slots{if let (Ok(slot),Some(game))=(slot.parse::<u32>(),info["game"].as_str()){m.games.insert(slot,clean(game));if let Some(name)=info["name"].as_str(){m.players.entry(slot).or_insert_with(||clean(name));}}}}
- let mut games:BTreeSet<_>=m.games.values().cloned().collect();let key=m.key();*cache().lock().unwrap()=Some(m);
+ let mut games:BTreeSet<_>=m.games.values().cloned().collect();let key=m.key();*CACHE.lock().unwrap()=Some(Arc::new(m));
  REVISION.fetch_add(1,std::sync::atomic::Ordering::Release);
  {let mut packets=vec![json!({"cmd":"SetNotify","keys":[key]}),json!({"cmd":"Get","keys":[key]})];
  if b.contract.shopsanity(){
@@ -178,9 +184,17 @@ pub fn connected(b:&Binding,p:&Value)->Value{
  for game in games{packets.push(json!({"cmd":"GetDataPackage","games":[game]}));}Value::Array(packets)}
 }
 pub fn observe(b:&Binding,p:&Value){
+ if !matches!(p["cmd"].as_str(),Some("LocationInfo"|"RoomUpdate"|"Retrieved"|"SetReply"|"DataPackage")){return;}
+ let _update = CACHE_UPDATE.lock().unwrap();
  if !crate::general_network::worker_is_current(){return;}
- let mut guard=cache().lock().unwrap();let Some(m)=guard.as_mut().filter(|m|m.identity==b.key())else{return};
- if !m.observe(p){return;}
+ let key = b.key();
+ let view = {
+  let mut guard = CACHE.lock().unwrap();
+  let Some(view) = guard.as_mut().filter(|view| view.identity == key) else { return };
+  if !Arc::make_mut(view).observe(p) { return; }
+  Arc::clone(view)
+ };
+ let m = view.as_ref();
  REVISION.fetch_add(1,std::sync::atomic::Ordering::Release);
  // Disposable presentation cache: corruption/missing files never block play.
  let file=path(b);if let Some(parent)=file.parent(){let _=std::fs::create_dir_all(parent);}

@@ -155,6 +155,8 @@ fn shop_scouts_reconnect_resolve_and_survive_an_offline_reload() {
     let scout = json!({"cmd":"LocationScouts","locations":codes,"create_as_hint":0});
     let requests = tracker::connected(&binding,&packet);
     assert!(requests.as_array().unwrap().contains(&scout));
+    let before_scout = tracker::snapshot(&binding);
+    assert!(std::sync::Arc::ptr_eq(&before_scout, &tracker::snapshot(&binding)));
     assert!(tracker::shop_reward(&binding,codes[0]).is_none());
     let reply = json!({"cmd":"LocationInfo","locations":[{"item":42,"location":codes[0],"player":2}]});
     tracker::observe(&binding,&reply);
@@ -163,6 +165,8 @@ fn shop_scouts_reconnect_resolve_and_survive_an_offline_reload() {
         "Fire Emblem Engage":{"item_name_to_id":{"Wrong game":42}},
         "Other Game":{"item_name_to_id":{"Hookshot":42}}}}}));
     let reward = CarriedReward{item:"Hookshot".into(),recipient:"Friend".into()};
+    assert!(before_scout.scouted.is_empty());
+    assert!(before_scout.shop_reward(&binding, codes[0]).is_none());
     assert_eq!(tracker::shop_reward(&binding,codes[0]),Some(reward.clone()));
     assert!(tracker::shop_reward(&binding,codes[1]).is_none());
     let mut other=binding.clone();other.seed.push('x');
