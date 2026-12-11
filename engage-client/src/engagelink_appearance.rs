@@ -524,6 +524,7 @@ fn appeared_from_beginning(actor: Character, method: OptionalMethod) -> bool {
         && linked_ranged_weapon(actor).is_some()
 }
 
+#[cfg(feature = "diagnostic-inspection")]
 #[skyline::hook(offset = 0x2bc56b0)]
 fn approach_available(companion: Character, arrival: f32, method: OptionalMethod) -> bool {
     let available = call_original!(companion, arrival, method);
@@ -537,5 +538,7 @@ fn approach_available(companion: Character, arrival: f32, method: OptionalMethod
 }
 
 pub(super) fn install() {
-    skyline::install_hooks!(setup, can_change_engage, load_map, ringless_map, setup_companion, combat_companion, companion_appearance, import_combat_companion, details_has_companion, details_companion, appeared_from_beginning, approach_available);
+    skyline::install_hooks!(setup, can_change_engage, load_map, ringless_map, setup_companion, combat_companion, companion_appearance, import_combat_companion, details_has_companion, details_companion, appeared_from_beginning);
+    #[cfg(feature = "diagnostic-inspection")]
+    skyline::install_hooks!(approach_available);
 }

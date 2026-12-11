@@ -319,17 +319,22 @@ fn link_details_move_cursor(help: HelpParamSetter, frame: GameObject, method: Op
     call_original!(help, frame, method);
 }
 
-const NAME_MARKER: &str = "APLinkPartnerHelp";
-
+// Name widgets are pooled. Give only the active partner the custom help
+// methods and restore the stock class when the panel switches units.
 pub(crate) fn prepare_partner_name(name: TextMeshProUGUI, group: GameObject, linked: bool) {
-    if name.is_null() { return; }
-    let frame = IComponentMethods::get_game_object(name);
+    use unity::ClassIdentity;
+    static PARTNER_HELP: std::sync::OnceLock<unity::Class> = std::sync::OnceLock::new();
+    if name.is_null() || (!linked && PARTNER_HELP.get().is_none()) { return; }
+    let help = IComponentMethods::get_game_object(name).get_component::<HelpItemGodName>();
+    if help.is_null() { return; }
     if linked {
-        if frame.get_component::<HelpItemGodName>().is_null() { return; }
-        container(frame, NAME_MARKER).set_active(true);
+        crate::menu_rows::bind::<HelpItemGodName, _>(help, &PARTNER_HELP, || [
+            (HelpItemGodName::is_valid_method_info(), unity::method_info!(link_details_name_valid, 0)),
+            (HelpItemGodName::set_contents_method_info(), unity::method_info!(link_details_name_help, 1)),
+        ]);
         if !group.is_null() { group.set_active(true); }
-    } else {
-        visible(frame, NAME_MARKER, false);
+    } else if PARTNER_HELP.get() == Some(&help.get_class()) {
+        help.rebind_class(HelpItemGodName::class());
     }
 }
 
@@ -530,34 +535,24 @@ fn link_details_item_help(help: HelpParamSetter, row: GameObject, item: UnitItem
     }
 }
 
-fn partner_frame(help: HelpItemGodName) -> bool {
-    child(help.get_game_object(), NAME_MARKER).is_some_and(|marker| marker.get_active_self())
-}
+extern "C" fn link_details_name_valid(_: HelpItemGodName, _: OptionalMethod) -> bool { true }
 
-#[skyline::hook(offset = 0x297d3b0)]
-fn link_details_name_valid(help: HelpItemGodName, method: OptionalMethod) -> bool {
-    partner_frame(help) || call_original!(help, method)
-}
-
-#[skyline::hook(offset = 0x297d500)]
-fn link_details_name_help(help: HelpItemGodName, setter: HelpParamSetter, method: OptionalMethod) {
-    if partner_frame(help) {
-        let unit = engage::app::unitpool::UnitPool::get_hero(false);
-        if let Some(text) = hud::with_link_partner(unit, |peer| {
-            let job = StructData_1::<JobData>::try_get(peer.job.as_str().into());
-            let mut text = format!("EngageLink partner: {}", peer.name);
-            if !job.is_null() && !job.get_name().is_null() {
-                let name = Mess::get(job.get_name());
-                if !name.is_null() { text.push_str(&format!("\n{}, Lv. {}", name.to_string(), peer.level)); }
-                if let Some(bonus) = bonus_preview(job) { text.push_str(&format!("\n{bonus}")); }
-            }
-            text
-        }) {
-            setter.set_fixed_text(help.get_game_object(), text.as_str());
-            return;
+extern "C" fn link_details_name_help(help: HelpItemGodName, setter: HelpParamSetter, _: OptionalMethod) {
+    let unit = engage::app::unitpool::UnitPool::get_hero(false);
+    if let Some(text) = hud::with_link_partner(unit, |peer| {
+        let job = StructData_1::<JobData>::try_get(peer.job.as_str().into());
+        let mut text = format!("EngageLink partner: {}", peer.name);
+        if !job.is_null() && !job.get_name().is_null() {
+            let name = Mess::get(job.get_name());
+            if !name.is_null() { text.push_str(&format!("\n{}, Lv. {}", name.to_string(), peer.level)); }
+            if let Some(bonus) = bonus_preview(job) { text.push_str(&format!("\n{bonus}")); }
         }
+        text
+    }) {
+        setter.set_fixed_text(help.get_game_object(), text.as_str());
+        return;
     }
-    call_original!(help, setter, method);
+    unsafe { HelpItemGodName::set_contents(help, setter) }
 }
 
 use engage::app::basicitemmenuitemcontent::{BasicItemMenuItemContent, IBasicItemMenuItemContent, IBasicItemMenuItemContentMethods};
@@ -604,4 +599,4 @@ fn loan_menu_disc(ctx: &mut skyline::hooks::InlineCtx) {
     }
 }
 
-pub(super) fn install() { skyline::install_hooks!(loan_menu_row, loan_menu_disc, link_details_item_help, link_details_name_valid, link_details_name_help, link_details_capability, link_details_fixed_text, link_details_emblem_amount, link_details_move_cursor); }
+pub(super) fn install() { skyline::install_hooks!(loan_menu_row, loan_menu_disc, link_details_item_help, link_details_capability, link_details_fixed_text, link_details_emblem_amount, link_details_move_cursor); }

@@ -1,4 +1,4 @@
-//! Preview-only commands. Each window is bound as a child of its originating menu.
+//! Partner commands, selection and activation for the native unit command menu.
 use super::*;
 #[path = "engagelink_hud.rs"]
 pub(super) mod hud;
@@ -19,7 +19,6 @@ use engage::app::{
     gameuserdata::{GameUserData, IGameUserDataMethods},
     gamevariable::IGameVariableMethods,
     jobdata::{IJobDataMethods, JobData},
-    mapbasicmenu::MapBasicMenu, basicmenucontent::BasicMenuContent,
     mapunitcommandmenu::{MapUnitCommandMenu, MapUnitCommandMenu_EngageActionBaseMenuItem,
         MapUnitCommandMenu_EngageLinkMenuItem, MapUnitCommandMenu_EngageStartMenuItem},
 };
@@ -407,6 +406,7 @@ fn animate_meter(unit: Unit, requested: i32, target: Unit, method: OptionalMetho
     }
 }
 
+#[cfg(feature = "diagnostic-inspection")]
 #[skyline::hook(offset = 0x1a1a740)]
 fn reset_meter(unit: Unit, method: OptionalMethod) {
     let before = tracked_ringless(unit).then(|| unit.get_engage_count());
@@ -492,43 +492,40 @@ fn hide_native_engage(entries: List_1<BasicMenuItem>) {
     }
 }
 
-#[skyline::hook(offset = 0x1f036a0)]
-fn partner_commands(menu: MapBasicMenu, entries: List_1<BasicMenuItem>, content: BasicMenuContent, method: OptionalMethod) {
-    if !menu.is_null() && !entries.is_null() && menu.try_cast::<MapUnitCommandMenu>().is_some() {
-        COMMAND_ROW.with(|key| key.set(0));
-        ROSTER.with(|rows| rows.borrow_mut().clear());
-        if let Some(peers) = actor().and_then(|_| partners()) {
-            if let Some(unit) = actor() {
-                METER_OWNER.with(|owner| owner.set(unit.as_instance().as_ptr() as usize));
-                worker::log("engagelink_command_meter", serde_json::json!({
-                    "emblem_equipped":has_equipped_emblem(unit), "charge":charge(unit), "unit_field":unit.get_engage_count(),
-                    "limit":unit.get_engage_count_limit(), "engaged":unit.is_engaging_2()
-                }));
+// Called for MapUnitCommandMenu before BasicMenu assigns row indices and parents.
+pub(crate) fn prepare_partner_commands(menu: BasicMenu, entries: List_1<BasicMenuItem>) {
+    COMMAND_ROW.with(|key| key.set(0));
+    ROSTER.with(|rows| rows.borrow_mut().clear());
+    if let Some(peers) = actor().and_then(|_| partners()) {
+        if let Some(unit) = actor() {
+            METER_OWNER.with(|owner| owner.set(unit.as_instance().as_ptr() as usize));
+            worker::log("engagelink_command_meter", serde_json::json!({
+                "emblem_equipped":has_equipped_emblem(unit), "charge":charge(unit), "unit_field":unit.get_engage_count(),
+                "limit":unit.get_engage_count_limit(), "engaged":unit.is_engaging_2()
+            }));
+        }
+        if !peers.is_empty() {
+            let mut peers = peers;
+            peers.sort_by_key(|peer| peer.slot);
+            ROSTER.with(|roster| roster.replace(peers));
+            if has_pending() || committed_link().is_some_and(|(_, turns)| turns > 0) {
+                loans::menus::prepare_commands(menu, entries);
+                hide_native_engage(entries);
             }
-            if !peers.is_empty() {
-                let mut peers = peers;
-                peers.sort_by_key(|peer| peer.slot);
-                ROSTER.with(|roster| roster.replace(peers));
-                if has_pending() || committed_link().is_some_and(|(_, turns)| turns > 0) {
-                    loans::menus::prepare_commands(menu.into(), entries);
-                    hide_native_engage(entries);
-                }
-                let row: BasicMenuItem = MapUnitCommandMenu_EngageStartMenuItem::new().into();
-                let class = row.override_class();
-                class.override_virtual_method("GetName", unity::method_info!(name,0));
-                class.override_virtual_method("GetCommandHelp", unity::method_info!(help,0));
-                class.override_virtual_method("BuildAttribute", unity::method_info!(attribute,0));
-                class.override_virtual_method("GetMapAttribute", unity::method_info!(attribute,0));
-                class.override_virtual_method("ACall", unity::method_info!(select,0));
-                COMMAND_ROW.with(|key|key.set(row.as_instance().as_ptr() as usize));
-                entries.insert(0, row);
-                if let Some(strike) = strike::command() {
-                    entries.insert(1, strike);
-                }
+            let row: BasicMenuItem = MapUnitCommandMenu_EngageStartMenuItem::new().into();
+            let class = row.override_class();
+            class.override_virtual_method("GetName", unity::method_info!(name,0));
+            class.override_virtual_method("GetCommandHelp", unity::method_info!(help,0));
+            class.override_virtual_method("BuildAttribute", unity::method_info!(attribute,0));
+            class.override_virtual_method("GetMapAttribute", unity::method_info!(attribute,0));
+            class.override_virtual_method("ACall", unity::method_info!(select,0));
+            COMMAND_ROW.with(|key|key.set(row.as_instance().as_ptr() as usize));
+            entries.insert(0, row);
+            if let Some(strike) = strike::command() {
+                entries.insert(1, strike);
             }
         }
     }
-    call_original!(menu, entries, content, method);
 }
 
 #[skyline::hook(offset = 0x1dbf2d0)]
@@ -851,4 +848,15 @@ fn partner_tick(seq: MapSequenceEngageConfirm, method: OptionalMethod) {
     }
 }
 
-pub(super) fn install() { strike::install(); loans::install(); appearance::install(); alear_hair::install(); hud::install(); skyline::install_hooks!(ringless_preview, partner_commands, partner_setup, partner_tick, unit_meter_limit, battle_meter_limit, state_meter_limit, battle_charge, animate_meter, reset_meter, decide_target, decide_stack, cancel_move); }
+pub(super) fn install() {
+    strike::install();
+    loans::install();
+    appearance::install();
+    alear_hair::install();
+    hud::install();
+    skyline::install_hooks!(ringless_preview, partner_setup, partner_tick, unit_meter_limit,
+        battle_meter_limit, state_meter_limit, battle_charge, animate_meter,
+        decide_target, decide_stack, cancel_move);
+    #[cfg(feature = "diagnostic-inspection")]
+    skyline::install_hooks!(reset_meter);
+}
