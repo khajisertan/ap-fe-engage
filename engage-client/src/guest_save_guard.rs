@@ -1,36 +1,47 @@
-//! Refuse the native battle Suspend action while guest recovery is unsafe.
-use engage::app::{basicmenu::BasicMenu_Result, basicmenuitem::BasicMenuItem_Attribute, hubmenu::HubMenu_SaveItem,
-    mapsystemmenu::MapSystemMenu_TemporarySaveItem};
+//! Guard battle Suspend and Somniel Save during recovery or uncertain delivery.
+use engage::app::{
+    basicmenu::BasicMenu_Result,
+    basicmenuitem::{BasicMenuItem, BasicMenuItem_Attribute},
+    hubmenu::HubMenu_SaveItem,
+    mapsystemmenu::MapSystemMenu_TemporarySaveItem,
+};
 use engage_ap_runtime::{campaign as ui, worker};
 use serde_json::json;
+use std::sync::atomic::{AtomicBool, Ordering};
 use unity::{Il2CppString, OptionalMethod};
-use std::sync::atomic::{AtomicBool,Ordering};
 
-static REPORTED:AtomicBool=AtomicBool::new(false);
+static REPORTED: AtomicBool = AtomicBool::new(false);
 fn loot_blocked() -> bool {
-    
-    { crate::loot_checks::recovery_blocked() }
-    
+    crate::loot_checks::recovery_blocked()
 }
 
-fn blocked(stage:&str)->bool {
-    let blocked=crate::guest_runtime::restore_blocked() || crate::guest_rewind::held() || loot_blocked()
+fn blocked(stage: &str) -> bool {
+    let blocked = crate::guest_runtime::restore_blocked()
+        || crate::guest_rewind::held()
+        || loot_blocked()
         || (!crate::lua_bridge::available() && crate::general_grants::blocks_missions());
-    if !blocked { REPORTED.store(false,Ordering::Release); }
-    else if !REPORTED.swap(true,Ordering::AcqRel) { worker::log("guest_suspend_blocked",json!({"stage":stage})); }
+    if !blocked {
+        REPORTED.store(false, Ordering::Release);
+    } else if !REPORTED.swap(true, Ordering::AcqRel) {
+        worker::log("guest_suspend_blocked", json!({"stage":stage}));
+    }
     blocked
 }
 
-#[skyline::hook(offset=(MapSystemMenu_TemporarySaveItem::get_map_attribute_method_info().method_ptr as usize)-unity::module_base())]
-fn attribute(this:MapSystemMenu_TemporarySaveItem,method:OptionalMethod)->BasicMenuItem_Attribute {
+extern "C" fn attribute(
+    this: MapSystemMenu_TemporarySaveItem,
+    _: OptionalMethod,
+) -> BasicMenuItem_Attribute {
     if blocked("menu_attribute") {
         return BasicMenuItem_Attribute::disable();
     }
-    call_original!(this,method)
+    unsafe { MapSystemMenu_TemporarySaveItem::get_map_attribute(this) }
 }
 
-#[skyline::hook(offset=(MapSystemMenu_TemporarySaveItem::a_call_method_info().method_ptr as usize)-unity::module_base())]
-fn activate(this:MapSystemMenu_TemporarySaveItem,method:OptionalMethod)->BasicMenu_Result {
+extern "C" fn activate(
+    this: MapSystemMenu_TemporarySaveItem,
+    _: OptionalMethod,
+) -> BasicMenu_Result {
     if blocked("menu_activate") {
         ui::delivery_blocked(if !crate::lua_bridge::available() {
             crate::lua_bridge_policy::UNAVAILABLE
@@ -41,11 +52,10 @@ fn activate(this:MapSystemMenu_TemporarySaveItem,method:OptionalMethod)->BasicMe
         });
         return BasicMenu_Result::se_miss();
     }
-    call_original!(this,method)
+    unsafe { MapSystemMenu_TemporarySaveItem::a_call(this) }
 }
 
-#[skyline::hook(offset=(MapSystemMenu_TemporarySaveItem::get_help_text_method_info().method_ptr as usize)-unity::module_base())]
-fn help(this:MapSystemMenu_TemporarySaveItem,method:OptionalMethod)->Il2CppString {
+extern "C" fn help(this: MapSystemMenu_TemporarySaveItem, _: OptionalMethod) -> Il2CppString {
     if !crate::lua_bridge::available() && crate::general_grants::blocks_missions() {
         return crate::lua_bridge_policy::UNAVAILABLE.into();
     }
@@ -55,30 +65,73 @@ fn help(this:MapSystemMenu_TemporarySaveItem,method:OptionalMethod)->Il2CppStrin
     if crate::guest_runtime::restore_blocked() || crate::guest_rewind::held() {
         return "Saving is blocked until guest recovery completes. Load a clean checkpoint without saving.".into();
     }
-    call_original!(this,method)
+    unsafe { MapSystemMenu_TemporarySaveItem::get_help_text(this) }
 }
 
-const DELIVERY_HELP: &str = "AP item delivery is uncertain. Close the game and load a save from before delivery.";
+const DELIVERY_HELP: &str =
+    "AP item delivery is uncertain. Close the game and load a save from before delivery.";
 
-#[skyline::hook(offset=(HubMenu_SaveItem::build_attribute_method_info().method_ptr as usize)-unity::module_base())]
-fn hub_save_attribute(this:HubMenu_SaveItem,method:OptionalMethod)->BasicMenuItem_Attribute {
-    if crate::general_grants::delivery_save_blocked() { return BasicMenuItem_Attribute::disable(); }
-    call_original!(this,method)
+extern "C" fn hub_save_attribute(
+    this: HubMenu_SaveItem,
+    _: OptionalMethod,
+) -> BasicMenuItem_Attribute {
+    if crate::general_grants::delivery_save_blocked() {
+        return BasicMenuItem_Attribute::disable();
+    }
+    unsafe { HubMenu_SaveItem::build_attribute(this) }
 }
 
-#[skyline::hook(offset=(HubMenu_SaveItem::a_call_method_info().method_ptr as usize)-unity::module_base())]
-fn hub_save_activate(this:HubMenu_SaveItem,method:OptionalMethod)->BasicMenu_Result {
+extern "C" fn hub_save_activate(this: HubMenu_SaveItem, _: OptionalMethod) -> BasicMenu_Result {
     if crate::general_grants::delivery_save_blocked() {
         ui::delivery_blocked(DELIVERY_HELP);
         return BasicMenu_Result::se_miss();
     }
-    call_original!(this,method)
+    unsafe { HubMenu_SaveItem::a_call(this) }
 }
 
-#[skyline::hook(offset=(HubMenu_SaveItem::get_help_text_method_info().method_ptr as usize)-unity::module_base())]
-fn hub_save_help(this:HubMenu_SaveItem,method:OptionalMethod)->Il2CppString {
-    if crate::general_grants::delivery_save_blocked() { return DELIVERY_HELP.into(); }
-    call_original!(this,method)
+extern "C" fn hub_save_help(this: HubMenu_SaveItem, _: OptionalMethod) -> Il2CppString {
+    if crate::general_grants::delivery_save_blocked() {
+        return DELIVERY_HELP.into();
+    }
+    unsafe { HubMenu_SaveItem::get_help_text(this) }
 }
 
-pub fn install(){skyline::install_hooks!(attribute,activate,help,hub_save_attribute,hub_save_activate,hub_save_help);}
+pub(crate) fn bind_suspend(row: BasicMenuItem) {
+    static SUSPEND: std::sync::OnceLock<unity::Class> = std::sync::OnceLock::new();
+    crate::menu_rows::bind::<MapSystemMenu_TemporarySaveItem, _>(row, &SUSPEND, || {
+        [
+            (
+                MapSystemMenu_TemporarySaveItem::get_map_attribute_method_info(),
+                unity::method_info!(attribute, 0),
+            ),
+            (
+                MapSystemMenu_TemporarySaveItem::get_help_text_method_info(),
+                unity::method_info!(help, 0),
+            ),
+            (
+                MapSystemMenu_TemporarySaveItem::a_call_method_info(),
+                unity::method_info!(activate, 0),
+            ),
+        ]
+    });
+}
+
+pub(crate) fn bind_save(row: BasicMenuItem) {
+    static SAVE: std::sync::OnceLock<unity::Class> = std::sync::OnceLock::new();
+    crate::menu_rows::bind::<HubMenu_SaveItem, _>(row, &SAVE, || {
+        [
+            (
+                HubMenu_SaveItem::build_attribute_method_info(),
+                unity::method_info!(hub_save_attribute, 0),
+            ),
+            (
+                HubMenu_SaveItem::get_help_text_method_info(),
+                unity::method_info!(hub_save_help, 0),
+            ),
+            (
+                HubMenu_SaveItem::a_call_method_info(),
+                unity::method_info!(hub_save_activate, 0),
+            ),
+        ]
+    });
+}

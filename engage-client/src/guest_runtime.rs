@@ -34,6 +34,7 @@ mod native{
  static ACTIVE:AtomicBool=AtomicBool::new(false);
  static BLOCKED:AtomicBool=AtomicBool::new(false);
  static ATTEMPT_BLOCKED:AtomicBool=AtomicBool::new(false);
+ static TRADE_UI_READY:AtomicBool=AtomicBool::new(false);
  static TRANSFER_GUARDS_READY:AtomicBool=AtomicBool::new(false);
  
  static INDICATOR_IDENTITIES:std::sync::Mutex<Vec<(String,String)>>=std::sync::Mutex::new(Vec::new());
@@ -789,47 +790,63 @@ mod native{
  
  fn guest_trade_pair(from:Unit,to:Unit)->bool{active()&&(guest_unit(from)||guest_unit(to))}
  
+ pub(crate) fn bind_commands(row: engage::app::basicmenuitem::BasicMenuItem) {
+     static CONVOY: std::sync::OnceLock<unity::Class> = std::sync::OnceLock::new();
+     crate::menu_rows::bind::<MapUnitCommandMenu_TransporterMenuItem, _>(row, &CONVOY, || [
+         (MapUnitCommandMenu_TransporterMenuItem::get_map_attribute_method_info(), unity::method_info!(guest_convoy_attribute, 0)),
+         (MapUnitCommandMenu_TransporterMenuItem::get_command_help_method_info(), unity::method_info!(guest_convoy_help, 0)),
+         (MapUnitCommandMenu_TransporterMenuItem::a_call_method_info(), unity::method_info!(guest_convoy_call, 0)),
+     ]);
+     if TRADE_UI_READY.load(Ordering::Acquire) {
+         static TRADE: std::sync::OnceLock<unity::Class> = std::sync::OnceLock::new();
+         crate::menu_rows::bind::<MapUnitCommandMenu_TradeMenuItem, _>(row, &TRADE, || [
+             (MapUnitCommandMenu_TradeMenuItem::get_map_attribute_method_info(), unity::method_info!(order_trade_attribute, 0)),
+             (MapUnitCommandMenu_TradeMenuItem::get_command_help_method_info(), unity::method_info!(order_trade_help, 0)),
+             (MapUnitCommandMenu_TradeMenuItem::a_call_method_info(), unity::method_info!(order_trade_call, 0)),
+         ]);
+     }
+ }
+
  fn selected_guest()->bool{
   if !active(){return false;}let mind=MapMind::get_instance();!mind.is_null()&&guest_unit(mind.get_unit())
  }
  
- #[skyline::hook(offset=(MapUnitCommandMenu_TransporterMenuItem::get_map_attribute_method_info().method_ptr as usize)-unity::module_base())]
- fn guest_convoy_attribute(this:MapUnitCommandMenu_TransporterMenuItem,method:OptionalMethod)->BasicMenuItem_Attribute{
-  let native=call_original!(this,method);
+ extern "C" fn guest_convoy_attribute(this: MapUnitCommandMenu_TransporterMenuItem, _: OptionalMethod) -> BasicMenuItem_Attribute {
+  let native=unsafe { MapUnitCommandMenu_TransporterMenuItem::get_map_attribute(this) };
   if native.value==BasicMenuItem_Attribute::enable().value && selected_guest(){return BasicMenuItem_Attribute::disable();}
   native
  }
 
- #[skyline::hook(offset=(MapUnitCommandMenu_TransporterMenuItem::get_command_help_method_info().method_ptr as usize)-unity::module_base())]
- fn guest_convoy_help(this:MapUnitCommandMenu_TransporterMenuItem,method:OptionalMethod)->unity::Il2CppString{
+ extern "C" fn guest_convoy_help(this: MapUnitCommandMenu_TransporterMenuItem, _: OptionalMethod) -> unity::Il2CppString {
   if selected_guest(){return "Guests cannot use the convoy.".into();}
-  call_original!(this,method)
+  unsafe { MapUnitCommandMenu_TransporterMenuItem::get_command_help(this) }
  }
 
- #[skyline::hook(offset=(MapUnitCommandMenu_TransporterMenuItem::a_call_method_info().method_ptr as usize)-unity::module_base())]
- fn guest_convoy_call(this:MapUnitCommandMenu_TransporterMenuItem,method:OptionalMethod)->BasicMenu_Result{
+ extern "C" fn guest_convoy_call(this: MapUnitCommandMenu_TransporterMenuItem, _: OptionalMethod) -> BasicMenu_Result {
   if selected_guest(){return BasicMenu_Result::se_miss();}
-  call_original!(this,method)
+  unsafe { MapUnitCommandMenu_TransporterMenuItem::a_call(this) }
  }
 
- #[skyline::hook(offset=0x1e519f0)]
- fn order_trade_attribute(this:MapUnitCommandMenu_TradeMenuItem,method:OptionalMethod)->BasicMenuItem_Attribute{
-  if selected_guest(){return BasicMenuItem_Attribute::disable();}call_original!(this,method)
+ extern "C" fn order_trade_attribute(this: MapUnitCommandMenu_TradeMenuItem, _: OptionalMethod) -> BasicMenuItem_Attribute {
+  if selected_guest() { return BasicMenuItem_Attribute::disable(); }
+  unsafe { MapUnitCommandMenu_TradeMenuItem::get_map_attribute(this) }
  }
  
- #[skyline::hook(offset=(MapUnitCommandMenu_TradeMenuItem::get_command_help_method_info().method_ptr as usize)-unity::module_base())]
- fn order_trade_help(this:MapUnitCommandMenu_TradeMenuItem,method:OptionalMethod)->unity::Il2CppString{
+ extern "C" fn order_trade_help(this: MapUnitCommandMenu_TradeMenuItem, _: OptionalMethod) -> unity::Il2CppString {
   if selected_guest(){return "Guests cannot trade equipment.".into();}
-  let native=call_original!(this,method);
+  let native=unsafe { MapUnitCommandMenu_TradeMenuItem::get_command_help(this) };
   if active()&&INDICATOR_IDENTITIES.try_lock().is_ok_and(|ids|!ids.is_empty()){
    return format!("{}\nGuests cannot trade equipment.",native.to_string()).into();
   }
   native
  }
 
- #[skyline::hook(offset=0x1e51b20)]
- fn order_trade_call(this:MapUnitCommandMenu_TradeMenuItem,method:OptionalMethod)->BasicMenu_Result{
-  if selected_guest(){worker::log("guest_trade_selection_blocked",json!({"path":"MapUnitCommandMenu.TradeMenuItem.ACall"}));return BasicMenu_Result::se_miss();}call_original!(this,method)
+ extern "C" fn order_trade_call(this: MapUnitCommandMenu_TradeMenuItem, _: OptionalMethod) -> BasicMenu_Result {
+  if selected_guest() {
+   worker::log("guest_trade_selection_blocked",json!({"path":"MapUnitCommandMenu.TradeMenuItem.ACall"}));
+   return BasicMenu_Result::se_miss();
+  }
+  unsafe { MapUnitCommandMenu_TradeMenuItem::a_call(this) }
  }
  
  #[skyline::hook(offset=0x24f0990)]
@@ -1043,7 +1060,6 @@ mod native{
  }
  
  pub fn install(){
-  crate::guest_save_guard::install();
   crate::guest_rewind::install();
 
   crate::guest_indicators::install();
@@ -1053,7 +1069,6 @@ mod native{
   {
    
    skyline::install_hooks!(set_god_unit,restart_data_load,restart_set_target);
-   skyline::install_hooks!(guest_convoy_attribute,guest_convoy_help,guest_convoy_call);
    if TradeMenuItem::trade_method_info().method_ptr as usize==unity::module_base()+0x229d500&&SortieSequenceTrade::item_trade_method_info().method_ptr as usize==unity::module_base()+0x1ff6220&&SortieSequenceTrade::item_swap_method_info().method_ptr as usize==unity::module_base()+0x1ff5bf0&&ItemGainSequence::create_bind_3_method_info().method_ptr as usize==unity::module_base()+0x203ee80{
     skyline::install_hooks!(battle_trade,inventory_trade,inventory_swap);loot::install();TRANSFER_GUARDS_READY.store(true,Ordering::Release);
     worker::log("guest_transfer_guards_ready",json!({"ordinary_trades_enabled":true,"paths":["TradeMenuItem.Trade","SortieSequenceTrade.ItemTrade","SortieSequenceTrade.ItemSwap"]}));
@@ -1067,7 +1082,8 @@ mod native{
     (TradeMenuItem::select_first_item_method_info().method_ptr as usize,0x229db10),
    ];
    if ui_methods.iter().all(|(actual,offset)|*actual==unity::module_base()+offset){
-    skyline::install_hooks!(trade_targets,order_trade_help,order_trade_attribute,order_trade_call,inventory_trade_attribute,battle_trade_attribute,battle_trade_first);
+    skyline::install_hooks!(trade_targets,inventory_trade_attribute,battle_trade_attribute,battle_trade_first);
+    TRADE_UI_READY.store(true,Ordering::Release);
     worker::log("guest_trade_ui_guards_ready",json!({"guest_order_trade":"disabled","guest_inventory_rows":"disabled","ordinary_pair":"native"}));
    }else{worker::log("guest_trade_ui_guards_skipped",json!({"reason":"Method pointer differs; transfer mutation guards retained","methods":ui_methods.iter().map(|(actual,offset)|json!({"expected":offset,"actual_offset":actual.saturating_sub(unity::module_base())})).collect::<Vec<_>>()}));}
    let actual=MapRestartMenu_ConfirmRestartItemYes::a_call_method_info().method_ptr as usize;

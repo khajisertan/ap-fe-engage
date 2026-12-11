@@ -479,6 +479,17 @@ fn sortie_ancestor(mut proc: ProcInst) -> Option<ProcInst> {
     None
 }
 
+pub(crate) fn bind_retreat(row: BasicMenuItem) {
+    if !READY.load(Ordering::Relaxed) { return; }
+    static RETREAT: std::sync::OnceLock<unity::Class> = std::sync::OnceLock::new();
+    crate::menu_rows::bind::<SortieTopMenu_BackMenuItem, _>(row, &RETREAT, || [
+        (SortieTopMenu_BackMenuItem::get_name_method_info(), unity::method_info!(prep_name, 0)),
+        (SortieTopMenu_BackMenuItem::get_help_text_method_info(), unity::method_info!(prep_help, 0)),
+        (SortieTopMenu_BackMenuItem::get_map_attribute_method_info(), unity::method_info!(prep_attribute, 0)),
+        (SortieTopMenu_BackMenuItem::a_call_method_info(), unity::method_info!(prep_back, 0)),
+    ]);
+}
+
 fn prep_parent(item: SortieTopMenu_BackMenuItem) -> Option<ProcInst> {
     let row: BasicMenuItem = unsafe { item.cast() };
     let parent: ProcInst = row.get_menu().into();
@@ -504,30 +515,26 @@ fn prep_shortcut_dialog(parent: ProcInst, method: OptionalMethod) {
     call_original!(parent, method)
 }
 
-#[skyline::hook(offset=(SortieTopMenu_BackMenuItem::get_name_method_info().method_ptr as usize)-unity::module_base())]
-fn prep_name(item: SortieTopMenu_BackMenuItem, method: OptionalMethod) -> unity::Il2CppString {
+extern "C" fn prep_name(item: SortieTopMenu_BackMenuItem, _: OptionalMethod) -> unity::Il2CppString {
     if prep_parent(item).is_some() { return "Retreat".into(); }
-    call_original!(item, method)
+    unsafe { SortieTopMenu_BackMenuItem::get_name(item) }
 }
-#[skyline::hook(offset=(SortieTopMenu_BackMenuItem::get_help_text_method_info().method_ptr as usize)-unity::module_base())]
-fn prep_help(item: SortieTopMenu_BackMenuItem, method: OptionalMethod) -> unity::Il2CppString {
+extern "C" fn prep_help(item: SortieTopMenu_BackMenuItem, _: OptionalMethod) -> unity::Il2CppString {
     if prep_parent(item).is_some() { return "End this attempt and return to the Somniel.".into(); }
-    call_original!(item, method)
+    unsafe { SortieTopMenu_BackMenuItem::get_help_text(item) }
 }
-#[skyline::hook(offset=(SortieTopMenu_BackMenuItem::get_map_attribute_method_info().method_ptr as usize)-unity::module_base())]
-fn prep_attribute(item: SortieTopMenu_BackMenuItem, method: OptionalMethod) -> engage::app::basicmenuitem::BasicMenuItem_Attribute {
+extern "C" fn prep_attribute(item: SortieTopMenu_BackMenuItem, _: OptionalMethod) -> engage::app::basicmenuitem::BasicMenuItem_Attribute {
     use engage::app::basicmenuitem::BasicMenuItem_Attribute;
     if prep_parent(item).is_some() {
         return if available(Cause::PreparationRetreat).is_some() { BasicMenuItem_Attribute::enable() } else { BasicMenuItem_Attribute::disable() };
     }
-    call_original!(item, method)
+    unsafe { SortieTopMenu_BackMenuItem::get_map_attribute(item) }
 }
-#[skyline::hook(offset=(SortieTopMenu_BackMenuItem::a_call_method_info().method_ptr as usize)-unity::module_base())]
-fn prep_back(item: SortieTopMenu_BackMenuItem, method: OptionalMethod) -> BasicMenu_Result {
+extern "C" fn prep_back(item: SortieTopMenu_BackMenuItem, _: OptionalMethod) -> BasicMenu_Result {
     if let Some(parent) = prep_parent(item) {
         return if open_retreat_dialog(parent, Cause::PreparationRetreat) { BasicMenu_Result::se_decide() } else { BasicMenu_Result::se_miss() };
     }
-    call_original!(item, method)
+    unsafe { SortieTopMenu_BackMenuItem::a_call(item) }
 }
 
 pub fn install() {
@@ -546,7 +553,7 @@ pub fn install() {
         worker::log("ph11_hub_exit_hooks_unavailable", json!({}));
         return;
     }
-    skyline::install_hooks!(restart_menu, dialog_ctor, defeat_return_after_restart_load, map_end, prep_name, prep_help, prep_attribute, prep_back, prep_shortcut_dialog);
+    skyline::install_hooks!(restart_menu, dialog_ctor, defeat_return_after_restart_load, map_end, prep_shortcut_dialog);
     READY.store(true, Ordering::Relaxed);
     worker::log("ph11_hub_exit_hooks_ready", json!({}));
 }

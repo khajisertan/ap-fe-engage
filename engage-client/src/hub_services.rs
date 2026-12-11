@@ -65,6 +65,7 @@ mod native{
   #[cfg(feature="loot-checks")]
   crate::pending_menu::insert_entry(this,items);
   crate::depart_menu::prepare_menu(this,items);
+  crate::menu_rows::prepare(this,items);
   call_original!(this,items,content,method);
   crate::depart_menu::constructed(this);
  }

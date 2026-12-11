@@ -32,6 +32,7 @@ mod completion_loot_fixture;
 mod completion_loot_policy;
 
 mod guest_save_guard;
+mod menu_rows;
 
 mod retry_capture_gate;
 
