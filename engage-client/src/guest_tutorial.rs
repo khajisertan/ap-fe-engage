@@ -2,7 +2,6 @@
 use engage::app::{
     gameuserdata::{GameUserData, IGameUserDataMethods},
     gamevariable::IGameVariableMethods,
-    pad::Pad,
     procinst::IProcInstMethods,
     scriptutil::ScriptUtil,
     singletonclass_1::ISingletonClass_1Methods,
@@ -10,7 +9,6 @@ use engage::app::{
     tutorialsequence::{ITutorialSequence, TutorialSequence},
 };
 use engage::moon_sharp::interpreter::dynvalue::DynValue;
-use engage::nn::hid::npadbutton::NpadButton;
 use engage::root::wdwtutoriallocatorroot::{IWdwTutorialLocatorRoot, IWdwTutorialLocatorRootMethods, WdwTutorialLocatorRoot};
 
 use engage::root::{
@@ -277,9 +275,8 @@ fn tutorial_tick(this: TutorialSequence, method: OptionalMethod) {
 #[skyline::hook(offset = 0x1a00da0)]
 fn tutorial_close(this: TutorialSequence, method: OptionalMethod) -> bool {
     let closes = call_original!(this, method);
-    if closes && is_guest_tutorial(this.m_tutorial_id())
-        && this.m_page() == PAGES.len() as i32 - 1 && Pad::is_trigger(NpadButton::a())
-    {
+    // The native close check accepts + on either page and A on the final page.
+    if closes && is_guest_tutorial(this.m_tutorial_id()) {
         acknowledge();
     }
     closes
