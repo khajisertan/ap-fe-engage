@@ -14,6 +14,7 @@ compile_error!("Partial prototype builds are retired; use release-profile or a r
 ))]
 compile_error!("Select only one diagnostic fixture; combined mutation controls are unsupported.");
 mod hub_services;
+mod dragonstone_stock;
 mod dragon_form;
 mod dragon_form_policy;
 mod engagelink_preview;

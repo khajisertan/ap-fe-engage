@@ -1,5 +1,7 @@
 //! Production hub services, gated by the installation marker.
 
+mod armory;
+
 mod native{
  use engage::app::{basicmenu::{BasicMenu,IBasicMenu,IBasicMenuMethods},basicmenuitem::{BasicMenuItem,BasicMenuItem_Attribute},
   hubmenu::{HubMenu,HubMenu_InventoryItem,HubMenu_GodItem},hubfacilitydata::{HubFacilityData,IHubFacilityDataMethods},
@@ -194,8 +196,14 @@ mod native{
  }
  #[skyline::hook(offset=0x21cb5f0)]
  fn weapon_stock(method:OptionalMethod)->Array<ShopContent>{
-  let _scope=StockScope::enter(if active(){2}else{0});let result=call_original!(method);
-  if active(){log("hub_shop_content_ready",serde_json::json!({"shop":"weapon","rows":if result.is_null(){0}else{result.len()},"native_stock_accounting":true}));}result
+  let enabled=active();
+  let result={
+   let _scope=StockScope::enter(if enabled{2}else{0});
+   call_original!(method)
+  };
+  if !enabled||result.is_null()||!active(){return result;}
+  let result=super::armory::extend(result);
+  log("hub_shop_content_ready",serde_json::json!({"shop":"weapon","rows":result.len(),"native_stock_accounting":true}));result
  }
  #[skyline::hook(offset=0x21ae400)]
  fn stock_condition(conditions:Il2CppString,method:OptionalMethod)->bool{
