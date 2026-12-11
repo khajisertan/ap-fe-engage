@@ -23,9 +23,31 @@ pub fn changes(before: [Slot; 8], current: [Slot; 8]) -> Result<[Option<Slot>; 8
     Ok(changes)
 }
 
+pub fn verify(before: [Slot; 8], restored: [Slot; 8]) -> Result<(), &'static str> {
+    if before != restored {
+        return Err("EngageLink inventory did not match the canceled rewind preview");
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{changes, Slot::*};
+    use super::{changes, verify, Slot::*};
+
+    #[test]
+    fn restoration_requires_exact_loan_slots_tags_and_equipment() {
+        let loan = Loan { flags: 21, equipped: true };
+        let before = [Other, Stock, Stock, Other, loan, Other, Other, Other];
+        assert_eq!(verify(before, before), Ok(()));
+        let mut actual = before;
+        actual.swap(1, 4);
+        assert!(verify(before, actual).is_err());
+        for mismatch in [Stock, Loan { flags: 21, equipped: false }, Loan { flags: 45, equipped: true }] {
+            actual = before;
+            actual[4] = mismatch;
+            assert!(verify(before, actual).is_err());
+        }
+    }
 
     #[test]
     fn cancelled_preview_uses_the_previews_slot_even_if_an_earlier_slot_is_free() {

@@ -583,7 +583,9 @@ impl RewindLoans {
         // Use the normal tagged-slot loader, including loans outside the
         // first three deployment entries and the original reserve positions.
         sync(unit);
-        Ok(())
+        // Sync can return early or pick a fallback slot. Check the resulting
+        // inventory even on maps without a guest party snapshot.
+        rewind_layout::verify(self.slots, rewind_layout(unit))
     }
 }
 

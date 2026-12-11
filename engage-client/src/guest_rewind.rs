@@ -1,4 +1,4 @@
-//! Chapter 3 rewind reconciliation; optional controls and deep traces are diagnostic-only.
+//! Reconcile guest waves on supported maps and active EngageLink loans on any map.
 
 #[path = "rewind_mission_checks.rs"]
 mod mission_checks;
@@ -21,20 +21,35 @@ mod native {
  static GUESTS:Mutex<Vec<GuestPin>>=Mutex::new(Vec::new());
  static SETTLE:std::sync::atomic::AtomicU8=std::sync::atomic::AtomicU8::new(0);
  
- static PREVIEW:AtomicBool=AtomicBool::new(false);
- static PENDING:AtomicBool=AtomicBool::new(false);
+ static GUEST_PREVIEW:AtomicBool=AtomicBool::new(false);
  static FAILED:AtomicBool=AtomicBool::new(false);
  static PROTECTED:Mutex<Option<Vec<Option<String>>>>=Mutex::new(None);
- struct PartySnapshot {
-  owned: serde_json::Value,
+ static OWNED:Mutex<Option<serde_json::Value>>=Mutex::new(None);
+ static WAVE_PIN:Mutex<Option<Option<engage_ap_campaign_core::guests::Journal>>>=Mutex::new(None);
+ #[derive(Clone, Copy, PartialEq, Eq)]
+ enum Outcome { Cancel, Confirm }
+ impl Outcome {
+  fn name(self)->&'static str { match self { Self::Cancel=>"cancel", Self::Confirm=>"confirm" } }
+ }
+ // A loan-only preview must hold campaign updates without running guest hooks.
+ struct Preview {
+  outcome: Option<Outcome>,
   #[cfg(not(feature = "engagelink-preview-fixture"))]
   loans: Option<crate::engagelink_preview::RewindLoans>,
  }
- static OWNED:Mutex<Option<PartySnapshot>>=Mutex::new(None);
- static WAVE_PIN:Mutex<Option<Option<engage_ap_campaign_core::guests::Journal>>>=Mutex::new(None);
- static BOUNDARY:Mutex<&'static str>=Mutex::new("none");
- pub fn reset(){PREVIEW.store(false,Ordering::Release);PENDING.store(false,Ordering::Release);FAILED.store(false,Ordering::Release);*WAVE_PIN.lock().unwrap()=None;*PROTECTED.lock().unwrap()=None;RESERVES.lock().unwrap().clear();*OWNED.lock().unwrap()=None;GUESTS.lock().unwrap().clear();SETTLE.store(0,Ordering::Release);}
- pub fn held()->bool{PREVIEW.load(Ordering::Acquire)||PENDING.load(Ordering::Acquire)||FAILED.load(Ordering::Acquire)}
+ static PREVIEW: Mutex<Option<Preview>> = Mutex::new(None);
+ fn clear_preview(){
+  *PREVIEW.lock().unwrap()=None;
+  GUEST_PREVIEW.store(false,Ordering::Release);
+  *WAVE_PIN.lock().unwrap()=None;
+  *PROTECTED.lock().unwrap()=None;
+  RESERVES.lock().unwrap().clear();
+  *OWNED.lock().unwrap()=None;
+  GUESTS.lock().unwrap().clear();
+  SETTLE.store(0,Ordering::Release);
+ }
+ pub fn reset(){clear_preview();FAILED.store(false,Ordering::Release);}
+ pub fn held()->bool{FAILED.load(Ordering::Acquire)||PREVIEW.lock().unwrap().is_some()}
  fn relevant()->bool{crate::native_toasts::gamedata_ready()&&crate::missions::enabled()&&crate::guest_runtime::supported_mission()}
  fn protected()->Result<Vec<Option<String>>,String>{
   let u=GameUserData::get_instance();if u.is_null()||u.get_variable().is_null(){return Err("Rewind AP variables unavailable".into());}let vars=u.get_variable();
@@ -173,7 +188,7 @@ mod native {
  }
  #[skyline::hook(offset=0x270a870)]
  fn deserialize_latest(this:MapHistory_Rewind,method:OptionalMethod){
-  let scoped=PREVIEW.load(Ordering::Acquire);if scoped&&!FAILED.load(Ordering::Acquire){if let Err(e)=preserve_reserve_ids("before_latest").and_then(|_|guest_visibility(false)){fail(&e);}}
+  let scoped=GUEST_PREVIEW.load(Ordering::Acquire);if scoped&&!FAILED.load(Ordering::Acquire){if let Err(e)=preserve_reserve_ids("before_latest").and_then(|_|guest_visibility(false)){fail(&e);}}
   call_original!(this,method);
   
  }
@@ -183,17 +198,27 @@ mod native {
  
  #[skyline::hook(offset=0x1de0840)]
  fn preview_setup(method:OptionalMethod){
-  let scoped=relevant();if scoped{
-   PREVIEW.store(true,Ordering::Release);
+  let scoped=relevant();
+  #[cfg(not(feature = "engagelink-preview-fixture"))]
+  let loans=if crate::native_toasts::gamedata_ready() {
+   crate::engagelink_preview::RewindLoans::capture()
+  } else { None };
+  #[cfg(not(feature = "engagelink-preview-fixture"))]
+  let tracked=scoped||loans.is_some();
+  #[cfg(feature = "engagelink-preview-fixture")]
+  let tracked=scoped;
+  *PREVIEW.lock().unwrap()=tracked.then_some(Preview {
+   outcome: None,
+   #[cfg(not(feature = "engagelink-preview-fixture"))]
+   loans,
+  });
+  GUEST_PREVIEW.store(scoped,Ordering::Release);
+  if scoped{
    if let Err(e)=crate::guest_runtime::rewind_validate_owned(){fail(&e);}
    match crate::guest_runtime::rewind_journal(){Ok(value)=>*WAVE_PIN.lock().unwrap()=Some(value),Err(e)=>fail(&e)}
    if let Err(e)=pin_reserves().and_then(|_|pin_guests()){fail(&e);}
    match crate::guest_runtime::rewind_owned_snapshot(){
-    Ok(owned)=>*OWNED.lock().unwrap()=Some(PartySnapshot {
-     owned,
-     #[cfg(not(feature = "engagelink-preview-fixture"))]
-     loans: crate::engagelink_preview::RewindLoans::capture(),
-    }),
+    Ok(owned)=>*OWNED.lock().unwrap()=Some(owned),
     Err(e)=>fail(&e),
    }
    match protected(){Ok(value)=>*PROTECTED.lock().unwrap()=Some(value),Err(e)=>fail(&e)}
@@ -206,11 +231,11 @@ mod native {
  fn preview_apply(index:i32,method:OptionalMethod)->bool{
   APPLY_TARGET.set(index);
   let ok=call_original!(index,method);
-  if PREVIEW.load(Ordering::Acquire)&&ok&&!FAILED.load(Ordering::Acquire){
+  if GUEST_PREVIEW.load(Ordering::Acquire)&&ok&&!FAILED.load(Ordering::Acquire){
    let result=preserve_reserve_ids("after_apply").and_then(|_|crate::guest_runtime::rewind_before_wave()).and_then(guest_visibility);if let Err(e)=result{fail(&e);}
    SETTLE.store(2,Ordering::Release);
   }
-  if PREVIEW.load(Ordering::Acquire){worker::log("guest_rewind_preview_applied",json!({"index":index,"success":ok,"state":state(),"native_units":units_snapshot()}));}ok
+  if GUEST_PREVIEW.load(Ordering::Acquire){worker::log("guest_rewind_preview_applied",json!({"index":index,"success":ok,"state":state(),"native_units":units_snapshot()}));}ok
  }
 
  // PreviewApply catches and rethrows managed errors after disposing its mode
@@ -235,12 +260,17 @@ mod native {
   worker::log("rewind_preview_exception",json!({"target":APPLY_TARGET.get(),
    "exception":class.name(),"message":message}));
  }
- fn finish(boundary:&'static str){
-  if PREVIEW.load(Ordering::Acquire){*BOUNDARY.lock().unwrap()=boundary;PENDING.store(true,Ordering::Release);worker::log("guest_rewind_validation_pending",json!({"boundary":boundary,"state":state(),"native_units":units_snapshot()}));}
+ fn finish(outcome:Outcome){
+  if let Some(preview)=PREVIEW.lock().unwrap().as_mut(){
+   preview.outcome=Some(outcome);
+  }
+  if GUEST_PREVIEW.load(Ordering::Acquire){
+   worker::log("guest_rewind_validation_pending",json!({"boundary":outcome.name(),"state":state(),"native_units":units_snapshot()}));
+  }
  }
  #[skyline::hook(offset=0x1de0a10)]
  fn preview_decide(method:OptionalMethod){
-  let scoped=PREVIEW.load(Ordering::Acquire);
+  let scoped=GUEST_PREVIEW.load(Ordering::Acquire);
   let pin=WAVE_PIN.lock().unwrap().clone();
   if scoped&&!FAILED.load(Ordering::Acquire){
    match pin.as_ref(){Some(j)=>{if let Err(e)=crate::guest_runtime::rewind_plan(j.as_ref()){fail(&e);}},None=>fail("Confirmed rewind has no pinned wave context")}
@@ -257,45 +287,61 @@ mod native {
   if !FAILED.load(Ordering::Acquire) && !MapHistory::rewind_is_previewing() {
    crate::death_link::rewind_confirmed();
   }
-  finish("confirm");
+  finish(Outcome::Confirm);
  }
  #[skyline::hook(offset=0x1de0ad0)]
- fn preview_cancel(method:OptionalMethod){call_original!(method);finish("cancel");}
+ fn preview_cancel(method:OptionalMethod){call_original!(method);finish(Outcome::Cancel);}
  // Run on the game thread only after native preview has ended. Never use save-
  // load callbacks during preview; transient native pools are not restored saves.
  pub fn tick(){
-  if PREVIEW.load(Ordering::Acquire)&&!PENDING.load(Ordering::Acquire){let n=SETTLE.load(Ordering::Acquire);if n>0{SETTLE.store(n-1,Ordering::Release);if n==1{worker::log("guest_rewind_preview_settled",units_snapshot());}}}
-  if !PENDING.load(Ordering::Acquire)||FAILED.load(Ordering::Acquire)||!crate::native_toasts::gamedata_ready(){return;}
+  if FAILED.load(Ordering::Acquire){return;}
+  let scoped=GUEST_PREVIEW.load(Ordering::Acquire);
+  let outcome=PREVIEW.lock().unwrap().as_ref().and_then(|p|p.outcome);
+  let Some(outcome)=outcome else {
+   if scoped {
+    let n=SETTLE.load(Ordering::Acquire);
+    if n>0{SETTLE.store(n-1,Ordering::Release);if n==1{worker::log("guest_rewind_preview_settled",units_snapshot());}}
+   }
+   return;
+  };
+  if !crate::native_toasts::gamedata_ready(){return;}
   let user=GameUserData::get_instance();if user.is_null()||user.get_sequence().value!=3{return;}
   if !MapHistory::rewind_is_created(){fail("Native rewind history disappeared during preview");return;}
   if MapHistory::rewind_is_previewing(){return;}
-  let before=PROTECTED.lock().unwrap().clone();
-  match protected(){Ok(after) if before.as_ref()==Some(&after)=>{},_=>{fail("Protected AP state changed during rewind");return;}}
-  if let Err(e)=crate::guest_runtime::rewind_validate_owned(){fail(&e);return;}
-  if *BOUNDARY.lock().unwrap()=="cancel"{
-   let before=OWNED.lock().unwrap().take();
-   let Some(before)=before else {fail("Missing permanent party snapshot at rewind cancellation");return;};
-   // Native cancellation restores placeholders. Rebuild only the pinned loans
-   // before comparing the entire party, including exact slots and item flags.
-   #[cfg(not(feature = "engagelink-preview-fixture"))]
-   if let Some(loans)=before.loans {
-    if let Err(reason)=loans.restore(){fail(reason);return;}
+  if scoped {
+   let before=PROTECTED.lock().unwrap().clone();
+   match protected(){Ok(after) if before.as_ref()==Some(&after)=>{},_=>{fail("Protected AP state changed during rewind");return;}}
+   if let Err(e)=crate::guest_runtime::rewind_validate_owned(){fail(&e);return;}
+  }
+  let boundary=outcome.name();
+  #[cfg(not(feature = "engagelink-preview-fixture"))]
+  {
+   // Release the lock before calling the native item and unit APIs.
+   let loans=PREVIEW.lock().unwrap().as_mut().and_then(|p|p.loans.take());
+   if let Some(loans)=loans {
+    if outcome==Outcome::Cancel {
+     if let Err(reason)=loans.restore(){fail(reason);return;}
+    }
+    worker::log("engagelink_rewind_reconciled",json!({"boundary":boundary,"mission":crate::routing::active_mission(),"guest_scope":scoped}));
    }
-   match crate::guest_runtime::rewind_owned_snapshot(){Ok(after) if before.owned==after=>{},_=>{fail("Cancel did not restore the permanent party exactly");return;}}
+  }
+  if !scoped { clear_preview();return; }
+  if outcome==Outcome::Cancel {
+   let before=OWNED.lock().unwrap().take();
+   match crate::guest_runtime::rewind_owned_snapshot(){Ok(after) if before.as_ref()==Some(&after)=>{},_=>{fail("Cancel did not restore the permanent party exactly");return;}}
   }
   crate::guest_runtime::loaded();
   if crate::guest_runtime::restore_blocked(){fail("Guest/reserve identities or loans do not match restored history");return;}
-  let boundary=*BOUNDARY.lock().unwrap();
   worker::log("guest_rewind_reconciled",json!({"boundary":boundary,"protected_ap_state_unchanged":true,"owned_cancel_state_unchanged":boundary=="cancel","state":state()}));
   crate::guest_runtime::observe_visuals();
-  *WAVE_PIN.lock().unwrap()=None;*PROTECTED.lock().unwrap()=None;RESERVES.lock().unwrap().clear();*OWNED.lock().unwrap()=None;GUESTS.lock().unwrap().clear();SETTLE.store(0,Ordering::Release);PENDING.store(false,Ordering::Release);PREVIEW.store(false,Ordering::Release);
+  clear_preview();
  }
  pub fn install(){
   let methods=[(MapHistory::rewind_preview_setup_method_info().method_ptr as usize,0x1de0840),(MapHistory::rewind_preview_apply_method_info().method_ptr as usize,0x1de0900),(MapHistory::rewind_preview_decide_method_info().method_ptr as usize,0x1de0a10),(MapHistory::rewind_preview_cancel_method_info().method_ptr as usize,0x1de0ad0),(MapHistory::transfer_method_info().method_ptr as usize,0x1dda3b0),(MapHistory::variable_method_info().method_ptr as usize,0x1ddcf30),(MapHistory_RewindUnitMap::restore_method_info().method_ptr as usize,0x217b2c0),(MapHistory_Rewind::deserialize_latest_method_info().method_ptr as usize,0x270a870),(Unit::deserialize_method_info().method_ptr as usize,0x1a506b0),(Unit::clear_for_rewind_preview_method_info().method_ptr as usize,0x1a0ec30)];
   if !methods.iter().all(|(actual,offset)|*actual==unity::module_base()+offset){FAILED.store(true,Ordering::Release);worker::log("guest_rewind_hooks_refused",json!({"reason":"Audited native method pointer changed"}));return;}
   skyline::install_hooks!(preview_setup,preview_apply,preview_decide,preview_cancel,deserialize_latest,preview_exception);
 
-  worker::log("guest_rewind_adapter_ready",json!({"scope":"Chapter 3","automatic_unlock":false,"diagnostic_controls":false,"reserve_history_identity_preservation":true,"guest_preview_pure_hide":true,"confirmed_arrival_rearm":true,"preview_delivery_hold":true}));
+  worker::log("guest_rewind_adapter_ready",json!({"scope":"guest missions and active EngageLink loans","automatic_unlock":false,"diagnostic_controls":false,"reserve_history_identity_preservation":true,"guest_preview_pure_hide":true,"confirmed_arrival_rearm":true,"preview_delivery_hold":true}));
  }
 }
 pub use native::*;
