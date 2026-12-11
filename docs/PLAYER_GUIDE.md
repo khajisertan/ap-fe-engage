@@ -27,6 +27,17 @@ Set `randomize_personal_skills` to `true` to assign Alear and each permanent rec
 
 Replay maps to train units or pick up missed checks. Successful story replays pay repeatable gold, while the large story payouts are first-clear rewards. Map difficulty stays tied to the mission, so a newly opened chapter can be a big jump for your party. The Somniel’s shops expand their ordinary stock as you clear different story chapters.
 
+With **Fell Xenologue** enabled, the armory also sells dragonstones as ordinary purchases. They cost gold and don’t count as Shopsanity checks. Each milestone counts different story chapters cleared, so replays won’t restock the shop.
+
+| Story clears | New armory stock |
+| --- | --- |
+| 0 | One Fell Stone (1,000 G) |
+| 4 | One Fell Slaystone and one Fell Weightstone (3,000 G each) |
+| 7 | One Fell Magicstone (3,000 G) |
+| 10 | Unlimited Fell Stones |
+| 13 | One Fell Ruinstone (5,000 G) |
+| 16 | One more of each of the four specialty stones, in addition to any unsold copies |
+
 **Purple allies are temporary units under your control.** Some maps bring them in as scripted reinforcements. They can fight and collect checks, and they leave with their loaned gear at the end of the attempt. Guests cannot trade or equip Emblems. If AP later sends you the same character, they join with their own starting level and kit.
 
 Alear can handle AP recruitment Talks alongside the usual talkers. If you miss one, you can go back for it on a replay. Emblems you own stay available through the story events that normally take them away.
