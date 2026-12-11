@@ -192,8 +192,7 @@ mod native {
  }
  #[skyline::hook(offset=0x1de0900)]
  fn preview_apply(index:i32,method:OptionalMethod)->bool{
-  APPLY_TRACE.set((index, None, false));
-  BATTLE_READ.set(None);
+  APPLY_TARGET.set(index);
   let ok=call_original!(index,method);
   if PREVIEW.load(Ordering::Acquire)&&ok&&!FAILED.load(Ordering::Acquire){
    let result=preserve_reserve_ids("after_apply").and_then(|_|crate::guest_runtime::rewind_before_wave()).and_then(guest_visibility);if let Err(e)=result{fail(&e);}
@@ -203,47 +202,10 @@ mod native {
  }
 
  // PreviewApply catches and rethrows managed errors after disposing its mode
- // scope. Eden's final stack only shows the rethrow. Keep scalar breadcrumbs
- // on the applying thread and write them only if the native call fails.
+ // scope. Keep the target and exception without consuming three more of
+ // Cobalt's shared trampolines just to trace individual history entries.
  thread_local! {
-  static APPLY_TRACE: std::cell::Cell<(i32, Option<(i32, u8, u16)>, bool)> =
-      const { std::cell::Cell::new((-1, None, false)) };
-  static BATTLE_READ: std::cell::Cell<Option<(u8, bool, u32)>> = const { std::cell::Cell::new(None) };
- }
- #[skyline::hook(offset=0x270a024, inline)]
- fn before_history_entry(ctx:&mut skyline::hooks::InlineCtx){
-  use engage::app::maphistory::IMapHistory_Base_1;
-  use unity::FromIlInstance;
-  let history=MapHistory_Rewind::from_il_instance(unity::IlInstance::from_raw(ctx.registers[19].x() as *mut ()));
-  let index=ctx.registers[21].w() as i32;
-  let entries=history.m_commands();
-  let entry=if !entries.is_null() && index>=0 && (index as usize)<entries.len() {
-   let header=entries.get(index as usize);
-   Some((index,header.m_type,header.m_size))
-  } else {None};
-  APPLY_TRACE.set((ctx.registers[20].w() as i32,entry,true));
-  BATTLE_READ.set(None);
- }
- // Immediately after BattleCalc's ReadUnit: the ID has been consumed and
- // X0 holds the resolved Unit. Keep this only for a possible exception.
- #[skyline::hook(offset=0x271fbe0, inline)]
- fn battle_read_unit(ctx:&mut skyline::hooks::InlineCtx){
-  use engage::app::{maphistory::IMapHistory_Rewind,stream_2::IStream_2Methods};
-  use unity::FromIlInstance;
-  let history=MapHistory_Rewind::from_il_instance(unity::IlInstance::from_raw(ctx.registers[19].x() as *mut ()));
-  let reader=history.m_reader();
-  let buffer=reader.get_m_buffer();
-  if !buffer.is_null(){
-   if let Some(id)=usize::try_from(reader.get_position()).ok().and_then(|p|p.checked_sub(1))
-       .and_then(|p|buffer.as_slice().get(p)).copied(){
-    BATTLE_READ.set(Some((id,ctx.registers[0].x()!=0,ctx.registers[24].w())));
-   }
-  }
- }
- #[skyline::hook(offset=0x270a03c, inline)]
- fn after_history_entry(_: &mut skyline::hooks::InlineCtx){
-  let (target,last,_)=APPLY_TRACE.get();
-  APPLY_TRACE.set((target,last,false));
+  static APPLY_TARGET: std::cell::Cell<i32> = const { std::cell::Cell::new(-1) };
  }
  #[skyline::hook(offset=0x270a568, inline)]
  fn preview_exception(ctx:&mut skyline::hooks::InlineCtx){
@@ -258,9 +220,7 @@ mod native {
     let text=unsafe{*(instance.as_ptr().cast::<u8>().add(offset).cast::<Il2CppString>())};
     (!text.is_null()).then(||text.to_string())
    });
-  let (target,entry,in_entry)=APPLY_TRACE.get();
-  worker::log("rewind_preview_exception",json!({"target":target,"last_entry_index_type_size":entry,
-   "inside_entry":in_entry,"battle_unit_id_resolved_remaining":BATTLE_READ.get(),
+  worker::log("rewind_preview_exception",json!({"target":APPLY_TARGET.get(),
    "exception":class.name(),"message":message}));
  }
  fn finish(boundary:&'static str){
@@ -311,14 +271,10 @@ mod native {
   crate::guest_runtime::observe_visuals();
   *WAVE_PIN.lock().unwrap()=None;*PROTECTED.lock().unwrap()=None;RESERVES.lock().unwrap().clear();*OWNED.lock().unwrap()=None;GUESTS.lock().unwrap().clear();SETTLE.store(0,Ordering::Release);PENDING.store(false,Ordering::Release);PREVIEW.store(false,Ordering::Release);
  }
- // Trace native writer entry, not a claim that its mode/running gates accepted
- // a command. These hooks do not register extra transfers or variable writes.
-
  pub fn install(){
   let methods=[(MapHistory::rewind_preview_setup_method_info().method_ptr as usize,0x1de0840),(MapHistory::rewind_preview_apply_method_info().method_ptr as usize,0x1de0900),(MapHistory::rewind_preview_decide_method_info().method_ptr as usize,0x1de0a10),(MapHistory::rewind_preview_cancel_method_info().method_ptr as usize,0x1de0ad0),(MapHistory::transfer_method_info().method_ptr as usize,0x1dda3b0),(MapHistory::variable_method_info().method_ptr as usize,0x1ddcf30),(MapHistory_RewindUnitMap::restore_method_info().method_ptr as usize,0x217b2c0),(MapHistory_Rewind::deserialize_latest_method_info().method_ptr as usize,0x270a870),(Unit::deserialize_method_info().method_ptr as usize,0x1a506b0),(Unit::clear_for_rewind_preview_method_info().method_ptr as usize,0x1a0ec30)];
   if !methods.iter().all(|(actual,offset)|*actual==unity::module_base()+offset){FAILED.store(true,Ordering::Release);worker::log("guest_rewind_hooks_refused",json!({"reason":"Audited native method pointer changed"}));return;}
-  skyline::install_hooks!(preview_setup,preview_apply,preview_decide,preview_cancel,deserialize_latest,
-   before_history_entry,after_history_entry,battle_read_unit,preview_exception);
+  skyline::install_hooks!(preview_setup,preview_apply,preview_decide,preview_cancel,deserialize_latest,preview_exception);
 
   worker::log("guest_rewind_adapter_ready",json!({"scope":"Chapter 3","automatic_unlock":false,"diagnostic_controls":false,"reserve_history_identity_preservation":true,"guest_preview_pure_hide":true,"confirmed_arrival_rearm":true,"preview_delivery_hold":true}));
  }

@@ -405,7 +405,8 @@ fn setup_unit(
     call_original!(unit, x, z, force, direction, method);
 }
 
-// Diagnostic only: synchronous map initialization bypasses ActualData.GetUnit.
+// Synchronous map initialization bypasses ActualData.GetUnit. This hook also
+// enforces AP placement and must stay installed when tracing is disabled.
 #[skyline::hook(offset = 0x1a08de0)]
 fn create_from_dispos(unit: Unit, data: DisposData, method: OptionalMethod) {
     use engage::app::bitfield32::IBitField32;
@@ -485,5 +486,8 @@ fn create_from_dispos(unit: Unit, data: DisposData, method: OptionalMethod) {
 }
 
 pub fn install() {
-    skyline::install_hooks!(spawn_lookup, create, create_from_dispos, setup_unit);
+    skyline::install_hooks!(spawn_lookup, create_from_dispos, setup_unit);
+    if crate::diagnostic_trace::enabled() {
+        skyline::install_hooks!(create);
+    }
 }
