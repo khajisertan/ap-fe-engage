@@ -134,6 +134,9 @@ mod native{
         fixture(&run,&state)?;
         if mission>3{crate::firene::launch(mission)?;}
         let c = Context::start(run.binding.key(), &run.binding.contract, mission).map_err(str::to_owned)?;
+        // Only a fresh Depart starts a new wave. Native retries and loaded
+        // battles keep the journal belonging to their checkpoint.
+        crate::guest_runtime::begin_attempt(&run)?;
         write(&c)?;
         if let Err(error) = crate::mission_rewards::begin(&run, mission) {
             write(&old).map_err(|restore| format!("{error}. Mission context restore failed: {restore}"))?;

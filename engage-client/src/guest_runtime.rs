@@ -924,21 +924,32 @@ mod native{
    match result{Ok(value)=>worker::log("guest_wave_visual_snapshot",value),Err(e)=>worker::log("guest_wave_visual_snapshot_blocked",json!({"reason":e}))}
   }
  }
- pub fn begin_attempt()->Result<(),String>{
-  {
-   let (run,_)=context()?;
-   if let Some(j)=read(&run)?{if matches!(j.phase,Phase::Spawning|Phase::Active|Phase::Cleaning){return Err("Previous guests still need cleanup; stop without saving".into());}}
-   let v=GameUserData::get_instance().get_variable();
-   if let Some(j)=read_at(&run,FAB_KEY)?{
-    if j.phase!=Phase::Closed{return Err("Previous Fabrications still need cleanup".into());}
-    if !v.remove(FAB_KEY)||v.is_exist(FAB_KEY){return Err("Fabrication attempt reset failed".into());}
+ pub fn begin_attempt(run: &Run) -> Result<(), String> {
+  // Validate both journals before discarding either. A planned wave from an
+  // abandoned attempt has no live units, but partial cleanup must block entry.
+  if let Some(j) = read(run)? {
+   if !matches!(j.phase, Phase::Planned | Phase::Closed) {
+    return Err("Previous guests still need cleanup; stop without saving".into());
    }
-   FAB_ACTIVE.store(false,Ordering::Release);
-   if v.is_exist(KEY)&&(!v.remove(KEY)||v.is_exist(KEY)){return Err("Guest attempt reset failed".into());}
-   ACTIVE.store(false,Ordering::Release);worker::log("guest_wave_attempt_reset",json!({}));
-  }Ok(())
+  }
+  if let Some(j) = read_at(run, FAB_KEY)? {
+   if j.phase != Phase::Closed {
+    return Err("Previous Fabrications still need cleanup".into());
+   }
+  }
+  let vars = GameUserData::get_instance().get_variable();
+  for key in [FAB_KEY, KEY] {
+   if vars.is_exist(key) && (!vars.remove(key) || vars.is_exist(key)) {
+    return Err("Could not reset temporary allies for a new attempt".into());
+   }
+  }
+  FAB_ACTIVE.store(false, Ordering::Release);
+  INDICATORS_VALID.store(false, Ordering::Release);
+  ACTIVE.store(false, Ordering::Release);
+  worker::log("guest_wave_attempt_reset", json!({}));
+  Ok(())
  }
- 
+
  pub fn tutorial_campaign() -> Option<String> {
     battle().ok()?;
     if restore_blocked() || !active() {
