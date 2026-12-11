@@ -36,5 +36,8 @@ pub mod tile_marker_policy;
 #[path="../../src/mission_reward_wire.rs"]
 pub mod mission_reward_wire;
 
+#[path = "../../src/engagelink_rewind_layout.rs"]
+pub mod engagelink_rewind_layout;
+
 #[path = "../../src/startup_policy.rs"]
 pub mod startup_policy;

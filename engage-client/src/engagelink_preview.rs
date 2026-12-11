@@ -3,7 +3,7 @@
 #[path = "engagelink_partners.rs"]
 mod partners;
 #[cfg(not(feature = "engagelink-preview-fixture"))]
-pub(crate) use partners::{prepare_partner_commands, hud::refresh_gauge};
+pub(crate) use partners::{RewindLoans, prepare_partner_commands, hud::refresh_gauge};
 #[cfg(not(feature = "engagelink-preview-fixture"))]
 pub(crate) use partners::{forecast_loan, map_loan_items, prepare_partner_name, reset_details_discs, guest_help, loan_disc, restore_loan_help, refresh_unit_details, end_lumera_round_one, strike_hud_item, strike_forecast_gear, strike_map_hp};
 use self::state::*;

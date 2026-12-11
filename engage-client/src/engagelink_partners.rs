@@ -8,7 +8,7 @@ pub(super) mod appearance;
 mod alear_hair;
 #[path = "engagelink_loans.rs"]
 mod loans;
-pub(crate) use loans::{forecast_loan, map_loan_items, prepare_partner_name, reset_details_discs, guest_help, loan_disc, restore_loan_help, refresh_unit_details};
+pub(crate) use loans::{RewindLoans, forecast_loan, map_loan_items, prepare_partner_name, reset_details_discs, guest_help, loan_disc, restore_loan_help, refresh_unit_details};
 #[path = "engagelink_strike.rs"]
 pub(super) mod strike;
 pub(crate) use strike::{strike_hud_item, strike_forecast_gear, strike_map_hp};
