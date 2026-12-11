@@ -25,7 +25,12 @@ mod native {
  static PENDING:AtomicBool=AtomicBool::new(false);
  static FAILED:AtomicBool=AtomicBool::new(false);
  static PROTECTED:Mutex<Option<Vec<Option<String>>>>=Mutex::new(None);
- static OWNED:Mutex<Option<serde_json::Value>>=Mutex::new(None);
+ struct PartySnapshot {
+  owned: serde_json::Value,
+  #[cfg(not(feature = "engagelink-preview-fixture"))]
+  loans: Option<crate::engagelink_preview::RewindLoans>,
+ }
+ static OWNED:Mutex<Option<PartySnapshot>>=Mutex::new(None);
  static WAVE_PIN:Mutex<Option<Option<engage_ap_campaign_core::guests::Journal>>>=Mutex::new(None);
  static BOUNDARY:Mutex<&'static str>=Mutex::new("none");
  pub fn reset(){PREVIEW.store(false,Ordering::Release);PENDING.store(false,Ordering::Release);FAILED.store(false,Ordering::Release);*WAVE_PIN.lock().unwrap()=None;*PROTECTED.lock().unwrap()=None;RESERVES.lock().unwrap().clear();*OWNED.lock().unwrap()=None;GUESTS.lock().unwrap().clear();SETTLE.store(0,Ordering::Release);}
@@ -183,7 +188,14 @@ mod native {
    if let Err(e)=crate::guest_runtime::rewind_validate_owned(){fail(&e);}
    match crate::guest_runtime::rewind_journal(){Ok(value)=>*WAVE_PIN.lock().unwrap()=Some(value),Err(e)=>fail(&e)}
    if let Err(e)=pin_reserves().and_then(|_|pin_guests()){fail(&e);}
-   match crate::guest_runtime::rewind_owned_snapshot(){Ok(value)=>*OWNED.lock().unwrap()=Some(value),Err(e)=>fail(&e)}
+   match crate::guest_runtime::rewind_owned_snapshot(){
+    Ok(owned)=>*OWNED.lock().unwrap()=Some(PartySnapshot {
+     owned,
+     #[cfg(not(feature = "engagelink-preview-fixture"))]
+     loans: crate::engagelink_preview::RewindLoans::capture(),
+    }),
+    Err(e)=>fail(&e),
+   }
    match protected(){Ok(value)=>*PROTECTED.lock().unwrap()=Some(value),Err(e)=>fail(&e)}
    worker::log("guest_rewind_preview_before",state());worker::log("guest_rewind_preview_units_before",units_snapshot());
   }
@@ -261,8 +273,15 @@ mod native {
   match protected(){Ok(after) if before.as_ref()==Some(&after)=>{},_=>{fail("Protected AP state changed during rewind");return;}}
   if let Err(e)=crate::guest_runtime::rewind_validate_owned(){fail(&e);return;}
   if *BOUNDARY.lock().unwrap()=="cancel"{
-   let before=OWNED.lock().unwrap().clone();
-   match crate::guest_runtime::rewind_owned_snapshot(){Ok(after) if before.as_ref()==Some(&after)=>{},_=>{fail("Cancel did not restore the permanent party exactly");return;}}
+   let before=OWNED.lock().unwrap().take();
+   let Some(before)=before else {fail("Missing permanent party snapshot at rewind cancellation");return;};
+   // Native cancellation restores placeholders. Rebuild only the pinned loans
+   // before comparing the entire party, including exact slots and item flags.
+   #[cfg(not(feature = "engagelink-preview-fixture"))]
+   if let Some(loans)=before.loans {
+    if let Err(reason)=loans.restore(){fail(reason);return;}
+   }
+   match crate::guest_runtime::rewind_owned_snapshot(){Ok(after) if before.owned==after=>{},_=>{fail("Cancel did not restore the permanent party exactly");return;}}
   }
   crate::guest_runtime::loaded();
   if crate::guest_runtime::restore_blocked(){fail("Guest/reserve identities or loans do not match restored history");return;}

@@ -29,6 +29,10 @@ pub(super) mod menus;
 mod details;
 pub(crate) use details::{forecast_loan, map_loan_items, prepare_partner_name, reset_details_discs, guest_help, loan_disc, restore_loan_help, refresh_unit_details};
 
+#[path = "engagelink_rewind_layout.rs"]
+mod rewind_layout;
+use rewind_layout::Slot;
+
 const STOCK: &str = "IID_エンゲージ枠";
 const EQUIPPED_LOAN: &str = "AP_EngageLinkEquippedLoanV1";
 // Native UnitItem flags occupy the low bits. The ordinal survives inventory reorder.
@@ -516,6 +520,73 @@ fn save_variables(vars: GameVariable, stream: Stream_2, method: OptionalMethod) 
     }
 }
 
+fn placeholder_flags(item: UnitItem, index: usize) -> i32 {
+    FULL_KIT_SAVE | SAVED_SLOT | (item.m_flags().value & HOME_MASK) | ((index as i32) << ORDINAL_SHIFT)
+}
+
+fn rewind_layout(unit: Unit) -> [Slot; 8] {
+    std::array::from_fn(|pos| {
+        let item = unit.get_item(pos as i32);
+        if let Some(index) = ordinal(item) {
+            Slot::Loan { flags: placeholder_flags(item, index), equipped: item.get_is_equipped() }
+        } else if stock(item) {
+            Slot::Stock
+        } else {
+            Slot::Other
+        }
+    })
+}
+
+// The native rewind stream can discard the private tags carried by save
+// placeholders. Retain only scalar metadata for this preview, never UnitItems.
+pub(crate) struct RewindLoans {
+    unit_index: i32,
+    activation: String,
+    slots: [Slot; 8],
+}
+
+impl RewindLoans {
+    pub(crate) fn capture() -> Option<Self> {
+        let (_, turns) = committed_link()?;
+        if turns <= 0 { return None; }
+        let unit = UnitPool::get_hero(false);
+        if unit.is_null() { return None; }
+        Some(Self {
+            unit_index: unit.get_index(),
+            activation: charge_variables()?.get_string(USED).to_string(),
+            slots: rewind_layout(unit),
+        })
+    }
+
+    pub(crate) fn restore(self) -> Result<(), &'static str> {
+        let unit = UnitPool::get_hero(false);
+        let vars = charge_variables().ok_or("Missing EngageLink variables after rewind cancellation")?;
+        if unit.is_null() || unit.get_index() != self.unit_index || has_pending()
+            || !committed_link().is_some_and(|(_, turns)| turns > 0)
+            || vars.get_string(USED).to_string() != self.activation
+        {
+            return Err("EngageLink activation changed during rewind cancellation");
+        }
+        let current = rewind_layout(unit);
+        let changes = rewind_layout::changes(self.slots, current)?;
+        for (pos, target) in changes.into_iter().enumerate() {
+            let Some(target) = target else { continue };
+            let item = unit.get_item(pos as i32);
+            if ordinal(item).is_some() {
+                item.new_2(STOCK);
+            }
+            if let Slot::Loan { flags, equipped } = target {
+                item.set_m_flags(UnitItem_Flags { value: flags });
+                item.set_is_equipped(equipped);
+            }
+        }
+        // Use the normal tagged-slot loader, including loans outside the
+        // first three deployment entries and the original reserve positions.
+        sync(unit);
+        Ok(())
+    }
+}
+
 // Save a native placeholder in the same position for loan reconstruction.
 #[skyline::hook(offset = 0x1fb2220)]
 fn serialize(item: UnitItem, stream: Stream_2, method: OptionalMethod) {
@@ -523,7 +594,7 @@ fn serialize(item: UnitItem, stream: Stream_2, method: OptionalMethod) {
         let placeholder = UnitItem::new_5(item);
         placeholder.new_2(STOCK);
         placeholder.set_m_flags(UnitItem_Flags {
-            value: FULL_KIT_SAVE | SAVED_SLOT | (item.m_flags().value & HOME_MASK) | ((index as i32) << ORDINAL_SHIFT),
+            value: placeholder_flags(item, index),
         });
         placeholder.set_is_equipped(item.get_is_equipped());
         return call_original!(placeholder, stream, method);
