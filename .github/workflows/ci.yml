@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    name: Engage host checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Test campaign rules
+        run: cargo test --locked --manifest-path campaign-core/Cargo.toml
+
+      - name: Test client policies
+        run: cargo test --locked --all-features --manifest-path engage-client/policy_tests/Cargo.toml
+
+      - name: Test reward pools, packaging, and APWorld compatibility
+        working-directory: tools
+        run: |
+          python -m unittest -v \
+            test_reward_pool \
+            test_package_release \
+            test_contract_digest.ContractDigestTests.test_source_and_archive_have_identical_digest
+
+      - name: Build the APWorld
+        run: python tools/package_campaign_world.py --output out/fe_engage.apworld
+
+      - name: Check the campaign fingerprint against the reviewed release
+        run: |
+          cargo run --quiet --locked --manifest-path campaign-core/Cargo.toml \
+            --example contract_witness > "$RUNNER_TEMP/contract.json"
+          expected=$(jq -er '.reviewed_contract_sha256' tools/release_patch_manifest.json)
+          actual=$(jq -er '.digest' "$RUNNER_TEMP/contract.json")
+          echo "Reviewed fingerprint: $expected"
+          echo "Current fingerprint:  $actual"
+          test "$actual" = "$expected"
