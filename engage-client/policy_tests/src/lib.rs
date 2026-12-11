@@ -29,6 +29,10 @@ pub mod save_summary_policy;
 pub mod carried_refresh_policy;
 
 #[cfg(feature="campaign")]
+#[path = "../../src/dragon_form_policy.rs"]
+pub mod dragon_form_policy;
+
+#[cfg(feature="campaign")]
 #[path = "../../src/tile_marker_policy.rs"]
 pub mod tile_marker_policy;
 

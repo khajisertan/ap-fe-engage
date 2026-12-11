@@ -14,6 +14,8 @@ compile_error!("Partial prototype builds are retired; use release-profile or a r
 ))]
 compile_error!("Select only one diagnostic fixture; combined mutation controls are unsupported.");
 mod hub_services;
+mod dragon_form;
+mod dragon_form_policy;
 mod engagelink_preview;
 mod engagelink_sync;
 mod runtime_patch_bytes;
@@ -366,6 +368,7 @@ pub fn main() {
     completion_loot_fixture::initialize();
     #[cfg(feature = "release-profile")]
     outfit_icon::install();
+    dragon_form::install();
     campaign::initialize();
     
     recovery_notice::initialize();
