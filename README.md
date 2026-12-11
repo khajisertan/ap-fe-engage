@@ -27,6 +27,12 @@ The client source is in `engage-client/`. It shares receipt and network code wit
 
 Follow the [native build guide](NATIVE_BUILD.md) for the required game files, upstream artwork, toolchain versions and commands to build the NRO and player drop-in ZIP. The three project tutorial PNGs are in [engage-client/assets/tutorials](engage-client/assets/tutorials/).
 
+## AI Disclosure
+
+This project includes extensive use of AI (specifically Codex) for coding, reviewing, debugging, and documentation. All changes are manually tested via emulator prior to merge.
+
+This project does not (and will never) contain any AI-generated artwork.
+
 ## License and credits
 
 The project's original code and documentation are available under the [MIT License](LICENSE).
