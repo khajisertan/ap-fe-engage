@@ -338,6 +338,8 @@ fn map_drop(this: MapInfoGaugeSubLocatorRoot, unit: Unit, method: OptionalMethod
     if images.is_null() {
         return;
     }
+    #[cfg(not(feature = "engagelink-preview-fixture"))]
+    crate::engagelink_preview::refresh_gauge(this, unit);
     if let Some(image) = images.iter().nth(8) {
         let checks = ap_items(unit);
         let badge = (!checks.outstanding.is_empty()).then_some(ApIcon::Map);

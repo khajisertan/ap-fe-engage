@@ -2,7 +2,7 @@ use super::*;
 use engage::app::singletonmonobehaviour_1::ISingletonMonoBehaviour_1Methods;
 use engage::root::{
     mapinfogaugesublocatorroot::{IMapInfoGaugeSubLocatorRoot, IMapInfoGaugeSubLocatorRootMethods, MapInfoGaugeSubLocatorRoot as Gauge, MapInfoGaugeSubLocatorRoot_Parts as Part},
-    mapuigauge::{IMapUIGaugeMethods, MapUIGauge, MapUIGauge_IconIndex as Icon},
+    mapuigauge::{IMapUIGauge, IMapUIGaugeMethods, MapUIGauge, MapUIGauge_IconIndex as Icon},
 };
 use engage::unity_engine::ui::graphic::IGraphicMethods;
 
@@ -15,6 +15,7 @@ thread_local! { static HUD: RefCell<HudRoster> = RefCell::new(HudRoster::default
 
 pub(super) fn clear() { HUD.with(|h| *h.borrow_mut() = HudRoster::default()); }
 
+#[derive(Clone, Copy)]
 enum Face { Ring, Partner { gender: usize, turns: i32, slot: u32 } }
 
 pub(super) fn displayed_link(unit: Unit) -> Option<(u32, i32)> {
@@ -81,15 +82,22 @@ fn presentation(unit: Unit) -> Option<Face> {
     })
 }
 
-#[skyline::hook(offset = 0x207a700)]
-fn meter(this: Gauge, unit: Unit, method: OptionalMethod) {
-    call_original!(this, unit, method);
-    let Some(face) = presentation(unit) else { return; };
-    appearance::observe(unit.as_instance().as_ptr() as usize, matches!(face, Face::Partner { .. }));
+// SetIcon refreshes both parts together. Match its readiness checks and
+// clear a recycled AP portrait even when this unit has no Link presentation.
+pub(crate) fn refresh_gauge(this: Gauge, unit: Unit) {
+    if this.m_on_map_statuses().is_null() { return; }
     let atlas = MapUIGauge::get_instance();
-    if this.is_null() || atlas.is_null() { return; }
+    if atlas.is_null() || atlas.m_sprites().is_null() { return; }
+    let face = presentation(unit);
+    if let Some(face) = face {
+        appearance::observe(unit.as_instance().as_ptr() as usize, matches!(face, Face::Partner { .. }));
+        meter(this, unit, atlas, face);
+    }
+    portrait(this, atlas, face);
+}
+
+fn meter(this: Gauge, unit: Unit, atlas: MapUIGauge, face: Face) {
     let images = this.m_images();
-    if images.is_null() { return; }
     let Some(image) = images.iter().nth(Part::engage_count().value as usize) else { return; };
     if image.is_null() { return; }
     let index = match face {
@@ -123,24 +131,18 @@ fn meter(this: Gauge, unit: Unit, method: OptionalMethod) {
     }
 }
 
-#[skyline::hook(offset = 0x207ad00)]
-fn portrait(this: Gauge, unit: Unit, method: OptionalMethod) {
-    call_original!(this, unit, method);
-    if this.is_null() { return; }
+fn portrait(this: Gauge, atlas: MapUIGauge, face: Option<Face>) {
     let images = this.m_images();
-    if images.is_null() { return; }
     let Some(image) = images.iter().nth(Part::god_face().value as usize) else { return; };
     if image.is_null() { return; }
     use crate::guest_indicators::{ap_icon, ApIcon};
-    match presentation(unit) {
+    match face {
         Some(Face::Ring) => {
             if !ap_icon(image, Some(ApIcon::Map)) { return; }
         }
         face => {
             if crate::guest_indicators::owns_ap_icon(image) { ap_icon(image, None); }
             let Some(Face::Partner { gender, .. }) = face else { return; };
-            let atlas = MapUIGauge::get_instance();
-            if atlas.is_null() { return; }
             let icon = if gender == 2 { Icon::lueur_female() } else { Icon::lueur_male() };
             let sprite = atlas.get_sprite(icon.value);
             if sprite.is_null() { return; }
@@ -185,4 +187,4 @@ fn full_effect(this: Gauge, unit: Unit, method: OptionalMethod) -> bool {
     }
 }
 
-pub(super) fn install() { skyline::install_hooks!(meter, portrait, full_effect); }
+pub(super) fn install() { skyline::install_hooks!(full_effect); }

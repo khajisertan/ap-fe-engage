@@ -13,6 +13,8 @@ pub(crate) fn prepare(menu: BasicMenu, items: List_1<BasicMenuItem>) {
         return;
     }
     let bind: fn(BasicMenuItem) = if menu.is_instance_of::<MapUnitCommandMenu>() {
+        #[cfg(not(feature = "engagelink-preview-fixture"))]
+        crate::engagelink_preview::prepare_partner_commands(menu, items);
         crate::guest_runtime::bind_commands
     } else if menu.is_instance_of::<MapSystemMenu>() {
         crate::guest_save_guard::bind_suspend
@@ -32,12 +34,12 @@ pub(crate) fn prepare(menu: BasicMenu, items: List_1<BasicMenuItem>) {
 }
 
 // Unity keeps cloned classes for the lifetime of the process. Share one clone
-// per concrete stock type, never a row instance or the result of a policy check.
+// per concrete stock type, never a menu or help component or the result of a policy check.
 // Use the SDK method's own slot to disambiguate inherited help methods.
 // Each callback delegates through the concrete SDK base call. Calling the
 // virtual interface here would dispatch back into the override.
 pub(crate) fn bind<T: ClassIdentity, const N: usize>(
-    row: BasicMenuItem,
+    row: impl Cast,
     cache: &'static OnceLock<Class>,
     callbacks: impl FnOnce() -> [(&'static MethodInfo, &'static MethodInfo); N],
 ) {

@@ -720,6 +720,7 @@ fn trace_orders(stage: &str, calc: BattleCalculator, combat: Combat, enemy: Unit
 }
 
 // Capture the source skill before its GiveSids are reduced to individual status effects.
+#[cfg(feature = "diagnostic-inspection")]
 #[skyline::hook(offset = 0x246e770)]
 fn strike_status_source(calc: BattleCalculator, source: SkillData, current: BattleInfoSide,
     target: BattleInfoSide, method: OptionalMethod) -> BattleScene_Result {
@@ -857,6 +858,7 @@ fn strike_hit(calc: BattleCalculator, current: BattleInfoSide, reverse: BattleIn
     call_original!(calc, current, reverse, crit_chance, method)
 }
 
+#[cfg(feature = "diagnostic-inspection")]
 #[skyline::hook(offset = 0x24697b0)]
 fn resolved(calc: BattleCalculator, method: OptionalMethod) -> BattleCalculator {
     let result = call_original!(calc, method);
@@ -1257,10 +1259,8 @@ pub(super) fn install() {
         initial_target,
         strike_hit,
         staff_order,
-        strike_status_source,
         paired_record,
         has_record_skill,
-        resolved,
         display,
         preview_calc,
         decide,
@@ -1268,6 +1268,8 @@ pub(super) fn install() {
         commit,
         strike_mind_end
     );
+    #[cfg(feature = "diagnostic-inspection")]
+    skyline::install_hooks!(strike_status_source, resolved);
 }
 
 use engage::app::{
