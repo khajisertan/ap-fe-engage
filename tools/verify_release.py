@@ -19,7 +19,7 @@ def find_powershell():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game_data", type=Path, help="Directory containing scripts/")
-    parser.add_argument("asset_table", type=Path, help="Retail AssetTable.xml next to Item.xml")
+    parser.add_argument("asset_table", type=Path, help="Retail AssetTable.xml next to Item.xml and Job.xml")
     parser.add_argument("output", type=Path, help="New directory for this verification run")
     args = parser.parse_args()
     powershell = find_powershell()
@@ -34,7 +34,7 @@ def main():
         print(subprocess.list2cmdline(list(map(str, command))), flush=True)
         subprocess.run(command, cwd=cwd, env=env, check=True)
 
-    for suite in ("test_campaign_build_profiles", "test_contract_digest", "test_package_release", "test_reward_pool"):
+    for suite in ("test_campaign_build_profiles", "test_contract_digest", "test_crystal_pacing", "test_package_release", "test_reward_pool"):
         run(python, "-m", "unittest", "-v", suite, cwd=ROOT / "tools")
     run("cargo", "test", "--locked", "--offline", "--manifest-path", "campaign-core/Cargo.toml")
     run("cargo", "test", "--locked", "--offline", "--all-features", "--manifest-path",

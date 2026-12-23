@@ -15,12 +15,12 @@ spec.loader.exec_module(digest)
 
 
 class ContractDigestTests(unittest.TestCase):
-    def test_named_inputs_cover_all_authored_data_and_native_policies(self):
+    def test_fingerprint_covers_shared_catalogues_and_limits(self):
         manifest=(ROOT/'worlds/fe_engage/contract_manifest.json').read_bytes()
         names=set(json.loads(manifest)['inputs'])
-        self.assertTrue({p.relative_to(ROOT).as_posix() for p in (ROOT/'campaign-core/src').glob('*.rs')}<=names)
-        self.assertTrue({p.relative_to(ROOT).as_posix() for p in (ROOT/'worlds/fe_engage').glob('*.json') if p.name not in ('world_manifest.json','contract_manifest.json')}<=names)
-        self.assertTrue({p.relative_to(ROOT).as_posix() for p in (ROOT/'worlds/fe_engage').glob('*.py')} <= names)
+        excluded = {'world_manifest.json', 'contract_manifest.json', 'generation_policy.json'}
+        self.assertEqual(names, {p.relative_to(ROOT).as_posix() for p in
+                                (ROOT/'worlds/fe_engage').glob('*.json') if p.name not in excluded})
         base=digest.calculate(manifest,lambda name:(ROOT/name).read_bytes())
         for changed in names:
             with self.subTest(input=changed):
@@ -28,11 +28,12 @@ class ContractDigestTests(unittest.TestCase):
         crlf=lambda data:data.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')
         self.assertEqual(base,digest.calculate(crlf(manifest),lambda name:crlf((ROOT/name).read_bytes())))
 
-    def test_presentation_changes_only_build_provenance(self):
+    def test_implementation_changes_only_build_provenance(self):
         import release_build_provenance as provenance
         manifest=(ROOT/'worlds/fe_engage/contract_manifest.json').read_bytes()
         names=set(json.loads(manifest)['inputs'])
-        cosmetic=('ap-runtime/src/ap_log.rs',
+        implementation=('campaign-core/src/run.rs', 'worlds/fe_engage/key_pacing.py',
+                  'worlds/fe_engage/generation_policy.json', 'ap-runtime/src/ap_log.rs',
                   'ap-runtime/src/chat_transport.rs',
                   'engage-client/src/pending_menu.rs',
                   'ap-runtime/src/pending_delivery.rs',
@@ -41,7 +42,7 @@ class ContractDigestTests(unittest.TestCase):
         original_read=Path.read_bytes
         base=digest.calculate(manifest,lambda name:original_read(ROOT/name))
         build=provenance.inputs()
-        for changed in cosmetic:
+        for changed in implementation:
             with self.subTest(input=changed):
                 self.assertNotIn(changed,names)
                 def read(path):
@@ -49,11 +50,6 @@ class ContractDigestTests(unittest.TestCase):
                 with patch.object(Path,'read_bytes',read):
                     self.assertEqual(base,digest.calculate(manifest,lambda name:(ROOT/name).read_bytes()))
                     self.assertNotEqual(build['source_sha256'],provenance.inputs()['source_sha256'])
-        self.assertTrue({'campaign-core/src/run.rs','campaign-core/src/recovery.rs',
-                         'ap-runtime/src/receipt_policy.rs','ap-runtime/src/worker.rs',
-                         'engage-client/src/completion_retry_policy.rs','engage-client/src/queued_recovery_policy.rs',
-                         'engage-client/src/time_crystal.rs','worlds/fe_engage/receipt_policy.json',
-                         'worlds/fe_engage/generation_policy.json'}<=names)
 
     def test_source_and_archive_have_identical_digest(self):
         manifest=(ROOT/'worlds/fe_engage/contract_manifest.json').read_bytes()
@@ -81,7 +77,7 @@ class ContractDigestTests(unittest.TestCase):
             manifest = files['fe_engage/contract_manifest.json']
             raw = digest.calculate(manifest, lambda key: files[key.removeprefix('worlds/') if key.startswith('worlds/fe_engage/') else 'fe_engage/contract_inputs/' + key])
             self.assertEqual(original, raw)
-            for name in ('opening_catalog.json','reward_policy.json','start_policy.py','__init__.py'):
+            for name in ('opening_catalog.json','reward_policy.json','delivery_catalogue.json','receipt_policy.json'):
                 key='fe_engage/'+name
                 files[key]+=b' '
                 self.assertNotEqual(original,digest.current(),name)

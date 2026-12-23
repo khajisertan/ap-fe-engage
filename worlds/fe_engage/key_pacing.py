@@ -242,6 +242,8 @@ def pace_early_items(world, players):
         return
     caps = sorted({cap for loc in sources for cap in EARLY_ITEM_WEIGHTS[loc.item.name]})
     state, reached = reachable_by_band(world, players, locations, caps)
+    # Only placements locked by this pass may move after balancing.
+    world._engage_paced_crystals = {}
     # Keep Ring draws first to preserve their established seeded placements.
     for name, weights in EARLY_ITEM_WEIGHTS.items():
         ceiling = max(weights)
@@ -265,6 +267,38 @@ def pace_early_items(world, players):
             if source != target:
                 swap_location_item(source, target)
             target.locked = True
+            if name == 'Draconic Time Crystal':
+                world._engage_paced_crystals[target] = target.item
+
+
+def finalize_early_items(world, players):
+    paced = getattr(world, '_engage_paced_crystals', {})
+    swaps = []
+    try:
+        if paced:
+            locations = sorted(world.get_filled_locations())
+            deadline = max(EARLY_ITEM_WEIGHTS['Draconic Time Crystal'])
+            state, reached = reachable_by_band(world, players, locations, [deadline])
+            for source, crystal in paced.items():
+                if source in reached or source.item is not crystal or not source.locked:
+                    continue
+                if crystal.classification != ItemClassification.useful:
+                    continue
+                candidates = (loc for loc in reached if can_swap(state, source, loc))
+                target = min(candidates, key=lambda loc: loc.item.player != crystal.player, default=None)
+                if target is None:
+                    raise FillError(f'No legal filler swap for {crystal} at {source} through Chapter {deadline}')
+                swap_location_item(source, target, check_locked=False)
+                source.locked, target.locked = False, True
+                swaps.append((source, target))
+        validate_early_items(world, players)
+        if swaps and (not world.can_beat_game() or not world.fulfills_accessibility()):
+            raise FillError('Time Crystal repair failed beatability or accessibility validation')
+    except Exception:
+        for source, target in reversed(swaps):
+            swap_location_item(source, target, check_locked=False)
+            source.locked, target.locked = True, False
+        raise
 
 
 WEAPON_RANKS = "DCBAS"

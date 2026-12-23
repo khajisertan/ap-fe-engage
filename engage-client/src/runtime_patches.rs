@@ -93,7 +93,7 @@ fn ap_read_text_bytes(asset: TextAsset, method: OptionalMethod) -> Array<u8> {
         return input;
     }
     let mut key = name.to_string().to_ascii_lowercase();
-    if key != "assettable" && key != "item" {
+    if !matches!(key.as_str(), "assettable" | "item" | "job") {
         key.push_str(".txt");
     }
     replacement(&key, input).unwrap_or(input)

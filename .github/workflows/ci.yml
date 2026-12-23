@@ -32,6 +32,8 @@ jobs:
         run: |
           python -m unittest -v \
             test_reward_pool \
+            test_crystal_pacing \
+            test_contract_digest.ContractDigestTests.test_fingerprint_covers_shared_catalogues_and_limits \
             test_package_release \
             test_contract_digest.ContractDigestTests.test_source_and_archive_have_identical_digest
 

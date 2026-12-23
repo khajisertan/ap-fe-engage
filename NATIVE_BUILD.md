@@ -44,11 +44,12 @@ Keep the fetched Cargo registry and Git dependency sources through packaging. Th
 
 ## Files to supply
 
-Supply your own **Engage 2.0.0** game data and the upstream Archipelago icon. Paths on the right are relative to the checkout. Extract the two XML files and the scripts as text. Copy the ExeFS module as a binary file. Keep these inputs in the ignored `.tools/` directory.
+Supply your own **Engage 2.0.0** game data and the upstream Archipelago icon. Paths on the right are relative to the checkout. Extract the three XML files and the scripts as text. Copy the ExeFS module as a binary file. Keep these inputs in the ignored `.tools/` directory.
 
 | Original input | Destination |
 | --- | --- |
 | 62 original Lua scripts, one per key in the `scripts` object of [the release patch manifest](tools/release_patch_manifest.json), using the same basename with the extension `.lua` | `.tools/private-inputs/scripts/` |
+| `Job.xml` | `.tools/private-inputs/Job.xml` |
 | `AssetTable.xml` and `Item.xml` | `.tools/private-inputs/AssetTable.xml` and `.tools/private-inputs/Item.xml` |
 | `exefs/sdk` (SDK NSO from the updated game) | `.tools/program-inspection/exefs/sdk` |
 | [Archipelago launcher icon](https://github.com/ArchipelagoMW/Archipelago/blob/main/data/icon.png), original PNG bytes | `.tools/ap-item-ui-assets/archipelago-icon.png` |
@@ -71,6 +72,7 @@ The reference copies have these SHA-256 values. The recipe verifier also normali
 | File | SHA-256 |
 | --- | --- |
 | AssetTable.xml | `41f61626eede590332d9bdc08298effa6bada8778d7d738068e1158fcc5d2b86` |
+| Job.xml | `e47ea8048d49aaa3a6a020860a70e526b68bbc5fd9617647d9d89cfcef4a7719` |
 | Item.xml | `ac8c12f66a6923d12b8f89860fbfaf6a51735ed62732a76ab1e82f0277f489df` |
 | exefs/sdk | `f2d8d3399b0a4ed2db0d634f50cca6a0381c182f26d644e9be45841851c22f1a` |
 | Archipelago icon | `55b8e964106cde2f52839e9bb5cdcceb95e427dce00a71892b116c91118e9273` |
@@ -85,7 +87,7 @@ python -B tools/package_dropin.py artifacts/release .tools/private-inputs .tools
 python -B tools/package_campaign_world.py --output artifacts/release/fe_engage.apworld
 ```
 
-The release script compiles the client, checks its hook exports against the SDK, and writes the NRO and provenance under `artifacts/release/`. The packager verifies the provenance, replays the 64 patch recipes, and checks the campaign fingerprint embedded in the NRO. Use `-Offline` on the release script once the Cargo dependencies are cached. Distribute the ZIP, APWorld, and [example YAML](docs/Fire%20Emblem%20Engage.yaml) from the same snapshot.
+The release script compiles the client, checks its hook exports against the SDK, and writes the NRO and provenance under `artifacts/release/`. The packager verifies the provenance, replays the 65 patch recipes, and checks the campaign fingerprint embedded in the NRO. Use `-Offline` on the release script once the Cargo dependencies are cached. Distribute the ZIP, APWorld, and [example YAML](docs/Fire%20Emblem%20Engage.yaml) from the same snapshot.
 
 After preparing the private inputs, preview art, and offline Cargo dependencies, run the full host tests, native profile checks, build-input audit, and packaging with one command. Give each run a new output directory.
 

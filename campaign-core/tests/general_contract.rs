@@ -1,7 +1,7 @@
 use engage_ap_campaign_core::{catalogue::{catalogue,ClassOptions},run::*,NetworkItem};
 
 fn binding()->Binding {
-    Binding{seed:"v2-fixture".into(),team:0,slot:1,contract:engage_ap_campaign_core::run::Contract{contract_version:27,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&("v2-slot-1"),ClassOptions::default()).unwrap()}}
+    Binding{seed:"v2-fixture".into(),team:0,slot:1,contract:engage_ap_campaign_core::run::Contract{contract_version:28,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&("v2-slot-1"),ClassOptions::default()).unwrap()}}
 }
 fn item(code:i64)->NetworkItem {NetworkItem{item:code,location:-1,player:2,flags:0}}
 
@@ -40,7 +40,7 @@ fn xenologue_access_counts_only_distinct_story_clears_and_each_route_has_one_loc
     use engage_ap_campaign_core::{dlc_routes, locations, goal::Goal, mission::Context, start_policy};
 
     let mut base = binding();
-    base.contract.contract_version = 27;
+    base.contract.contract_version = 28;
     base.contract.scope = "campaign".into();
     base.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     base.contract.goal = Some(Goal::StoryClears { required: 20 });
@@ -51,7 +51,7 @@ fn xenologue_access_counts_only_distinct_story_clears_and_each_route_has_one_loc
     let check = dlc_routes::fx3_location();
     assert!(!base.contract.locations().iter().any(|row| row.code == check.code));
     base.validate().unwrap();
-    base.contract.contract_version = 27;
+    base.contract.contract_version = 28;
     base.contract.scope = "campaign-xenologue".into();
     base.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let mut run = Run::new(base).unwrap();
@@ -82,7 +82,7 @@ fn xenologue_access_counts_only_distinct_story_clears_and_each_route_has_one_loc
     for mission in [122, 123, 125, 126, 127] {
         assert!(expanded.contract.supports_xenologue(mission));
     }
-    expanded.contract.contract_version = 27;
+    expanded.contract.contract_version = 28;
     expanded.contract.scope = "campaign-xenologue".into();
     expanded.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let mut run = Run::new(expanded).unwrap();
@@ -115,7 +115,7 @@ fn divine_receipts_are_contract_scoped_and_personas_resolve_to_one_bracelet() {
 
     let mut base = binding();
     let contract = &mut base.contract;
-    contract.contract_version = 27;
+    contract.contract_version = 28;
     contract.scope = "campaign".into();
     contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     contract.goal = Some(Goal::StoryClears { required: 20 });
@@ -125,7 +125,7 @@ fn divine_receipts_are_contract_scoped_and_personas_resolve_to_one_bracelet() {
     base.validate().unwrap();
 
     let mut divine = base.clone();
-    divine.contract.contract_version = 27;
+    divine.contract.contract_version = 28;
     divine.contract.scope = "campaign-divine".into();
     divine.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     divine.validate().unwrap();
@@ -184,7 +184,7 @@ fn unique_lines_are_reserved_across_out_of_order_and_duplicate_pins() {
     for seed in 0..8 {
         let mut binding = binding();
         let contract = &mut binding.contract;
-        contract.contract_version = 27;
+        contract.contract_version = 28;
         contract.scope = "campaign-shopsanity".into();
         contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
         contract.class_seed = format!("mixed-pins-{seed}");

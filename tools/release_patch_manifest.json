@@ -1,9 +1,10 @@
 {
   "schema": 1,
   "game_version": "2.0.0",
-  "reviewed_contract_sha256": "130afea4c8b80875865ea76fca513983ae0d9bad66d8071e414d96a28fa09bc1",
+  "reviewed_contract_sha256": "eec1386696c0ced3b689325ec5f854a8c4a0b6d96c8e4a50b3150cc2563271e6",
   "tables": {
-    "assettable": ["289d294bb38c1e39b4cf20c3bde476944006f1d8809dab53f30fefeff58cbf19", "81fbc5f2c4d2d24aefd773236ccd84b206c94e8cc57cbacc875711241f97f056"],
+    "assettable": ["289d294bb38c1e39b4cf20c3bde476944006f1d8809dab53f30fefeff58cbf19", "c6dac4338a3130a5f8649aafd41b881e9b0dbc2b394718852d0168e50d688757"],
+    "job": ["2c834ac67fcf8b6e162bbfee94e710ed399c14dce972f0aa6ffdf10675463f45", "4ee4aec81678dd4dc150310337923ed02dde097025848f1ebf4f6056cdcc220e"],
     "item": ["16ffcdaa68fca9726317d46a2b4a1ec8fab1350e8b47ff1b3039ea792d3b8289", "49bf47ae04fb388990ba582843532f26851f256263178c0eb9d0e0f7e12810d4"]
   },
   "scripts": {
@@ -72,6 +73,6 @@
   },
   "messages": {
     "patches/msbt/message/item.txt": "aa643e640dc3a4d203f8e58aeabbec940e8292c4e89e221ef7aa624f5770ef4a",
-    "patches/msbt/message/gamedata.txt": "16af8f4ee185dcb040757a3d7d08c2e1307a76b460c432ee20ff9220da531a63"
+    "patches/msbt/message/gamedata.txt": "4f70683d924f95ceadde31449ff4d0e5e65ff12bfae53765f93cfe6bd7242f7e"
   }
 }

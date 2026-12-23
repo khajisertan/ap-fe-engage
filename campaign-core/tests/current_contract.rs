@@ -47,3 +47,21 @@ fn current_features_are_independent_and_starters_remain_exact(){
     contract.validate().unwrap();contract.starting_characters.swap(1,2);
     assert_eq!(contract.validate(),Err("campaign_production_starters_conflict"));
 }
+
+// A partial journal constructed from a generated 0.6.9 room. Keep the original
+// slot contract and stored digest so later releases exercise actual compatibility.
+#[test]
+fn v28_baseline_preserves_progress_and_accepts_the_next_receipt_once() {
+    use engage_ap_campaign_core::{run, NetworkItem};
+    let saved = run::decode(include_bytes!("fixtures/v28-run.json")).unwrap();
+    assert_eq!(saved.binding.contract.contract_version, 28);
+    assert_eq!(saved.binding.contract.locations().len(), 292);
+    let mut resumed = saved.clone();
+    let crystal = NetworkItem { item: 6305001, location: 6310326, player: 1, flags: 2 };
+    assert_eq!(resumed.receive(2, &[crystal.clone()]), Ok(1));
+    assert_eq!(resumed.receive(2, &[crystal]), Ok(0));
+    assert!(resumed.local_checks.insert(6310003));
+    let reloaded = run::decode(&run::encode(&resumed).unwrap()).unwrap();
+    assert!(run::extends(&reloaded, &saved));
+    assert_eq!(resumed, reloaded);
+}

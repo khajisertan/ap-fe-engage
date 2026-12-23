@@ -36,7 +36,11 @@ def world_bytes():
             info = zipfile.ZipInfo('fe_engage/' + name, (2026, 11, 2, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(info, (world / name).read_bytes())
-        for name in names:
+        # Package generator code independently of the compatibility manifest.
+        package_files = {path.relative_to(ROOT).as_posix() for path in world.iterdir()
+                         if path.suffix in ('.py', '.json')
+                         and path.name not in ('contract_manifest.json', 'world_manifest.json')}
+        for name in sorted(package_files.union(names)):
             source = (ROOT / name).resolve()
             if '..' in name or '\\' in name or name.startswith('/') or not source.is_relative_to(ROOT.resolve()):
                 raise ValueError('Unsafe contract input path')

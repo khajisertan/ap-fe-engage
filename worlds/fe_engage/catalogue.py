@@ -21,7 +21,8 @@ ITEM_NAMES = json.loads(pkgutil.get_data(__name__, 'item_names.json'))
 for item in CATALOG['items']:
     item['name'] = ITEM_NAMES.get(str(item['code']), item['name'])
 POLICY_BYTES = pkgutil.get_data(__name__, 'reward_policy.json')
-POLICY = {**json.loads(POLICY_BYTES), **json.loads(pkgutil.get_data(__name__, 'generation_policy.json'))}
+POLICY = {**json.loads(POLICY_BYTES), **load_catalogue('generation_policy.json'),
+          **load_catalogue('mission_policy.json')}
 FIRENE = load_catalogue('firene_catalog.json')
 BRODIA = load_catalogue('brodia_catalog.json')
 ELUSIA = load_catalogue('elusia_catalog.json')

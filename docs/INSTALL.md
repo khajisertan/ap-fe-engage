@@ -2,6 +2,8 @@
 
 The player ZIP targets Engage 2.0.0 with Cobalt 1.31.0. Use the Cobalt ZIP and APWorld from the same release. If a release changes the campaign fingerprint, generate a fresh room with its APWorld and start a New Game with its client.
 
+**Contract v28 requires a new room and a new save.** Finish an existing v27 campaign with its matching release. The v28 pair establishes the baseline for future client updates. Use Archipelago 0.6.9 for the post-balancing Time Crystal repair.
+
 ## Drop-in player ZIP
 
 With Engage 2.0.0 and Cobalt 1.31.0 installed, close the game and extract the

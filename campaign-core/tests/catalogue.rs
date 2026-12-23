@@ -108,5 +108,5 @@ fn catalogue_class_coverage_includes_every_projected_base_game_class() {
         }
     }
     let missing=c.classes.iter().filter(|j|!covered.contains(&j.id)).map(|j|j.id.clone()).collect::<Vec<_>>();
-    assert!(missing.is_empty(),"Uncovered class metadata: {missing:?}");
+    assert_eq!(missing, ["JID_AP_FellScion"], "Only the manual promotion is excluded from recruitment");
 }

@@ -1,7 +1,7 @@
 //! One compatibility fingerprint over explicitly named data and policy inputs.
 use sha2::{Digest,Sha256};
 use std::sync::OnceLock;
-pub const VERSION:u8=27;
+pub const VERSION:u8=28;
 pub const MANIFEST:&str=include_str!("../../worlds/fe_engage/contract_manifest.json");
 include!(concat!(env!("OUT_DIR"),"/contract_inputs.rs"));
 

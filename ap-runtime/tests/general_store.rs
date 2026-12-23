@@ -1,7 +1,7 @@
 use engage_ap_runtime::general_store::Store;
 use engage_ap_campaign_core::{catalogue::{catalogue,ClassOptions},run::{self,Binding,Contract},NetworkItem};
 use std::{fs,path::PathBuf,sync::atomic::{AtomicU64,Ordering}};
-fn binding()->Binding {Binding{seed:"v2-store".into(),team:0,slot:1,contract:engage_ap_campaign_core::run::Contract{contract_version:27,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&("v2-store-slot1"),ClassOptions::default()).unwrap()}}}
+fn binding()->Binding {Binding{seed:"v2-store".into(),team:0,slot:1,contract:engage_ap_campaign_core::run::Contract{contract_version:28,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&("v2-store-slot1"),ClassOptions::default()).unwrap()}}}
 fn item()->NetworkItem {NetworkItem{item:6300008,location:-1,player:2,flags:0}}
 struct Temp(PathBuf);
 impl Temp {fn new()->Self {static NEXT:AtomicU64=AtomicU64::new(0);let path=std::env::temp_dir().join(format!("engage-v2-store-{}-{}",std::process::id(),NEXT.fetch_add(1,Ordering::Relaxed)));assert!(!path.exists());Self(path)}}

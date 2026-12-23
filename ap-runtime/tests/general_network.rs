@@ -9,7 +9,7 @@ fn v2_handshake_receipts_checks_and_identity_preserve_legacy_and_reject_syntheti
     for i in (0..2){fs::write(root.join(format!("campaign.{i}.json")),b"legacy sentinel; must not decode").unwrap();}
     protocol::preload().unwrap();assert_eq!(protocol::received_count().unwrap(),0);
 
-    let contract=engage_ap_campaign_core::run::Contract{contract_version:27,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&("network-test"),Default::default()).unwrap()};
+    let contract=engage_ap_campaign_core::run::Contract{contract_version:28,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&("network-test"),Default::default()).unwrap()};
     let mut packet=json!({"team":0,"slot":1,"slot_data":contract,"checked_locations":[],"players":[]});
     let mut wrong=packet.clone();wrong["checked_locations"]=json!([999]);assert!(protocol::connected("network",&wrong).is_err());assert!(network::snapshot().unwrap().is_none());
     for scope in ["invalid", "campaign-unknown", ""] {wrong=packet.clone();wrong["slot_data"]["scope"]=json!(scope);assert!(protocol::connected("network",&wrong).is_err());assert!(network::snapshot().unwrap().is_none());}

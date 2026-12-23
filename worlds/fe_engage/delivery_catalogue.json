@@ -1617,8 +1617,31 @@
       "internal_offset": 0,
       "flags": 1,
       "randomizable": false,
-      "promotions": [],
+      "promotions": [
+        "JID_AP_FellScion"
+      ],
       "base_classes": [],
+      "weapons": {
+        "5": 1,
+        "6": 1
+      },
+      "weapon_ranks": {
+        "5": "B",
+        "6": "S"
+      }
+    },
+    {
+      "id": "JID_AP_FellScion",
+      "name_key": "MJID_AP_FellScion",
+      "tier": 1,
+      "max_level": 20,
+      "internal_offset": 20,
+      "flags": 1,
+      "randomizable": false,
+      "promotions": [],
+      "base_classes": [
+        "JID_邪竜ノ娘"
+      ],
       "weapons": {
         "5": 1,
         "6": 1

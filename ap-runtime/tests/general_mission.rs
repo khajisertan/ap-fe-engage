@@ -5,7 +5,7 @@ use std::fs;
 fn saved_mission_prefix_ignores_queued_unlock_and_clear_is_counted_once_before_next_delivery(){
     let root=std::env::temp_dir().join(format!("engage-mission-prefix-{}",std::process::id()));assert!(!root.exists());
 let mut store=Store::load(&root).unwrap();
-    store.create(Binding{seed:"mission-prefix".into(),team:0,slot:1,contract:engage_ap_campaign_core::run::Contract{contract_version:27,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&("mission-prefix"),Default::default()).unwrap()}}).unwrap();
+    store.create(Binding{seed:"mission-prefix".into(),team:0,slot:1,contract:engage_ap_campaign_core::run::Contract{contract_version:28,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&("mission-prefix"),Default::default()).unwrap()}}).unwrap();
     let item=|item|NetworkItem{item,location:-1,player:2,flags:0};store.transact(|r|r.receive(0,&[item(6300007),item(6300113)])).unwrap();
     store.prepare_receipt(0).unwrap();
     let run=store.snapshot().unwrap().unwrap();let state=SaveState{schema:3,binding:run.binding.key(),acked:run.items.clone(),pending:None,completed:Default::default()};

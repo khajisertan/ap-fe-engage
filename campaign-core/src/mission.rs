@@ -32,7 +32,7 @@ fn side_clear_floors() -> &'static BTreeMap<u8, u8> {
     struct Policy { side_clear_floors: BTreeMap<u8, u8> }
     static FLOORS: OnceLock<Policy> = OnceLock::new();
     &FLOORS.get_or_init(|| {
-        serde_json::from_str(include_str!("../../worlds/fe_engage/generation_policy.json"))
+        serde_json::from_str(include_str!("../../worlds/fe_engage/mission_policy.json"))
             .expect("side route clear floors")
     }).side_clear_floors
 }

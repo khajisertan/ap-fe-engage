@@ -666,7 +666,21 @@ mod native {
     #[skyline::hook(offset=0x19c6700)]
     fn check_reclass(row:ChangeRow,unit:Unit,method:unity::OptionalMethod)->bool{
         let native=call_original!(row,unit,method);
-        native && reclass_access(unit,row.get_job())!=Some(false)
+        let job = row.get_job();
+        if job.is_null() || reclass_access(unit, job) == Some(false) {
+            return false;
+        }
+        if job.get_jid().to_string() == "JID_AP_FellScion" {
+            use engage::app::classchange::ClassChange_ChangeJobData_ProofTypes;
+            // This special line requires a manual promotion even for advanced units.
+            let eligible = unit.get_job().get_jid().to_string() == "JID_邪竜ノ娘"
+                && unit.get_level() >= 25
+                && row.get_proof_type() == ClassChange_ChangeJobData_ProofTypes::master();
+            row.set_is_enough_level(eligible);
+            row.set_cost_level("25");
+            return native && eligible;
+        }
+        native
     }
 
     // AddToListForChange's generic enumeration tests the reclass flag in

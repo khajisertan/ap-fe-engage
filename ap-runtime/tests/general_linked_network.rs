@@ -17,7 +17,7 @@ fn linked_packet_history_transaction_restart_and_old_save_preserve_all_previous_
     let root=std::env::temp_dir().join(format!("engage-linked-net-{}",std::process::id()));assert!(!root.exists());fs::create_dir_all(root.join("network-v2")).unwrap();
     for i in (0..2){fs::write(root.join(format!("campaign.{i}.json")),b"legacy sentinel").unwrap();fs::write(root.join(format!("network-v2/campaign.{i}.json")),b"prior v2 sentinel").unwrap();}
     std::env::set_var("ENGAGE_DIAGNOSTIC_DIR",&root);fs::write(root.join("runtime.enabled"),"engage-ap-campaign\n").unwrap();
-let c=engage_ap_campaign_core::run::Contract{contract_version:27,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&("linked-packet-test"),Default::default()).unwrap()};
+let c=engage_ap_campaign_core::run::Contract{contract_version:28,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&("linked-packet-test"),Default::default()).unwrap()};
     let packet=json!({"team":0,"slot":1,"slot_data":c,"checked_locations":[],"players":[]});
     let mut old=packet.clone();old["slot_data"]["scope"]=json!("unknown");assert!(net::connected("linked",&old).is_err());assert!(!root.join("network-v2-linked").exists());
     net::connected("linked",&packet).unwrap();let receipt=json!({"class":"NetworkItem","item":6300113,"location":-1,"player":2,"flags":0});

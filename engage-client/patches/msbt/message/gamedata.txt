@@ -9,3 +9,9 @@ Reach Seadall's room, then escape with Alear.
 
 [MID_RULE_AP_M015_LOSE]
 Alear falls.
+
+[MJID_AP_FellScion]
+Fell Scion
+
+[MJID_H_AP_FellScion]
+A master of fell magic. Promote from Fell Child at level 25 with a Master Seal. Retains Fell Spirit.

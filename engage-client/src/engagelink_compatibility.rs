@@ -56,7 +56,7 @@ fn borrower_outfit(job: &str, pass: bool) -> &'static str {
         "JID_ソードマスター" => "AP_EngageLinkLucina",
         "JID_パラディン" | "JID_ランスファイター" | "JID_ハルバーディア"
         | "JID_ソードペガサス" | "JID_ランスペガサス" | "JID_アクスペガサス" => "AP_EngageLinkEirika",
-        "JID_神竜ノ子" | "JID_邪竜ノ娘" | "JID_裏邪竜ノ娘" | "JID_裏邪竜ノ子" => "AP_EngageLinkCorrin",
+        "JID_神竜ノ子" | "JID_邪竜ノ娘" | "JID_AP_FellScion" | "JID_裏邪竜ノ娘" | "JID_裏邪竜ノ子" => "AP_EngageLinkCorrin",
         "JID_マスターモンク" | "JID_ダンサー" => "AP_EngageLinkByleth",
         "JID_マージカノン" | "JID_アクスファイター" | "JID_ベルセルク"
         | "JID_ピッチフォーク下級" | "JID_ピッチフォーク" => "AP_EngageLinkIke",

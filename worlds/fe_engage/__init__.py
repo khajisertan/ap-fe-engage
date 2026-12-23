@@ -2,7 +2,7 @@
 import hashlib
 from BaseClasses import Item, ItemClassification, Location, Region
 from .contract_digest import VERSION as CURRENT_CONTRACT_VERSION, current as current_contract_digest
-from .key_pacing import pace_keys, pace_opening_recruits, pace_early_items, pace_equipment, pace_second_emblems, validate_early_items, shop_rules, SIDE_CLEAR_FLOORS
+from .key_pacing import pace_keys, pace_opening_recruits, pace_early_items, pace_equipment, pace_second_emblems, finalize_early_items, validate_early_items, shop_rules, SIDE_CLEAR_FLOORS
 from .reward_pool import build_pool
 from .receipt_budget import validate_receipt_budget
 from .start_policy import generate as generate_starters, avatar_starts
@@ -373,6 +373,10 @@ class EngageWorld(World):
         pace_equipment(multiworld, multiworld.get_game_players(cls.game), DELIVERY, POLICY['equipment_codes'])
         pace_second_emblems(multiworld, multiworld.get_game_players(cls.game), SHOPS['locations'])
         validate_receipt_budget(multiworld, multiworld.get_game_players(cls.game))
+
+    @classmethod
+    def stage_finalize_multiworld(cls, multiworld):
+        finalize_early_items(multiworld, multiworld.get_game_players(cls.game))
 
     def fill_slot_data(self):
         # Recheck the final placement after balancing/other worlds' stage hooks,

@@ -18,6 +18,7 @@ fn partner_outfit(job: &str, gender: usize) -> Option<OutfitModels> {
         "JID_フロラージュ" => [None, Some(("uBody_Flr1AF_c150", "oBody_Flr1AF_c150"))],
         "JID_フロラージュ下級" => [None, Some(("uBody_Flr0AF_c150", "oBody_Flr0AF_c150"))],
         "JID_リンドブルム" => [None, Some(("uBody_Lnd1DF_c350", "oBody_Lnd1DF_c350"))],
+        "JID_AP_FellScion" => [None, Some(("uBody_Sdp0AF_c556", "oBody_Sdp0AF_c556"))],
         "JID_邪竜ノ娘" => [None, Some(("uBody_Sdp0AF_c551", "oBody_Sdp0AF_c551"))],
         "JID_裏邪竜ノ娘" => [None, Some(("uBody_Sds0AF_c099", "oBody_Sds0AF_c099"))],
         "JID_裏邪竜ノ子" => [Some(("uBody_Sds0AM_c049", "oBody_Sds0AM_c049")), None],

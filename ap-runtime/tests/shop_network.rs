@@ -19,7 +19,7 @@ fn shop_commit_requires_matching_campaign_and_exhausts_stock_run_wide() {
     let options = ClassOptions::default();
     let seed = "shop-network";
     let starters = start_policy::generate(seed, options).unwrap();
-    let contract = engage_ap_campaign_core::run::Contract{contract_version:27,catalogue_version: 2,catalogue_sha256: engage_ap_campaign_core::contract_digest::current(),scope: "campaign-shopsanity".into(),stat_policy: "personal-class-rounded-v1".into(),randomize_dlc_classes: false,goal: Some(Goal::StoryClears { required: 20 }),..engage_ap_campaign_core::run::Contract::current(&(seed),options).unwrap()};
+    let contract = engage_ap_campaign_core::run::Contract{contract_version:28,catalogue_version: 2,catalogue_sha256: engage_ap_campaign_core::contract_digest::current(),scope: "campaign-shopsanity".into(),stat_policy: "personal-class-rounded-v1".into(),randomize_dlc_classes: false,goal: Some(Goal::StoryClears { required: 20 }),..engage_ap_campaign_core::run::Contract::current(&(seed),options).unwrap()};
     net::connected(seed, &json!({
         "team": 0, "slot": 1, "slot_data": contract, "checked_locations": [], "players": []
     })).unwrap();
