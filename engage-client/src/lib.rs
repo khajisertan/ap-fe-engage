@@ -46,6 +46,7 @@ mod time_crystal;
 mod queued_recovery_policy;
 mod completion_retry_policy;
 mod creation_network;
+mod fell_scion;
 mod general_grants;
 mod personal_skills;
 mod pending_menu;

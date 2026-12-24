@@ -670,12 +670,16 @@ mod native {
         if job.is_null() || reclass_access(unit, job) == Some(false) {
             return false;
         }
-        if job.get_jid().to_string() == "JID_AP_FellScion" {
+        if job.get_jid().to_string() == crate::fell_scion::JOB {
             use engage::app::classchange::ClassChange_ChangeJobData_ProofTypes;
-            // This special line requires a manual promotion even for advanced units.
-            let eligible = unit.get_job().get_jid().to_string() == "JID_邪竜ノ娘"
-                && unit.get_level() >= 25
-                && row.get_proof_type() == ClassChange_ChangeJobData_ProofTypes::master();
+            let Some(eligible) = crate::fell_scion::promotion_requirement(
+                &unit.get_job().get_jid().to_string(),
+                unit.get_level(),
+                row.get_proof_type() == ClassChange_ChangeJobData_ProofTypes::master(),
+            ) else {
+                // Preserve the native Second Seal reset and its menu text.
+                return native;
+            };
             row.set_is_enough_level(eligible);
             row.set_cost_level("25");
             return native && eligible;
