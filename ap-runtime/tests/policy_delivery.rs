@@ -5,7 +5,7 @@ struct Temp(PathBuf);
 impl Temp{fn new()->Self{static N:AtomicUsize=AtomicUsize::new(0);Self(std::env::temp_dir().join(format!("engage-v3-{}-{}",std::process::id(),N.fetch_add(1,Ordering::Relaxed))))}}
 impl Drop for Temp{fn drop(&mut self){let _=fs::remove_dir_all(&self.0);}}
 fn store(t:&Temp,codes:&[i64])->Store{
- let mut s=Store::load(&t.0).unwrap();s.create(Binding{seed:"v3-tests".into(),team:0,slot:1,contract:engage_ap_campaign_core::run::Contract{contract_version:27,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&("v3-tests"),ClassOptions::default()).unwrap()}}).unwrap();
+ let mut s=Store::load(&t.0).unwrap();s.create(Binding{seed:"v3-tests".into(),team:0,slot:1,contract:engage_ap_campaign_core::run::Contract{contract_version:28,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&("v3-tests"),ClassOptions::default()).unwrap()}}).unwrap();
  s.transact(|r|r.receive(0,&codes.iter().map(|c|NetworkItem{item:*c,location:-1,player:2,flags:0}).collect::<Vec<_>>())).unwrap();s
 }
 #[derive(serde::Serialize,serde::Deserialize)]

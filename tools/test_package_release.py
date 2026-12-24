@@ -13,6 +13,21 @@ from release_build_provenance import digest
 from package_campaign_world import validate_shop_callbacks
 
 
+class WorldPackageTests(unittest.TestCase):
+    def test_unrelated_local_files_are_excluded(self):
+        from shutil import copytree
+        import package_campaign_world as packager
+
+        expected = packager.world_bytes()
+        with TemporaryDirectory() as tmp:
+            world = Path(tmp) / 'worlds/fe_engage'
+            copytree(packager.ROOT / 'worlds/fe_engage', world)
+            (world / 'debug.py').write_text('raise RuntimeError()')
+            (world / 'slot_dump.json').write_text('{"private": true}')
+            with patch.object(packager, 'ROOT', Path(tmp)):
+                self.assertTrue(expected == packager.world_bytes())
+
+
 class ShopCallbackTests(unittest.TestCase):
     def test_current_layout_and_malformed_catalogs(self):
         catalog = json.loads((Path(__file__).resolve().parents[1] / 'worlds/fe_engage/shop_catalog.json').read_bytes())

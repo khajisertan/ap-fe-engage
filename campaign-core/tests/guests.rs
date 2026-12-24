@@ -286,7 +286,7 @@ fn reserve_actors(p:&Plan,owned:&BTreeSet<String>,arrived:bool)->Vec<Actor>{
 fn firene_binding(random:bool)->Binding{
  let mut b = binding(random);
  if !cfg!(feature = "release-profile") {
-  b.contract.contract_version = 27;
+  b.contract.contract_version = 28;
   b.contract.scope = "campaign".into();
  }
  b
@@ -439,6 +439,7 @@ fn native_chapter_four_closed_journal_restores_after_reload() {
     // Keep the native capture intact. Exercise its Closed state with the
     // current contract without teaching the game to migrate an older save.
     let mut current: Binding = serde_json::from_str(binding).unwrap();
+    current.contract.contract_version = engage_ap_campaign_core::contract_digest::VERSION;
     current.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let binding = current.key();
     let body = engage_ap_campaign_core::guests::journal_body(wire).unwrap();

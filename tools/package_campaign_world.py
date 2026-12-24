@@ -8,6 +8,14 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# These files ship with the generator but do not define room compatibility.
+GENERATOR_FILES = (
+    '__init__.py', 'catalogue.py', 'contract_digest.py', 'generation_policy.json',
+    'key_pacing.py', 'options.py', 'receipt_budget.py', 'reward_pool.py',
+    'slot_data.py', 'start_policy.py',
+)
+
+
 def validate_shop_callbacks(catalog):
     rows = catalog['locations']
     if len(rows) != 10:
@@ -36,7 +44,8 @@ def world_bytes():
             info = zipfile.ZipInfo('fe_engage/' + name, (2026, 11, 2, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(info, (world / name).read_bytes())
-        for name in names:
+        package_files = {'worlds/fe_engage/' + name for name in GENERATOR_FILES}
+        for name in sorted(package_files.union(names)):
             source = (ROOT / name).resolve()
             if '..' in name or '\\' in name or name.startswith('/') or not source.is_relative_to(ROOT.resolve()):
                 raise ValueError('Unsafe contract input path')

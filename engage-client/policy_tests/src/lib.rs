@@ -1,3 +1,5 @@
+#[path = "../../src/fell_scion.rs"]
+pub mod fell_scion;
 #[path = "../../src/ownership_policy.rs"]
 pub mod ownership_policy;
 #[path = "../support/ownership_data.rs"]

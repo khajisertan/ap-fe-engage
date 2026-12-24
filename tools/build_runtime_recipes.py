@@ -115,7 +115,8 @@ def verify_all(game_data, asset_table, output_dir=None):
     pins.update(manifest["tables"])
     if pins.keys() != recipes.keys():
         raise ValueError("Recipe set differs from the release manifest")
-    paths = {"assettable": asset_table, "item": asset_table.with_name("Item.xml")}
+    paths = {"assettable": asset_table, "item": asset_table.with_name("Item.xml"),
+             "job": asset_table.with_name("Job.xml")}
     for script in (game_data / "scripts").glob("*.lua"):
         key = script.stem.lower() + ".txt"
         if key in paths:

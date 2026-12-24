@@ -16,7 +16,7 @@ fn active_and_completed_context_resume_only_matching_save_binding_chapter_and_se
 }
 #[test]
 fn mission_ownership_uses_only_acknowledged_prefix_not_newly_received_unlocks(){
-let mut run=Run::new(Binding{seed:"mission".into(),team:0,slot:1,contract:engage_ap_campaign_core::run::Contract{contract_version:27,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&("mission"),Default::default()).unwrap()}}).unwrap();
+let mut run=Run::new(Binding{seed:"mission".into(),team:0,slot:1,contract:engage_ap_campaign_core::run::Contract{contract_version:28,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&("mission"),Default::default()).unwrap()}}).unwrap();
     run.receive(0,&[6300007,6300113,6300007,6300113].map(|item|NetworkItem{item,location:-1,player:2,flags:0})).unwrap();
     assert_eq!(run.ownership(0).unwrap().characters.len(),4);assert_eq!(run.ownership(0).unwrap().emblems.len(),1);
     assert_eq!(run.ownership(1).unwrap().characters.len(),5);assert_eq!(run.ownership(1).unwrap().emblems.len(),1);

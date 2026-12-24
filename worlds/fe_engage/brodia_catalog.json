@@ -123,8 +123,8 @@
     },
     {
       "mission": 8,
-      "key": "loot.chapter8.drop.secret_book_axefighter",
-      "name": "Chapter 8 - Axefighter Secret Book Fixed Drop",
+      "key": "loot.chapter8.drop.secret_book",
+      "name": "Chapter 8 - Secret Book Fixed Drop",
       "code": 6310216,
       "kind": "drop",
       "source": {
@@ -133,7 +133,16 @@
         "slot": 1,
         "x": 14,
         "z": 7
-      }
+      },
+      "alternate_sources": [
+        {
+          "pid": "PID_M008_イルシオン兵_マージ",
+          "iid": "IID_秘伝の書",
+          "slot": 1,
+          "x": 5,
+          "z": 2
+        }
+      ]
     },
     {
       "mission": 8,
@@ -147,20 +156,6 @@
         "slot": 0,
         "x": 14,
         "z": 4
-      }
-    },
-    {
-      "mission": 8,
-      "key": "loot.chapter8.drop.secret_book_mage",
-      "name": "Chapter 8 - Mage Secret Book Fixed Drop",
-      "code": 6310218,
-      "kind": "drop",
-      "source": {
-        "pid": "PID_M008_イルシオン兵_マージ",
-        "iid": "IID_秘伝の書",
-        "slot": 1,
-        "x": 5,
-        "z": 2
       }
     },
     {

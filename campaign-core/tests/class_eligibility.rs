@@ -6,8 +6,8 @@ fn has(mask:u64, id:&str)->bool { mask & reclass_bit(id).unwrap() != 0 }
 fn five_extras_match_the_fixed_seed_family_comparison() {
     let seed = "87bef01a4f9fab989169e22dff91cac2";
     for (pid, base, expected) in [
-        ("PID_ヴェイル", "JID_モンク", 0x44c940e0002884),
-        ("PID_アイビー", "JID_アクスペガサス", 0x1000f216290090a),
+        ("PID_ヴェイル", "JID_モンク", 0x84c940e0002884),
+        ("PID_アイビー", "JID_アクスペガサス", 0x2000f216290090a),
     ] {
         assert_eq!(Eligibility::Restricted(5).mask(seed, pid, base, 2, true).unwrap(), Some(expected));
     }
@@ -69,4 +69,13 @@ fn draws_are_distinct_stable_and_gender_compatible() {
     }
     assert!(!has(Eligibility::Unrestricted.mask("seed","avatar","JID_ソードファイター",2,false).unwrap().unwrap(),"JID_裏邪竜ノ娘"));
     assert_eq!(Eligibility::Native.mask("seed","avatar","unused",2,false).unwrap(),None);
+}
+
+#[test]
+fn fell_scion_follows_fell_child_without_an_extra_draw() {
+    let eligible = Eligibility::Restricted(0).mask("test", "Anna", "JID_邪竜ノ娘", 2, false).unwrap().unwrap();
+    assert_eq!(eligible.count_ones(), 2);
+    assert!(has(eligible, "JID_AP_FellScion"));
+    let other = Eligibility::Restricted(0).mask("test", "Anna", "JID_モンク", 2, false).unwrap().unwrap();
+    assert!(!has(other, "JID_AP_FellScion"));
 }

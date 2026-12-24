@@ -594,7 +594,7 @@ mod native {
         Ok(())
     }
 
-    fn saved_reclass_mask(unit:Unit)->Option<u64>{
+    fn reclass_access(unit:Unit,job:JobData)->Option<bool>{
         if unit.is_null() || unit.check_status(Unit_Status::dispos_guset()){return None;}
         let person=unit.get_person();
         if person.is_null() || person.get_pid().is_null(){return None;}
@@ -603,9 +603,18 @@ mod native {
         let vars=user.get_variable();
         if vars.is_null(){return None;}
         let key=format!("G_APReclass_{}",person.get_pid().to_string());
-        if !vars.is_exist(key.as_str()){return None;}
-        let value=vars.get_string(key.as_str());
-        Some(if value.is_null(){0}else{u64::from_str_radix(&value.to_string(),16).unwrap_or(0)})
+        if vars.is_exist(key.as_str()){
+            let value=vars.get_string(key.as_str());
+            let mask=if value.is_null(){0}else{u64::from_str_radix(&value.to_string(),16).unwrap_or(0)};
+            return mask_access(mask,job);
+        }
+        // Native pools have no saved mask. A randomized starting job does
+        // not change the person's default line used by enumeration and CCCheck.
+        if job.is_null() || job.get_jid().to_string()!=crate::fell_scion::JOB
+            || !vars.is_exist(KEY){return None;}
+        let current=unit.get_job();
+        if current.is_null(){return None;}
+        crate::fell_scion::native_line_access(&current.get_jid().to_string())
     }
 
     fn mask_access(mask:u64,job:JobData)->Option<bool>{
@@ -616,9 +625,7 @@ mod native {
         Some(reclass_bit(&id).is_some_and(|bit|mask&bit!=0))
     }
 
-    fn reclass_access(unit:Unit,job:JobData)->Option<bool>{
-        mask_access(saved_reclass_mask(unit)?,job)
-    }
+
 
     fn selected_class_unit() -> Option<Unit> {
         use engage::app::sortieselectionunitmanager::{SortieSelectionUnitManager,ISortieSelectionUnitManager};
@@ -666,7 +673,25 @@ mod native {
     #[skyline::hook(offset=0x19c6700)]
     fn check_reclass(row:ChangeRow,unit:Unit,method:unity::OptionalMethod)->bool{
         let native=call_original!(row,unit,method);
-        native && reclass_access(unit,row.get_job())!=Some(false)
+        let job = row.get_job();
+        if job.is_null() || reclass_access(unit, job) == Some(false) {
+            return false;
+        }
+        if job.get_jid().to_string() == crate::fell_scion::JOB {
+            use engage::app::classchange::ClassChange_ChangeJobData_ProofTypes;
+            let Some(eligible) = crate::fell_scion::promotion_requirement(
+                &unit.get_job().get_jid().to_string(),
+                unit.get_level(),
+                row.get_proof_type() == ClassChange_ChangeJobData_ProofTypes::master(),
+            ) else {
+                // Preserve the native Second Seal reset and its menu text.
+                return native;
+            };
+            row.set_is_enough_level(eligible);
+            row.set_cost_level("25");
+            return native && eligible;
+        }
+        native
     }
 
     // AddToListForChange's generic enumeration tests the reclass flag in

@@ -1,6 +1,6 @@
 use engage_ap_campaign_core::{locations,run::{Binding,Contract,Run},catalogue::ClassOptions,NetworkItem,mission::Context,start_policy};
 use std::collections::BTreeSet;
-fn run()->Run{let seed="firene-offline";let options=ClassOptions::default();let start=start_policy::generate(seed,options).unwrap();Run::new(Binding{seed:seed.into(),team:0,slot:1,contract:engage_ap_campaign_core::run::Contract{contract_version:27,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&(seed),options).unwrap()}}).unwrap()}
+fn run()->Run{let seed="firene-offline";let options=ClassOptions::default();let start=start_policy::generate(seed,options).unwrap();Run::new(Binding{seed:seed.into(),team:0,slot:1,contract:engage_ap_campaign_core::run::Contract{contract_version:28,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&(seed),options).unwrap()}}).unwrap()}
 #[test]fn firene_requires_applied_keys_for_each_stage(){
  let mut r=run();let items=[6304001,6303002,6303002].map(|item|NetworkItem{item,location:-1,player:0,flags:1});r.receive(0,&items).unwrap();
  for m in 1..=3{assert!(locations::access(&r,&BTreeSet::new(),m).unwrap());}
@@ -12,7 +12,7 @@ fn run()->Run{let seed="firene-offline";let options=ClassOptions::default();let 
  let mut old=r.clone();old.binding.contract.contract_version=0;old.binding.contract.scope="campaign".into();assert!(locations::access(&old,&[1].into(),4).is_err());
 }
 #[test]fn firene_catalogue_adds_ids_without_changing_opening_or_counting_replays(){
- let mut r=run();let all=r.binding.contract.locations();assert_eq!(all.len(), 254);assert_eq!(all.iter().map(|l|l.code).collect::<BTreeSet<_>>().len(), 254);
+ let mut r=run();let all=r.binding.contract.locations();assert_eq!(all.len(), 253);assert_eq!(all.iter().map(|l|l.code).collect::<BTreeSet<_>>().len(), 253);
  let old=engage_ap_campaign_core::catalog().locations;assert_eq!(old.len(),11);for l in old{assert!(all.iter().any(|x|x.code==l.code&&x.key==l.key&&x.mission==l.mission));}
  r.local_checks.extend([6310104,6310010,6310013,6310009]);r.validate().unwrap();assert_eq!(r.distinct_story_clears(),1);r.server_checks.insert(6310104);assert_eq!(r.distinct_story_clears(),1);
  let mut legacy=r.clone();legacy.binding.contract.contract_version=0;legacy.binding.contract.scope="campaign".into();assert!(legacy.validate().is_err());
@@ -61,7 +61,7 @@ fn recruitment_paralogues_require_one_applied_firene_key_and_distinct_story_clea
 #[test]
 fn brodia_requires_its_own_applied_key_and_has_an_independent_context() {
     let mut binding = run().binding;
-    binding.contract.contract_version = 27;
+    binding.contract.contract_version = 28;
     binding.contract.scope = "campaign".into();
     binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let mut r = Run::new(binding).unwrap();
@@ -89,11 +89,11 @@ fn brodia_requires_its_own_applied_key_and_has_an_independent_context() {
     assert_eq!(r.distinct_story_clears(), 2);
 
     let mut legacy = r.binding.clone();
-    legacy.contract.contract_version = 27;
+    legacy.contract.contract_version = 28;
     legacy.contract.scope = "campaign".into();
     legacy.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let legacy = Run::new(legacy).unwrap();
-    assert_eq!(legacy.binding.contract.locations().len(), 254);
+    assert_eq!(legacy.binding.contract.locations().len(), 253);
     assert!(!locations::access(&legacy, &BTreeSet::new(), 7).unwrap());
 }
 
@@ -101,7 +101,7 @@ fn brodia_requires_its_own_applied_key_and_has_an_independent_context() {
 fn pending_loot_is_bound_deduplicated_and_limited_to_authored_checks() {
     use engage_ap_campaign_core::loot::{catalogue, Kind, PendingChecks};
     let mut binding = run().binding;
-    binding.contract.contract_version = 27;
+    binding.contract.contract_version = 28;
     binding.contract.scope = "campaign".into();
     binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let mut run = Run::new(binding).unwrap();
@@ -138,7 +138,7 @@ fn pending_loot_is_bound_deduplicated_and_limited_to_authored_checks() {
 #[test]
 fn chapter9_adds_five_checks_and_requires_an_applied_brodia_key() {
     let mut binding = run().binding;
-    binding.contract.contract_version = 27;
+    binding.contract.contract_version = 28;
     binding.contract.scope = "campaign".into();
     binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let mut run = Run::new(binding).unwrap();
@@ -147,9 +147,9 @@ fn chapter9_adds_five_checks_and_requires_an_applied_brodia_key() {
     assert!(locations::access(&run, &[0].into(), 9).unwrap());
     assert!(!locations::access(&run, &[0].into(), 10).unwrap());
     let locations = run.binding.contract.locations();
-    assert_eq!(locations.len(), 254);
+    assert_eq!(locations.len(), 253);
     assert_eq!(locations.iter().filter(|location| location.mission == 9).count(), 5);
-    assert_eq!(locations.iter().map(|location| location.code).collect::<BTreeSet<_>>().len(), 254);
+    assert_eq!(locations.iter().map(|location| location.code).collect::<BTreeSet<_>>().len(), 253);
     let context = Context::start(run.binding.key(), &run.binding.contract, 9).unwrap();
     let encoded = context.encode().unwrap();
     assert_eq!(Context::parse(&encoded, &run.binding.key()).unwrap().resume("CID_M009", 3), Ok(9));
@@ -175,7 +175,7 @@ fn chapter9_adds_five_checks_and_requires_an_applied_brodia_key() {
 fn elusia_access_and_guest_plan_are_independent_of_chapter10_clear() {
     use engage_ap_campaign_core::guests::{Journal, Phase, Plan};
     let mut binding = run().binding;
-    binding.contract.contract_version = 27;
+    binding.contract.contract_version = 28;
     binding.contract.scope = "campaign".into();
     binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let mut run = Run::new(binding).unwrap();
@@ -192,7 +192,7 @@ fn elusia_access_and_guest_plan_are_independent_of_chapter10_clear() {
     }
     assert!(!locations::access(&run, &[0].into(), 9).unwrap());
     assert!(!locations::access(&run, &[0].into(), 12).unwrap());
-    assert_eq!(run.binding.contract.locations().iter().map(|loc| loc.code).collect::<BTreeSet<_>>().len(), 254);
+    assert_eq!(run.binding.contract.locations().iter().map(|loc| loc.code).collect::<BTreeSet<_>>().len(), 253);
 
     let owned = run.binding.contract.starting_characters.iter().cloned().collect::<BTreeSet<_>>();
     let plan = Plan::authored_wave(&run.binding, &owned, &owned, &owned, &BTreeSet::new(), 3, 11).unwrap();
@@ -206,7 +206,7 @@ fn elusia_access_and_guest_plan_are_independent_of_chapter10_clear() {
 fn solm_keys_open_their_stages_and_guest_slots_keep_authored_levels() {
     use engage_ap_campaign_core::guests::{Journal, Phase, Plan, authored_slots};
     let mut binding = run().binding;
-    binding.contract.contract_version = 27;
+    binding.contract.contract_version = 28;
     binding.contract.scope = "campaign".into();
     binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let mut run = Run::new(binding).unwrap();
@@ -223,9 +223,9 @@ fn solm_keys_open_their_stages_and_guest_slots_keep_authored_levels() {
     assert!(!locations::access(&run, &[1].into(), 11).unwrap());
     assert!(locations::access(&run, &[1, 2].into(), 15).unwrap());
     let v10 = run.binding.contract.locations().into_iter().map(|loc| loc.code).collect::<BTreeSet<_>>();
-    assert_eq!(v10.len(), 254);
+    assert_eq!(v10.len(), 253);
     let mut v11 = run.binding.contract.clone();
-    v11.contract_version = 27;
+    v11.contract_version = 28;
     v11.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     v11.validate().unwrap();
     let v11 = v11.locations().into_iter().map(|loc| loc.code).collect::<BTreeSet<_>>();
@@ -248,7 +248,7 @@ fn solm_stage_two_requires_two_applied_keys_and_pins_native_guest_roles() {
     use engage_ap_campaign_core::guests::{resolve_cleanup, Actor, Journal, Phase, Plan, SEADALL};
 
     let mut binding = run().binding;
-    binding.contract.contract_version = 27;
+    binding.contract.contract_version = 28;
     binding.contract.scope = "campaign".into();
     binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let mut run = Run::new(binding).unwrap();
@@ -267,7 +267,7 @@ fn solm_stage_two_requires_two_applied_keys_and_pins_native_guest_roles() {
     assert!(locations::access(&run, &[0].into(), 14).unwrap());
     assert!(!locations::access(&run, &[0, 1].into(), 17).unwrap());
     let checks = run.binding.contract.locations().into_iter().map(|l| l.code).collect::<BTreeSet<_>>();
-    assert_eq!(checks.len(), 254);
+    assert_eq!(checks.len(), 253);
 
     let owned = run.binding.contract.starting_characters.iter()
         .filter(|pid| pid.as_str() != SEADALL).cloned().collect::<BTreeSet<_>>();
@@ -310,7 +310,7 @@ fn solm_stage_two_requires_two_applied_keys_and_pins_native_guest_roles() {
 #[test]
 fn chapter17_uses_firenes_second_applied_key_and_its_own_save_context() {
     let mut binding = run().binding;
-    binding.contract.contract_version = 27;
+    binding.contract.contract_version = 28;
     binding.contract.scope = "campaign".into();
     binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let mut run = Run::new(binding).unwrap();
@@ -332,14 +332,14 @@ fn chapter17_uses_firenes_second_applied_key_and_its_own_save_context() {
 
     let checks: BTreeSet<_> = run.binding.contract.locations().into_iter().map(|l| l.code).collect();
     let mut old_binding = run.binding.clone();
-    old_binding.contract.contract_version = 27;
+    old_binding.contract.contract_version = 28;
     old_binding.contract.scope = "campaign".into();
     old_binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let mut old = Run::new(old_binding).unwrap();
     old.receive(0, &keys).unwrap();
     assert!(locations::access(&old, &[0, 3].into(), 17).unwrap());
     let old_checks = old.binding.contract.locations().into_iter().map(|l| l.code).collect();
-    assert_eq!(checks.len(), 254);
+    assert_eq!(checks.len(), 253);
     assert_eq!(
         checks.difference(&old_checks).copied().collect::<Vec<_>>(),
         Vec::<i64>::new()
@@ -352,7 +352,7 @@ fn elusia_second_stage_requires_its_own_keys_and_preserves_contact_actor_roles()
     use engage_ap_campaign_core::guests::{resolve_cleanup, Actor, Journal, Phase, Plan, LINDEN, SAPHIR};
 
     let mut binding = run().binding;
-    binding.contract.contract_version = 27;
+    binding.contract.contract_version = 28;
     binding.contract.scope = "campaign".into();
     binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let mut run = Run::new(binding).unwrap();
@@ -370,7 +370,7 @@ fn elusia_second_stage_requires_its_own_keys_and_preserves_contact_actor_roles()
         assert_eq!(Context::parse(&body, &run.binding.key()).unwrap().resume(&format!("CID_M{mission:03}"), 5), Ok(mission));
     }
     assert!(!locations::access(&run, &[0, 3].into(), 21).unwrap());
-    assert_eq!(run.binding.contract.locations().iter().map(|row| row.code).collect::<BTreeSet<_>>().len(), 254);
+    assert_eq!(run.binding.contract.locations().iter().map(|row| row.code).collect::<BTreeSet<_>>().len(), 253);
 
     let owned: BTreeSet<_> = run.binding.contract.starting_characters.iter()
         .filter(|pid| ![LINDEN, SAPHIR].contains(&pid.as_str())).cloned().collect();
@@ -399,7 +399,7 @@ fn lythos_key_opens_both_routes_without_a_clear_and_guest_levels_follow_the_slot
     use engage_ap_campaign_core::guests::{authored_slots, Journal, Phase, Plan};
 
     let mut binding = run().binding;
-    binding.contract.contract_version = 27;
+    binding.contract.contract_version = 28;
     binding.contract.scope = "campaign".into();
     binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let mut run = Run::new(binding).unwrap();
@@ -427,7 +427,7 @@ fn lythos_key_opens_both_routes_without_a_clear_and_guest_levels_follow_the_slot
     assert!(!locations::access(&run, &[0].into(), 20).unwrap());
     assert!(!locations::access(&run, &[0].into(), 23).unwrap());
     let checks = run.binding.contract.locations();
-    assert_eq!(checks.iter().map(|row| row.code).collect::<BTreeSet<_>>().len(), 254);
+    assert_eq!(checks.iter().map(|row| row.code).collect::<BTreeSet<_>>().len(), 253);
     assert_eq!(checks.iter().filter(|row| row.mission==21).count(), 6);
     assert_eq!(checks.iter().filter(|row| row.mission==22).count(), 17);
     assert_eq!(checks.iter().filter(|row| row.mission==22 && row.key.contains(".emblem.")).count(), 12);
@@ -436,7 +436,7 @@ fn lythos_key_opens_both_routes_without_a_clear_and_guest_levels_follow_the_slot
 #[test]
 fn gradlon_routes_require_only_its_key_and_stop_before_the_final_battle() {
     let mut binding = run().binding;
-    binding.contract.contract_version = 27;
+    binding.contract.contract_version = 28;
     binding.contract.scope = "campaign".into();
     binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let mut run = Run::new(binding).unwrap();
@@ -455,36 +455,36 @@ fn gradlon_routes_require_only_its_key_and_stop_before_the_final_battle() {
     assert!(!locations::access(&run, &[1].into(), 22).unwrap());
     assert!(!locations::access(&run, &[0, 1].into(), 26).unwrap());
     let locations = run.binding.contract.locations();
-    assert_eq!(locations.iter().map(|r| r.code).collect::<BTreeSet<_>>().len(), 254);
+    assert_eq!(locations.iter().map(|r| r.code).collect::<BTreeSet<_>>().len(), 253);
     assert!(locations.iter().all(|r| r.mission <= 115));
     assert_eq!(locations.iter().filter(|r| (23..=25).contains(&r.mission)).count(), 12);
 
     let mut old = run.binding.contract.clone();
-    old.contract_version = 27;
+    old.contract_version = 28;
     old.scope = "campaign".into();
     old.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     assert!(old.validate().is_ok());
-    assert_eq!(old.locations().len(), 254);
+    assert_eq!(old.locations().len(), 253);
 }
 
 #[test]
 fn trials_require_applied_receipts_and_exclude_side_clears_from_readiness() {
     use engage_ap_campaign_core::goal::Goal;
     let mut binding = run().binding;
-    binding.contract.contract_version = 27;
+    binding.contract.contract_version = 28;
     binding.contract.scope = "campaign".into();
     binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     binding.contract.goal = Some(Goal::StoryClears { required: 20 });
     binding.contract.validate().unwrap();
-    assert_eq!(binding.contract.locations().len(), 254);
+    assert_eq!(binding.contract.locations().len(), 253);
     assert!(engage_ap_campaign_core::mission::supported(&binding.contract, 107));
 
-    binding.contract.contract_version = 27;
+    binding.contract.contract_version = 28;
     binding.contract.scope = "campaign".into();
     binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let mut run = Run::new(binding).unwrap();
     let locations = run.binding.contract.locations();
-    assert_eq!(locations.len(), 254);
+    assert_eq!(locations.len(), 253);
     let story: Vec<_> = locations.iter().filter(|location| {
         (1..=25).contains(&location.mission) && location.key.ends_with(".clear")
     }).map(|location| location.code).collect();
@@ -525,15 +525,15 @@ fn trials_require_applied_receipts_and_exclude_side_clears_from_readiness() {
 fn current_shop_stock_is_price_gated_and_exhausted_run_wide() {
     use engage_ap_campaign_core::{goal::Goal, shops::{self, Availability}};
     let mut binding = run().binding;
-    binding.contract.contract_version = 27;
+    binding.contract.contract_version = 28;
     binding.contract.scope = "campaign".into();
     binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     binding.contract.goal = Some(Goal::StoryClears { required: 20 });
     let off = Run::new(binding.clone()).unwrap();
-    assert_eq!(off.binding.contract.locations().len(), 254);
+    assert_eq!(off.binding.contract.locations().len(), 253);
     assert!(shops::catalogue().iter().all(|stock| stock.availability(&off).is_none()));
 
-    binding.contract.contract_version = 27;
+    binding.contract.contract_version = 28;
     binding.contract.scope = "campaign-shopsanity".into();
     binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let mut legacy = Run::new(binding.clone()).unwrap();
@@ -542,14 +542,14 @@ fn current_shop_stock_is_price_gated_and_exhausted_run_wide() {
     binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     let mut run = Run::new(binding).unwrap();
     let locations = run.binding.contract.locations();
-    assert_eq!(locations.len(), 264);
+    assert_eq!(locations.len(), 263);
     assert_eq!(legacy.binding.contract.locations().iter().map(|l| l.code).collect::<Vec<_>>(),
         locations.iter().map(|l| l.code).collect::<Vec<_>>());
     let expensive = shops::catalogue().last().unwrap();
     assert_eq!(expensive.availability(&run), Some(Availability::Available));
     assert_eq!(shops::quote(&run, expensive, 2000), Err("Not enough gold."));
     assert_eq!(shops::quote(&run, expensive, 2500), Ok(0));
-    assert_eq!(locations.iter().map(|location| location.code).collect::<BTreeSet<_>>().len(), 264);
+    assert_eq!(locations.iter().map(|location| location.code).collect::<BTreeSet<_>>().len(), 263);
     assert_eq!(shops::catalogue().iter().map(|stock| stock.price).sum::<u32>(), 15_000);
     let story: Vec<_> = locations.iter().filter(|location| {
         (1..=25).contains(&location.mission) && location.key.ends_with(".clear")
@@ -615,7 +615,7 @@ fn shop_purchases_verify_debit_before_recording_and_fail_closed() {
     }
 
     let mut binding = run().binding;
-    binding.contract.contract_version = 27;
+    binding.contract.contract_version = 28;
     binding.contract.scope = "campaign-shopsanity".into();
     binding.contract.catalogue_sha256 = engage_ap_campaign_core::contract_digest::current();
     binding.contract.goal = Some(Goal::StoryClears { required: 20 });
@@ -663,4 +663,16 @@ fn shop_purchases_verify_debit_before_recording_and_fail_closed() {
     run.local_checks.insert(debit.code);
     assert_eq!(shops::purchase(&run, stock, &mut cleanup_failed), Err("This AP stock is sold out."));
     assert_eq!(cleanup_failed.gold, 1500);
+}
+
+#[test]
+fn both_secret_book_carriers_resolve_to_one_check() {
+    use engage_ap_campaign_core::loot::{carried_check, catalogue};
+    let rows = catalogue();
+    for (pid, spawn) in [("PID_M008_異形兵_アクスファイター", (14, 7)), ("PID_M008_イルシオン兵_マージ", (5, 2))] {
+        let book = carried_check(rows, 8, pid, "IID_秘伝の書", 1, spawn).unwrap();
+        assert_eq!(book.location.code, 6310216);
+    }
+    assert!(rows.iter().all(|row| row.location.code != 6310218));
+    assert_eq!(carried_check(rows, 8, "PID_M008_イルシオン兵_マージ", "IID_ウィンド", 0, (14, 4)).unwrap().location.code, 6310217);
 }

@@ -123,7 +123,7 @@ mod tests {
                 avatar_classes: None,
                 engagelink_partners: Vec::new(),
                 alear_hair: Default::default(),
-                contract_version:27,
+                contract_version:28,
                 catalogue_version: 2,
                 catalogue_sha256: crate::contract_digest::current(),
                 scope: "campaign".into(),

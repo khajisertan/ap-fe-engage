@@ -24,6 +24,7 @@ pub struct Check {
     pub location: Location,
     pub kind: Kind,
     pub source: Source,
+    pub ambush_house: Option<(i32, i32)>,
     #[serde(default)]
     pub alternate_sources: Vec<Source>,
     #[serde(default)]

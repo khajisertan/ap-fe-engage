@@ -6,7 +6,7 @@ impl Temp {fn new()->Self {static N:AtomicU64=AtomicU64::new(0);Self(std::env::t
 impl Drop for Temp {fn drop(&mut self){let _=fs::remove_dir_all(&self.0);}}
 fn store(root:&Temp)->Store {
     let mut store=Store::load(&root.0).unwrap();
-    store.create(Binding{seed:"delivery-test".into(),team:0,slot:1,contract:engage_ap_campaign_core::run::Contract{contract_version:27,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&("delivery-test"),ClassOptions::default()).unwrap()}}).unwrap();
+    store.create(Binding{seed:"delivery-test".into(),team:0,slot:1,contract:engage_ap_campaign_core::run::Contract{contract_version:28,catalogue_version:2,catalogue_sha256:engage_ap_campaign_core::contract_digest::current(),scope:"campaign".into(),stat_policy:"personal-class-rounded-v1".into(),randomize_dlc_classes:false,..engage_ap_campaign_core::run::Contract::current(&("delivery-test"),ClassOptions::default()).unwrap()}}).unwrap();
     store.transact(|r|r.receive(0,&[NetworkItem{item:6300008,location:-1,player:2,flags:0}])).unwrap();store
 }
 

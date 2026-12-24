@@ -4,7 +4,7 @@ import json
 import pkgutil
 from pathlib import Path
 
-VERSION = 27
+VERSION = 28
 
 
 def normalize(name, body):
