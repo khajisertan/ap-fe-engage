@@ -1,8 +1,10 @@
 # Installing Fire Emblem Engage Archipelago
 
-The player ZIP targets Engage 2.0.0 with Cobalt 1.31.0. Use the Cobalt ZIP and APWorld from the same release. If a release changes the campaign fingerprint, generate a fresh room with its APWorld and start a New Game with its client.
+**Continuing a beta campaign?** Keep using your current client, room, and save. Beta rooms and saves won’t work with 1.0.0.
 
-**Contract v28 requires a new room and a new save.** Finish an existing v27 campaign with its matching release. The v28 pair establishes the baseline for future client updates. Use Archipelago 0.6.9 for the post-balancing Time Crystal repair.
+**Starting a campaign with 1.0.0?** Generate a new room with `fe_engage.apworld` and the example YAML from the 1.0.0 release. Each Engage player needs Engage 2.0.0, Cobalt 1.31.0, and `Cobalt.zip` from that same release. Start a **New Game** and create a new save.
+
+**Updating an ongoing campaign?** Check the release notes before installing an update to see whether you can keep your room and save.
 
 ## Drop-in player ZIP
 
@@ -21,7 +23,10 @@ campaign scripts or outfit table may conflict.
 ## Generate and connect
 
 Install `fe_engage.apworld` on the Archipelago generator or host (version 0.6.7
-or later). Copy the [example player YAML](Fire%20Emblem%20Engage.yaml) into your player
+or later). Use Archipelago 0.6.9 if you want the generator to move a late Time Crystal
+to an earlier reachable location when possible.
+
+Copy the [example player YAML](Fire%20Emblem%20Engage.yaml) into your player
 configuration directory and set `name` to your room slot name.
 The default goal opens Chapter 26 after 20 distinct story clears and ends when you defeat Sombron. For a shorter run, see [the campaign goal options](PLAYER_GUIDE.md#what-is-the-goal-of-this-game-when-randomized).
 
