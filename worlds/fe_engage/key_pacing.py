@@ -1,4 +1,6 @@
 """Generation-only campaign pacing. Native mission access and receipt delivery stay immediate."""
+from collections import deque
+
 from BaseClasses import CollectionState, ItemClassification
 from Fill import FillError, swap_location_item
 from .catalogue import POLICY
@@ -271,6 +273,36 @@ def pace_early_items(world, players):
                 world._engage_paced_crystals[target] = target.item
 
 
+def match_crystal_targets(state, sources, reached, deadline):
+    """Find distinct filler targets without changing the world during the search."""
+    assignments = {}
+    occupants = {}
+    for source in sources:
+        # Try free targets first, preserving the original same-owner preference.
+        # If necessary, follow occupied targets to reroute earlier assignments.
+        queue = deque([source])
+        parent = {}
+        while queue:
+            current = queue.popleft()
+            candidates = (loc for loc in reached if loc not in parent and can_swap(state, current, loc))
+            for target in sorted(candidates, key=lambda loc: loc.item.player != current.item.player):
+                parent[target] = current
+                if target not in occupants:
+                    break
+                queue.append(occupants[target])
+            else:
+                continue
+            # Flip the alternating path from the free target back to this source.
+            while target is not None:
+                current = parent[target]
+                occupants[target] = current
+                assignments[current], target = target, assignments.get(current)
+            break
+        else:
+            raise FillError(f'No legal filler swap for {source.item} at {source} through Chapter {deadline}')
+    return assignments
+
+
 def finalize_early_items(world, players):
     paced = getattr(world, '_engage_paced_crystals', {})
     swaps = []
@@ -279,15 +311,10 @@ def finalize_early_items(world, players):
             locations = sorted(world.get_filled_locations())
             deadline = max(EARLY_ITEM_WEIGHTS['Draconic Time Crystal'])
             state, reached = reachable_by_band(world, players, locations, [deadline])
-            for source, crystal in paced.items():
-                if source in reached or source.item is not crystal or not source.locked:
-                    continue
-                if crystal.classification != ItemClassification.useful:
-                    continue
-                candidates = (loc for loc in reached if can_swap(state, source, loc))
-                target = min(candidates, key=lambda loc: loc.item.player != crystal.player, default=None)
-                if target is None:
-                    raise FillError(f'No legal filler swap for {crystal} at {source} through Chapter {deadline}')
+            late = [source for source, crystal in paced.items()
+                    if source not in reached and source.item is crystal and source.locked
+                    and crystal.classification == ItemClassification.useful]
+            for source, target in match_crystal_targets(state, late, reached, deadline).items():
                 swap_location_item(source, target, check_locked=False)
                 source.locked, target.locked = False, True
                 swaps.append((source, target))

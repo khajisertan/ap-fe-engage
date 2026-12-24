@@ -91,6 +91,32 @@ class CrystalTests(unittest.TestCase):
         self.assertTrue(self.local.locked)
         self.assertFalse(self.crystal.locked)
 
+    def test_two_late_crystals_share_one_preferred_target(self):
+        self.chapters['2'] = 13
+        second = Location(5, 2, 'Draconic Time Crystal', Classification.useful, owner=2)
+        second.requires = 'Scissors'
+        second.locked = True
+        self.world.get_filled_locations().append(second)
+        self.world._engage_paced_crystals[second] = second.item
+        self.foreign.can_fill = lambda state, item, check_access: item.player == 1
+        first_item, second_item = self.crystal.item, second.item
+        local_item, foreign_item = self.local.item, self.foreign.item
+
+        # Both need the same filler when the other target is locked.
+        self.foreign.locked = True
+        with patch.object(pacing, 'swap_location_item', wraps=swap) as swaps:
+            with self.assertRaises(ValueError):
+                pacing.finalize_early_items(self.world, [1])
+            swaps.assert_not_called()
+        self.foreign.locked = False
+        pacing.finalize_early_items(self.world, [1])
+        self.assertIs(self.foreign.item, first_item)
+        self.assertIs(self.local.item, second_item)
+        self.assertIs(self.crystal.item, foreign_item)
+        self.assertIs(second.item, local_item)
+        self.assertTrue(self.local.locked and self.foreign.locked)
+        self.assertFalse(self.crystal.locked or second.locked)
+
     def test_plando_is_preserved(self):
         self.chapters['2'] = 13
         self.world._engage_paced_crystals.clear()
