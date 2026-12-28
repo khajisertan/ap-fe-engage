@@ -53,12 +53,33 @@ def can_swap(state, source, target):
             and target.can_fill(state, source.item, False))
 
 
+def stalled_key_swap(world, state, seen_at, blocked):
+    """Recover one key, then let normal progression and filler placement resume."""
+    # Exhaust equipment across all blocked keys before considering any seal.
+    for codes in (POLICY['equipment_codes'], POLICY['standalone_seals']):
+        for item, owners, copies, earliest in blocked:
+            source = item.location
+            candidates = [
+                loc for loc, opened in seen_at.items()
+                if opened >= earliest and not loc.locked and isinstance(loc.address, int)
+                and loc.item.game == item.game and loc.item.player == item.player
+                and loc.item.classification == ItemClassification.useful
+                and loc.item.code in codes
+                and source.can_fill(state, loc.item, False)
+                and loc.can_fill(state, item, False)
+            ]
+            if candidates:
+                return item, owners, copies, world.worlds[owners[0]].random.choice(candidates)
+    return None
+
+
 def pace_keys(world, players, catalogue):
     """Build a forward placement witness through the actual filled multiworld.
 
     Hold movable keys out of the simulation until their section approaches. Place
     each into a legally fillable check that first opened within its window. Moving
-    a filler back into the original hole preserves every slot's receipt count.
+    filler back preserves receipt counts. Only a complete stall permits trading
+    the same recipient's equipment or, as a last resort, a seal.
     """
     bands = sorted((chapters[0], row['name'], copy)
                    for row in catalogue for copy, chapters in enumerate(row['groups'], 1))
@@ -101,6 +122,7 @@ def pace_keys(world, players, catalogue):
         unseen.difference_update(new)
         seen_at.update((loc, step) for loc in new)
         dealt = []
+        blocked = []
         reserved = set()
         for item, owners in pending:
             name = item.name
@@ -117,6 +139,8 @@ def pace_keys(world, players, catalogue):
             candidates = [loc for loc, opened in seen_at.items()
                           if opened >= earliest and can_swap(state, source, loc)]
             if not candidates:
+                if not new and not dealt:
+                    blocked.append((item, owners, copies, earliest))
                 continue
             target = world.worlds[owners[0]].random.choice(candidates)
             if target != source:
@@ -125,6 +149,15 @@ def pace_keys(world, players, catalogue):
             dealt.append((item, owners))
             reserved.update((p, name) for p in owners)
             assigned.update(((p, name), copy) for p, copy in zip(owners, copies))
+        if not new and not dealt:
+            recovery = stalled_key_swap(world, state, seen_at, blocked)
+            if recovery is None:
+                raise FillError(f'No fair reachable placement for regional keys: {[(i.name, ps) for i, ps in pending]}')
+            item, owners, copies, target = recovery
+            swap_location_item(item.location, target)
+            target.locked = True
+            dealt.append((item, owners))
+            assigned.update(((p, item.name), copy) for p, copy in zip(owners, copies))
         # Track by identity; equal progressive copies compare equal in AP.
         placed = {id(item) for item, _ in dealt}
         pending = [(item, owners) for item, owners in pending if id(item) not in placed]
@@ -133,8 +166,6 @@ def pace_keys(world, players, catalogue):
                 state.collect(loc.item, True, loc)
         for item, _ in dealt:
             state.collect(item, True, item.location)
-        if not new and not dealt and pending:
-            raise FillError(f'No fair reachable placement for regional keys: {[(i.name, ps) for i, ps in pending]}')
         step += 1
 
 def capped_checks(world, players, locations, cap):
