@@ -1,4 +1,4 @@
-"""Test the packaged APWorld using an Archipelago checkout and its Python dependencies.
+"""Test item eligibility and shop access in the packaged APWorld using an Archipelago checkout and its Python dependencies.
 
 Run python tools/validate_item_eligibility.py /path/to/Archipelago
 """
@@ -76,6 +76,56 @@ class EligibilityTests(unittest.TestCase):
         room._engage_early_items_verified = False
         with self.assertRaisesRegex(ValueError, "'Nel' in precollected items"):
             world.fill_slot_data()
+
+
+class ShopTests(unittest.TestCase):
+    def test_public_stock_respects_shortened_campaign(self):
+        from BaseClasses import CollectionState
+        room = generate(dict(shopsanity=True, final_goal='clear_through_chapter',
+                             victory_chapter=10))
+        slot = room.worlds[1]
+        state = CollectionState(room)
+        self.assertEqual(len(slot.shop_budgets), 6)
+        for shop in ('Weapon', 'Item'):
+            first = room.get_location(f'{shop} Shop - Archipelago Stock 1', 1)
+            second = room.get_location(f'{shop} Shop - Archipelago Stock 2', 1)
+            self.assertTrue(first.can_reach(state))
+            self.assertFalse(second.can_reach(state))
+        state.prog_items[1]['Story chapter cleared'] = 4
+        for shop in ('Weapon', 'Item'):
+            self.assertTrue(room.get_location(f'{shop} Shop - Archipelago Stock 2', 1).can_reach(state))
+
+    def test_final_check_catches_late_replay_gold_dependency(self):
+        from BaseClasses import CollectionState
+        from Fill import FillError, swap_location_item
+        for count in (1, 2):
+            with self.subTest(players=count):
+                options = dict(shopsanity=True, final_goal='story_clears', final_goal_threshold=20)
+                room = generate(*[options] * count)
+                slot = room.worlds[1]
+                slot.stage_pre_output(room)
+                # Put both Firene keys in the other player's 2500G checks
+                # (our own in solo). No first-clear payout precedes Firene.
+                opening = CollectionState(room)
+                for player in room.player_ids:
+                    keys = [loc for loc in room.get_filled_locations()
+                            if loc.item.player == player and loc.item.name == 'Progressive Firene Key']
+                    self.assertEqual(len(keys), 2)
+                    for shop, key in zip(('Weapon', 'Item'), keys):
+                        name = f'{shop} Shop - Archipelago Stock 5'
+                        target = room.get_location(name, 1 + player % count)
+                        self.assertTrue(target.can_reach(opening))
+                        self.assertFalse(room.worlds[target.player].shop_budgets[name](opening))
+                        if target.item.advancement:
+                            spare = next(loc for loc in room.get_filled_locations()
+                                         if loc.address and not loc.locked and not loc.item.advancement
+                                         and loc.name.startswith('Chapter ') and loc.can_reach(opening))
+                            swap_location_item(spare, target, check_locked=False)
+                        swap_location_item(key, target, check_locked=False)
+                self.assertTrue(room.fulfills_accessibility())
+                with self.assertRaisesRegex(FillError, 'without replay gold'):
+                    slot.stage_pre_output(room)
+                self.assertTrue(room.fulfills_accessibility())
 
 
 if __name__ == '__main__':

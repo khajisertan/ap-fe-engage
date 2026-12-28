@@ -2,6 +2,7 @@
 import hashlib
 from BaseClasses import Item, ItemClassification, Location, Region
 from .contract_digest import VERSION as CURRENT_CONTRACT_VERSION, current as current_contract_digest
+from .key_pacing import shop_access, validate_shop_route
 from .key_pacing import pace_keys, pace_opening_recruits, pace_early_items, pace_equipment, pace_second_emblems, finalize_early_items, validate_early_items, shop_rules, SIDE_CLEAR_FLOORS
 from .reward_pool import build_pool
 from .receipt_budget import validate_receipt_budget
@@ -208,6 +209,7 @@ class EngageWorld(World):
         budgets = shop_rules(self.player, self.random, stock, self.victory_chapter) if self.options.shopsanity.value and self.tracker_slot is None else {}
         self.check_chapters = {}
         self.shop_budgets = budgets
+        self.shop_fill_complete = False
         for loc in self.campaign_locations():
             mission = loc['mission']
             chapter = SIDE_CLEAR_FLOORS[mission] + 1 if mission in SIDE_CLEAR_FLOORS else mission
@@ -220,12 +222,8 @@ class EngageWorld(World):
             location = EngageLocation(self.player, loc['name'], loc['code'], parent)
             if loc['key'] == DLC_ROUTES['divine_intro']['acquisition_key']:
                 location.access_rule = lambda state: state.can_reach_location('Chapter 6 - Clear', self.player)
-            if loc['name'] in budgets:
-                location.access_rule = budgets[loc['name']]
-            elif self.tracker_slot is not None and self.victory_chapter is not None and 'shop' in loc:
-                # Replay gold is farmable. The shortened campaign still gates stock by story clears.
-                location.access_rule = lambda state, clears=loc['story_clears']: state.has(
-                    'Story chapter cleared', self.player, clears)
+            if 'shop' in loc:
+                location.access_rule = shop_access(self, loc)
             parent.locations.append(location)
             if 1 <= loc['mission'] <= 25 and loc['key'].endswith('.clear'):
                 self.check_chapters[f"{loc['name']} (logic)"] = chapter
@@ -407,7 +405,18 @@ class EngageWorld(World):
 
     @classmethod
     def stage_finalize_multiworld(cls, multiworld):
-        finalize_early_items(multiworld, multiworld.get_game_players(cls.game))
+        players = multiworld.get_game_players(cls.game)
+        finalize_early_items(multiworld, players)
+        validate_shop_route(multiworld, players)
+        # This is AP's last stage for increasing accessibility. Replay gold
+        # makes every unlocked purchase possible, as in tracker reconstruction.
+        for player in players:
+            multiworld.worlds[player].shop_fill_complete = True
+
+    @classmethod
+    def stage_pre_output(cls, multiworld):
+        # Other games may have finalized placements after our own stage.
+        validate_shop_route(multiworld, multiworld.get_game_players(cls.game))
 
     def fill_slot_data(self):
         # Recheck the final placement after balancing/other worlds' stage hooks,
