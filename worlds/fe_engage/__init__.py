@@ -67,6 +67,12 @@ class EngageWorld(World):
         else:
             self.resolve_generated_slot()
 
+        # AP precollects both options before it tries to remove pool copies.
+        for option in ('start_inventory', 'start_inventory_from_pool'):
+            for name, count in getattr(self.options, option).value.items():
+                if count > 0:
+                    self.validate_reward(name, option)
+
         candidates = {}
         for row in RECRUITMENT['loot'] + TRIALS['loot'] + DLC_ROUTES['loot']:
             if row.get('sampled'):
@@ -248,25 +254,45 @@ class EngageWorld(World):
     def final_battle_access(self, state):
         return state.has('Story chapter cleared', self.player, self.final_goal['required'])
 
+    def validate_reward(self, name, source):
+        reason = None
+        if name in FEL_NAMES and not self.options.fell_xenologue.value:
+            reason = 'requires Fell Xenologue'
+        elif name in DIVINE_ITEM_NAMES and not self.options.divine_paralogues.value:
+            reason = 'requires Divine Paralogues'
+        elif name == 'EngageLink Ring' and not self.has_link_partner():
+            reason = 'requires EngageLink enabled and another Engage player'
+        if reason:
+            player = self.multiworld.get_player_name(self.player)
+            raise ValueError(f'{player}: {name!r} in {source} {reason}')
+
+    @classmethod
+    def validate_deliveries(cls, multiworld, *, include_pool=False):
+        # Plando and item-link replacements can bypass the normal pool.
+        # Check the recipients, regardless of which game owns the location.
+        def check(item, source):
+            if item.game != cls.game or item.code is None:
+                return
+            group = multiworld.groups.get(item.player)
+            recipients = sorted(group['players']) if group else (item.player,)
+            for player in recipients:
+                multiworld.worlds[player].validate_reward(item.name, source)
+
+        if include_pool:
+            for item in multiworld.itempool:
+                check(item, 'item pool')
+        for items in multiworld.precollected_items.values():
+            for item in items:
+                check(item, 'precollected items')
+        for location in multiworld.get_filled_locations():
+            if isinstance(location.address, int):
+                check(location.item, location.name)
+
     def create_item(self, name):
+        # AP also constructs every advertised item for catalogue inspection.
         code = self.item_name_to_id.get(name)
         if code is None:
             raise ValueError(f'Engage item {name!r} is unavailable in this APWorld')
-        if name == 'EngageLink Ring':
-            group = self.multiworld.groups.get(self.player)
-            receivers = group['players'] if group else (self.player,)
-            if any(not self.multiworld.worlds[player].has_link_partner() for player in receivers):
-                raise ValueError('EngageLink Ring requires an enabled recipient with another Engage player')
-        if name in FEL_NAMES:
-            group = self.multiworld.groups.get(self.player)
-            receivers = group['players'] if group else (self.player,)
-            if any(not self.multiworld.worlds[player].options.fell_xenologue.value for player in receivers):
-                raise ValueError(f'Engage recruit {name!r} requires Fell Xenologue for every receiving slot')
-        if name in DIVINE_ITEM_NAMES:
-            group = self.multiworld.groups.get(self.player)
-            players = group['players'] if group else (self.player,)
-            if any((not self.multiworld.worlds[player].options.divine_paralogues.value for player in players)):
-                raise ValueError(f'Engage item {name!r} requires Divine Paralogues for every receiving slot')
         classification = ItemClassification.progression if name in ('Progressive Gradlon Key', 'Progressive Lythos Key', 'Progressive Firene Key', 'Progressive Brodia Key', 'Progressive Elusia Key', 'Progressive Solm Key') else ItemClassification.filler if name in {r['name'] for r in CACHE_ITEMS} else ItemClassification.useful
         if code in RECRUIT_NAMES_BY_CODE:
             classification = ItemClassification.progression_skip_balancing
@@ -365,6 +391,11 @@ class EngageWorld(World):
                 'Story chapter cleared', self.player, self.victory_chapter)
 
     @classmethod
+    def stage_pre_fill(cls, multiworld):
+        # AP has applied item links and plando. Reject illegal rewards before fill.
+        cls.validate_deliveries(multiworld, include_pool=True)
+
+    @classmethod
     def stage_post_fill(cls, multiworld):
         # Runs after all per-world post_fill hooks and after AP item linking.
         pace_keys(multiworld, multiworld.get_game_players(cls.game), DELIVERY['regional_keys'])
@@ -382,6 +413,7 @@ class EngageWorld(World):
         # Recheck the final placement after balancing/other worlds' stage hooks,
         # before a usable seed archive is exported (also on AP 0.6.7).
         if not getattr(self.multiworld, "_engage_early_items_verified", False):
+            self.validate_deliveries(self.multiworld)
             validate_early_items(self.multiworld, self.multiworld.get_game_players(self.game))
             self.multiworld._engage_early_items_verified = True
         validate_receipt_budget(self.multiworld, [self.player])
