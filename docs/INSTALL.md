@@ -1,10 +1,10 @@
 # Installing Fire Emblem Engage Archipelago
 
-**Continuing a beta campaign?** Keep using your current client, room, and save. Beta rooms and saves won’t work with 1.0.0.
+**Already playing a 1.0.0 campaign?** Keep your current client, room, and save. The 1.0.1 update changes the APWorld only. You don’t need to reinstall the client or regenerate your room.
 
-**Starting a campaign with 1.0.0?** Generate a new room with `fe_engage.apworld` and the example YAML from the 1.0.0 release. Each Engage player needs Engage 2.0.0, Cobalt 1.31.0, and `Cobalt.zip` from that same release. Start a **New Game** and create a new save.
+**Starting a new campaign?** The host should use the 1.0.1 `fe_engage.apworld` and the included example YAML. Each player needs Engage 2.0.0, Cobalt 1.31.0, and the Archipelago client in `Cobalt.zip`. The 1.0.0 and 1.0.1 releases include the same client. Start a **New Game** and create a new save for the new room.
 
-**Updating an ongoing campaign?** Check the release notes before installing an update to see whether you can keep your room and save.
+**Continuing a beta campaign?** Keep using your original client, room, and save. Beta rooms and saves are incompatible with the 1.0 releases.
 
 ## Drop-in player ZIP
 
