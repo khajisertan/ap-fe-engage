@@ -4,7 +4,7 @@ A Fire Emblem Engage APWorld and Cobalt client for multiworld campaigns. The APW
 
 ## Play
 
-Use the Cobalt drop-in ZIP and APWorld from the same release. Players install the ZIP on the Switch or emulator SD card. The host uses the APWorld and the players’ YAML files to generate the room. Connect from New Game in Engage.
+For new rooms, use the 1.0.1 APWorld. The 1.0.0 and 1.0.1 releases use the same Cobalt drop-in ZIP. Players install the ZIP on the Switch or emulator SD card. The host uses the APWorld and the players’ YAML files to generate the room. Connect from New Game in Engage.
 
 - [Install and connect](docs/INSTALL.md)
 - [Player guide](docs/PLAYER_GUIDE.md)
