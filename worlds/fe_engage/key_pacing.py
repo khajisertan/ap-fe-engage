@@ -1,5 +1,6 @@
 """Generation-only campaign pacing. Native mission access and receipt delivery stay immediate."""
 from collections import deque
+from contextvars import ContextVar
 
 from BaseClasses import CollectionState, ItemClassification
 from Fill import FillError, swap_location_item
@@ -9,6 +10,38 @@ from .catalogue import POLICY
 # These floors supplement the existing access rules when evaluating a fair route.
 SIDE_CLEAR_FLOORS = {int(mission): clears for mission, clears in POLICY['side_clear_floors'].items()}
 FIRST_CLEAR_GOLD = {4: 10000, 5: 10000, 8: 30000, 14: 40000, 20: 50000}
+
+# Keep the final audit local to its own sweep, including any copied AP states.
+# Other consumers (spoilers, tracker and output threads) only see unlocked stock.
+_budget_audit = ContextVar('engage_budget_audit', default=None)
+
+
+def shop_access(slot, row):
+    budget = slot.shop_budgets.get(row['name'])
+    unlock = row['story_clears'] if slot.victory_chapter is not None else 0
+
+    def available(state):
+        if budget and (not slot.shop_fill_complete or _budget_audit.get() is slot.multiworld):
+            return budget(state)
+        return not unlock or state.has('Story chapter cleared', slot.player, unlock)
+
+    return available
+
+
+def validate_shop_route(world, players):
+    """Prove the final room still works using only first-clear income."""
+    if not any(world.worlds[p].shop_budgets for p in players):
+        return
+    token = _budget_audit.set(world)
+    try:
+        # AP's accessibility sweep requires every player's goal as well as
+        # their requested accessibility. Include remote items and linked events.
+        if not world.fulfills_accessibility():
+            raise FillError('Accessibility check failed')
+    except FillError as exc:
+        raise FillError('Engage shop budget cannot prove a route without replay gold') from exc
+    finally:
+        _budget_audit.reset(token)
 
 
 def shop_rules(player, rng, stock, cutoff=None):

@@ -97,7 +97,9 @@ Start a **New Game** for each AP run and choose your difficulty and **Casual** o
 
 ### Universal Tracker
 
-Install Universal Tracker and the Fire Emblem Engage APWorld used to generate your room, then connect the tracker to your Engage slot. It rebuilds the room's logic directly from slot data, so you can connect without the original player YAML. Shop checks appear in logic when their stock is available because replaying missions can earn the gold to buy them.
+Install Universal Tracker and the Fire Emblem Engage APWorld used to generate your room, then connect the tracker to your Engage slot. It rebuilds the room's logic directly from slot data, so you can connect without the original player YAML.
+
+With **Shopsanity**, Universal Tracker marks checks in logic as soon as the shop stocks them. The spoiler log can also list a purchase before you have enough gold. The generator verifies that there’s a route through the campaign using only starting gold and first-clear payouts for shop checks. To avoid replaying missions for gold, you may need to buy checks in a different order from the spoiler log.
 
 ## Battle Data credits
 
