@@ -1,0 +1,8 @@
+Fire Emblem Engage:
+  alear_hair_primary: random
+  alear_hair_secondary: random
+  fuzz_constraints:
+    - option: randomize_classes
+      if_value: 'off'
+      then:
+        randomize_dlc_classes: 'false'

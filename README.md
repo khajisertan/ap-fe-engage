@@ -21,6 +21,8 @@ python tools/test_reward_pool.py
 
 The APWorld and native client share a campaign fingerprint. Build them from the same source snapshot. Run `cargo test --locked --manifest-path campaign-core/Cargo.toml` to test the shared Rust campaign rules.
 
+See [Testing the Engage APWorld](docs/TESTING.md) for packaged-world tests, local fuzzing and the Waimea configuration.
+
 ## Native client build inputs
 
 The client source is in `engage-client/`. It shares receipt and network code with `ap-runtime/` and game-independent rules with `campaign-core/`. Native packaging targets Engage 2.0.0 and Cobalt 1.31.0.
